@@ -4,7 +4,7 @@ const TABS = [
   ['shirt', 'T-Shirts'],
   ['hoodie', 'Hoodies'],
   ['sport', 'UV Shirts, Tops und Badehosen'],
-  ['hose', 'Hosen'],
+  ['hose', 'Hosen und Leggings'],
   ['kopf', 'Kopf'],
   ['fuss', 'Füsse'],
   ['kind', 'Kinder'],

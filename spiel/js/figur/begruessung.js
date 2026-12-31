@@ -55,8 +55,8 @@ function begruessung(a, b, art, A, mb, hb, sag) {
         spine05: [0.16 * n, 0, 0],
         spine03: [0.2 * n, -0.06 * c, -0.03 * c],
         spine01: [0.18 * n, -0.06 * c, -0.04 * c],
-        neck: [0.1 * n, -0.14 * c, -0.05 * c],
-        head: [-0.12 * n, -0.34 * c, -0.1 * c],
+        neck: [0.1 * n, -0.08 * c, -0.05 * c],
+        head: [-0.12 * n, -0.16 * c, -0.12 * c],
         L: [0.62, 0.12, 0.95, 0.5, 0.2],
         R: [0.62, 0.12, 0.95, 0.5, 0.2],
       };
@@ -64,8 +64,9 @@ function begruessung(a, b, art, A, mb, hb, sag) {
         spine05: [0.07, 0, 0],
         spine03: [0.06, 0.04 * c, 0],
         spine01: [0.03, 0.05 * c, 0],
-        neck: [0.02, -0.16 * c, -0.03 * c],
-        head: [0.02, -0.38 * c, -0.1 * c],
+        /* Mia dreht das Gesicht weg und hält die Wange hin */
+        neck: [0.02, -0.34 * c, -0.03 * c],
+        head: [0.02, -0.74 * c, -0.06 * c],
         L: [0.42, 0.1, 0.95, 0.4, 0.2],
         R: [0.42, 0.1, 0.95, 0.4, 0.2],
       };
@@ -197,9 +198,9 @@ function begruessung(a, b, art, A, mb, hb, sag) {
       ko = z(0.2, 0.95, q) * (1 - z(3.45, 4.3, q));
       p1 = a.ort('mund');
       p2 = b
-        .ort('wangeR')
-        .lerp(b.ort('wangeL'), (st.c + 1) / 2)
-        .addScaledVector(ri, 0.01 + 0.04 * (1 - st.nah) + 0.11 * (1 - st.c * st.c));
+        .ort('backeR')
+        .lerp(b.ort('backeL'), (st.c + 1) / 2)
+        .addScaledVector(ri, 0.022 + 0.06 * (1 - st.nah) + 0.17 * (1 - st.c * st.c));
     } else {
       ko = art === 'hand' ? z(2.2, 2.85, q) * (1 - z(4.5, 5.1, q)) : z(0.4, 1, q) * (1 - z(1.2, 1.8, q));
       p1 = a.ort('handR');

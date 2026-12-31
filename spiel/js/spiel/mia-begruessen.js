@@ -28,7 +28,7 @@ function gruss() {
       let n = 0;
       for (let i = 1; i <= 8; i++) if (inFree(mx + (Math.sin(w) * D * i) / 8, mz + (Math.cos(w) * D * i) / 8)) n++;
       n -= Math.abs(d);
-      if (art === 'kuss' && s > 0) n += 3;
+      if (art === 'kuss' && s < 0) n += 3; // von hier sieht man die hingehaltene Wange
       if (n > bw) {
         bw = n;
         best = w;
