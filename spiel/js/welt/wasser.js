@@ -2,7 +2,7 @@
 /* Wasser: zwei Wellenschichten, spiegelt den Himmel */
 const water = W(
   new THREE.Mesh(
-    new THREE.PlaneGeometry(900, 430),
+    new THREE.PlaneGeometry(1300, 600),
     std('#173f44', {
       roughness: 0.07,
       metalness: 0.02,
@@ -14,7 +14,7 @@ const water = W(
   ),
   0,
   0,
-  -211,
+  -296,
 );
 water.rotation.x = -Math.PI / 2;
 water.material.onBeforeCompile = (s) => {

@@ -17,7 +17,7 @@ const himmel = canvasTex(1024, 512, (g, w, h) => {
       const a = ((x + 0.5) / w) * Math.PI * 2 - Math.PI;
       v.set(cy * Math.cos(a), sy, cy * Math.sin(a));
       const e = Math.max(0, sy);
-      let c = mx([203, 214, 220], [62, 112, 176], Math.pow(e, 0.55));
+      let c = mx([186, 210, 232], [36, 96, 182], Math.pow(e, 0.55));
       const d = Math.max(0, v.dot(SONNE)),
         gl = Math.pow(d, 9);
       c = mx(c, [255, 236, 204], gl * 0.55);
