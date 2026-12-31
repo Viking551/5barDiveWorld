@@ -24,6 +24,17 @@ const el = (art, eltern, inhalt, klasse) => {
 };
 
 /* ---- Fenster ---- */
+/* Auf dem Handy liegt der Chat unten. Geht die Tastatur auf, rückt er darüber */
+const sicht = window.visualViewport;
+const tastatur = () => {
+  if (!sicht || !offen()) return;
+  const hoch = Math.max(0, innerHeight - sicht.height - sicht.offsetTop);
+  $('mpt').style.setProperty('--tastatur', Math.round(hoch) + 'px');
+  $('mpt').toggleAttribute('data-tippt', hoch > 120);
+  if ($('mptv')) $('mptv').scrollTop = $('mptv').scrollHeight;
+};
+sicht?.addEventListener('resize', tastatur);
+sicht?.addEventListener('scroll', tastatur);
 const bauen = () => {
   const e = $('mpt');
   e.replaceChildren();
@@ -99,6 +110,8 @@ export const oeffnen = (id) => {
   const p = andere.get(id);
   $('mpp').hidden = true;
   $('mpt').hidden = false;
+  document.body.classList.add('chat');
+  tastatur();
   if (p?.c.sex === 'k' && Z.ich.chat) notiz(`${p.n} spielt als Kind und sieht nur fertige Sätze.`);
   bauen();
   kopf();
@@ -107,6 +120,7 @@ export const oeffnen = (id) => {
 };
 export const schliessen = () => {
   $('mpt').hidden = true;
+  document.body.classList.remove('chat');
   document.activeElement?.blur?.();
 };
 /* neue Figur, neue Rechte: Fenster neu aufbauen */

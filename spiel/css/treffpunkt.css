@@ -239,14 +239,12 @@
   background: var(--pike);
   color: #14181a;
 }
-/* Chatfenster: auf dem Handy oben, damit die Tastatur nichts verdeckt */
+/* Chatfenster: Handy siehe unten, am Computer rechts unten */
 #mpt {
   position: fixed;
-  inset: 68px 12px auto;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  height: min(330px, 44dvh);
   border-radius: 8px;
   background: rgba(14, 18, 20, 0.93);
   color: #fff;
@@ -347,6 +345,86 @@
   }
   #mpc {
     bottom: 40px;
+  }
+}
+/* Handy: unten und durchsichtig, damit man die Figuren sieht. Freie Flächen lassen Antippen und Laufen durch */
+@media (max-width: 759px) {
+  #mpt {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + max(var(--tastatur, 0px), env(safe-area-inset-bottom)));
+    height: min(250px, 38dvh);
+    background: linear-gradient(rgba(14, 18, 20, 0.12), rgba(14, 18, 20, 0.42));
+    pointer-events: none;
+  }
+  #mpt[data-tippt] {
+    height: 156px;
+  }
+  #mpt[data-tippt] .s {
+    display: none;
+  }
+  #mpt button,
+  #mpt input,
+  #mpt .s,
+  #mpt .v p {
+    pointer-events: auto;
+  }
+  #mpt header {
+    padding: 4px 4px 2px 12px;
+  }
+  #mpt header b {
+    font-size: 18px;
+    text-shadow: 0 1px 4px #000;
+  }
+  #mpt button {
+    background: rgba(28, 34, 37, 0.66);
+  }
+  #mpt .v {
+    padding: 2px 8px 6px;
+    gap: 4px;
+  }
+  #mpt .v p {
+    padding: 5px 10px;
+    background: rgba(20, 25, 28, 0.66);
+  }
+  #mpt .v .ich {
+    background: rgba(8, 84, 82, 0.74);
+  }
+  #mpt .v .h,
+  #mpt .v .nein {
+    background: rgba(20, 25, 28, 0.55);
+    opacity: 1;
+  }
+  #mpt .v > :first-child {
+    margin-top: auto;
+  }
+  #mpt .s {
+    padding: 0 8px 6px;
+  }
+  #mpt form {
+    padding: 0 8px 8px;
+  }
+  #mpt input {
+    min-width: 0;
+    background: rgba(14, 18, 20, 0.6);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  #mpt input::placeholder {
+    color: #dfe5e7;
+  }
+  #mpt .klein {
+    padding: 0 12px 8px;
+    text-shadow: 0 1px 3px #000;
+  }
+  /* solange der Chat offen ist: Knöpfe darüber, Steuerkreis nur beim Laufen */
+  .chat #joy:not([style]) {
+    opacity: 0;
+  }
+  .chat #tafel,
+  .chat #fpauf,
+  .chat #swim,
+  .chat #card {
+    bottom: calc(min(250px, 38dvh) + 18px);
   }
 }
 
