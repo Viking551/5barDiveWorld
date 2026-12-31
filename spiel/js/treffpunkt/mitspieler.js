@@ -120,6 +120,13 @@ function bewegen(p, dt, szene) {
   r.position.set(q.x, q.y, q.z);
   r.rotation.set(0, q.h, 0);
   const c = f.cfg;
+  /* rutscht gerade auf dem Spielplatz */
+  c.sitz =
+    p.art === 'rutschen' &&
+    p.wink < 6 &&
+    y > Y0 - 0.55 &&
+    Math.hypot(x - SPIELPLATZ.turm[0], z - SPIELPLATZ.turm[1]) < 4.7 &&
+    tempo === 0;
   c.ob = nass ? ob : 0;
   c.nass = !!nass || (szene === world && q.y < -0.12);
   c.zeig = an ? (c.nass ? GERAET.voll : GERAET.land) : [];

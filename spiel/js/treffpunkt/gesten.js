@@ -1,6 +1,8 @@
 /* Gesten: [vor, seitlich, Ellbogen, Drehung]. Neue Geste: hier zeichnen, in saetze.js bei GESTEN und in liste.js eintragen */
 
 export const geste = (art, z) => {
+  /* nur sitzen, siehe mitspieler.js */
+  if (art === 'rutschen') return null;
   const w = ss(0, 0.3, z) * (1 - ss(2.1, 2.5, z));
   if (art === 'jubeln') {
     const h = 0.14 * Math.sin(z * 11);

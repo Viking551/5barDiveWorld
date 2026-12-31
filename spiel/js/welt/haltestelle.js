@@ -111,22 +111,52 @@
   };
   tafel(0.6, 0.74, mx, 2.52, mz + 0.064, 600, zeigSchild);
   tafel(0.6, 0.74, mx, 2.52, mz + 0.026, 600, zeigSchild, Math.PI);
-  /* Fahrplan am Mast */
-  dazu(box(0.36, 0.5, 0.03), stahl, mx, 1.5, mz + 0.045);
-  tafel(0.32, 0.46, mx, 1.5, mz + 0.062, 420, (c, w, h) => {
+  /* Fahrplan am Mast: alle anderen Tauchplätze am Zugersee, wie auf der Karte, im Uhrzeigersinn */
+  const HALTE = [
+    'Rigiblick',
+    'Seilbähnli',
+    'Zigeunerpläzli',
+    'Grafenmättli',
+    'Grafstatt',
+    'Rossblatten',
+    'Känzeli',
+    'Egg',
+    'Strick',
+    'Fischchratte',
+  ];
+  dazu(box(0.54, 0.92, 0.03), stahl, mx, 1.56, mz + 0.045);
+  tafel(0.5, 0.88, mx, 1.56, mz + 0.062, 600, (c, w, h) => {
     c.fillStyle = '#f4f2ea';
     c.fillRect(0, 0, w, h);
-    schrift(c, 'Fahrplan', w / 2, 66, 74, '#12363a', w - 30);
     c.fillStyle = '#12363a';
-    c.fillRect(30, 112, w - 60, 5);
-    ['Baumgärtli', 'Zug', 'Cham', 'Arth'].forEach((s, i) => {
+    c.fillRect(0, 0, w, 178);
+    schrift(c, 'Fahrplan', w / 2, 68, 92, '#ffffff', w - 40);
+    schrift(c, 'ab Baumgärtli', w / 2, 138, 54, '#ffd95e', w - 40, '600');
+    /* Linie mit Haltepunkten */
+    const y = (i) => 226 + i * 70;
+    c.fillStyle = '#e0a800';
+    c.fillRect(48, y(0), 10, y(HALTE.length - 1) - y(0));
+    HALTE.forEach((s, i) => {
+      c.beginPath();
+      c.arc(53, y(i), 17, 0, 7);
+      c.fillStyle = '#12363a';
+      c.fill();
+      c.beginPath();
+      c.arc(53, y(i), 9, 0, 7);
+      c.fillStyle = '#ffffff';
+      c.fill();
+      c.fillStyle = '#12363a';
+      c.textBaseline = 'middle';
       c.textAlign = 'left';
-      c.font = '600 48px "Barlow Condensed","Arial Narrow",Arial';
-      c.fillText(s, 34, 172 + i * 72);
+      c.font = '600 58px "Barlow Condensed","Arial Narrow",Arial';
+      c.fillText(s, 92, y(i) + 2, 380);
       c.textAlign = 'right';
-      c.fillText('– –', w - 34, 172 + i * 72);
+      c.fillStyle = '#8a8a80';
+      c.fillText('– –', w - 32, y(i) + 2);
     });
-    schrift(c, 'folgt bald', w / 2, h - 90, 60, '#7c2029', w - 30);
+    c.fillStyle = '#7c2029';
+    c.fillRect(0, h - 100, w, 100);
+    schrift(c, 'Fahrzeiten folgen bald', w / 2, h - 48, 58, '#ffffff', w - 40);
   });
   const x0 = ORT[0],
     z0 = ORT[1];

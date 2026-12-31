@@ -91,6 +91,7 @@ function loop(n) {
     }
   }
   $('tafel').hidden = !(mode === 'walk' && !swim && Math.hypot(pos.x - 1.7, pos.z - 10.9) < 3.4);
+  RUTSCHE.tick(dt);
   me.root.position.copy(pos);
   me.root.rotation.y = heading + ICH.dreh;
   me.animate(dt, t, swim ? Math.min(1, vel / 5) : vel, swim);

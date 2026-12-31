@@ -47,6 +47,7 @@ function tickWorld(t, pp) {
   shoal.instanceMatrix.needsUpdate = true;
   world.krebs.tick(t);
   world.haltestelle?.(t);
+  world.spielplatz?.(t);
   /* Jungfische ziehen gemeinsam, jeder hält seinen Platz im Schwarm */
   {
     const a = t * 0.11,

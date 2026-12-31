@@ -450,8 +450,8 @@ function makeFigure(o) {
         ['R', -1],
       ]) {
         set('upperleg.' + q, -1.47, 0, -e * (ax1 - 0.02), 1);
-        set('lowerleg.' + q, 1.42, 0, -e * (ax2 - ax1 + 0.02), 1);
-        set('foot.' + q, 0.05, 0, 0, 1);
+        set('lowerleg.' + q, cfg.sitz === 'lang' ? 0.14 : 1.42, 0, -e * (ax2 - ax1 + 0.02), 1);
+        set('foot.' + q, cfg.sitz === 'lang' ? -0.35 : 0.05, 0, 0, 1);
       }
       set('root', 0, 0, 0, 1);
       px = py = pz = 0;

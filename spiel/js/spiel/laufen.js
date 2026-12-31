@@ -2,7 +2,7 @@
 /* Laufen und Schwimmen */
 function free(x, z) {
   if (
-    x < (z + shore(x, z) < -0.5 ? -72 : -54) ||
+    x < (z + shore(x, z) < -0.5 ? -72 : -66.5) ||
     x > (z + shore(x, z) < -0.5 ? 228 : 52) ||
     z > (x < -27 ? 28 : x > 0.3 && x < 15 ? 24 : 21.6) ||
     z < -138
