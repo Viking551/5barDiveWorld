@@ -8,15 +8,17 @@ const zeig = (s) => (p.textContent += s + '\n'), warte = (ms) => new Promise((r)
 const wer = async (name) => {
   const w = new WebSocket(location.origin.replace('http', 'ws') + '/raum'), o = { w, post: [] };
   w.onmessage = (e) => o.post.push(JSON.parse(e.data));
-  await new Promise((r) => (w.onopen = w.onerror = r));
+  w.onclose = (e) => zeig(name + ' getrennt, Code ' + e.code + ' ' + e.reason);
+  zeig(name + ': ' + (await Promise.race([new Promise((r) => { w.onopen = () => r('verbunden'); w.onerror = () => r('Verbindung verweigert'); }), warte(8000).then(() => 'keine Verbindung, Zustand ' + w.readyState)])));
   o.sag = (...m) => w.send(JSON.stringify(m));
-  o.warteAuf = async (art, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { const i = o.post.findIndex((m) => art.includes(m[0])); if (i >= 0) return [...o.post.splice(i, 1)[0], Date.now() - t + ' ms']; await warte(20); } return 'keine Antwort'; };
+  o.warteAuf = async (art, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { const i = o.post.findIndex((m) => art.includes(m[0])); if (i >= 0) return [...o.post.splice(i, 1)[0], Date.now() - t + ' ms']; await warte(20); } return ['keine Antwort']; };
   o.sag('hallo', { name, sex: 'm', skin: 0, hair: 1, style: 'kurz', fit: {} });
   return o;
 };
 los.onclick = async () => {
   los.disabled = true;
   try {
+    zeig('KI: ' + (await (await fetch('/raum/ki')).text()));
     const a = await wer('Hecht 98'), b = await wer('Tauchfreund');
     zeig('A drin: ' + JSON.stringify((await a.warteAuf(['da', 'name'])).slice(0, 4)));
     zeig('B, eigener Name: ' + JSON.stringify((await b.warteAuf(['da', 'name'])).filter((x) => !Array.isArray(x))));

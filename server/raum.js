@@ -2,7 +2,7 @@
    Der Server prüft alles, was von den Browsern kommt, und gibt es an die anderen weiter. Gespeichert wird nichts. */
 import { DurableObject } from 'cloudflare:workers';
 import { FISCHE, SAETZE, GESTEN } from '../spiel/js/treffpunkt/saetze.js';
-import { festeRegeln, harmlos, kiErlaubt } from './filter.js';
+import { festeRegeln, harmlos, kiErlaubt, kiProbe } from './filter.js';
 
 const PLAETZE = 20, // so viele Leute pro Raum
   RAEUME = 5, // so viele Räume höchstens
@@ -15,6 +15,7 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.pathname === '/raum/da') return Response.json({ ok: true, chat: env.CHAT === 'an' });
+    if (u.pathname === '/raum/ki') return Response.json(await kiProbe(env));
     if (u.pathname !== '/raum') return env.ASSETS.fetch(req);
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('WebSocket erwartet', { status: 426 });
     /* nur die eigene Seite darf sich verbinden */

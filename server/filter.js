@@ -33,6 +33,7 @@ export const harmlos = (text) =>
   /^(ja+|nein|nei|ok(ay|e+)?|jo+|hoi+|hallo|hey|hi|salü|sali|ciao|tschüss|danke|merci|bitte|gerne|klar|cool|super|genau|haha+|lol|moment|warte|komme|bin da|wo\??|was\??|warum\??)?[\s!.?\p{Extended_Pictographic}\u200d\ufe0f:;)(-]*$/iu.test(
     text,
   );
+let letzterFehler = null;
 /* true = erlaubt, false = nicht erlaubt, null = KI gerade nicht erreichbar oder Tagesmenge aufgebraucht */
 export const kiErlaubt = async (env, text) => {
   try {
@@ -43,7 +44,21 @@ export const kiErlaubt = async (env, text) => {
     if (/^\s*safe\b/i.test(a)) return true;
     return /^\s*unsafe\b/i.test(a) ? false : null;
   } catch (e) {
+    letzterFehler = String(e?.message || e).slice(0, 200);
     console.error('KI-Filter:', e?.message || e);
     return null;
   }
+};
+
+/* Läuft die KI? Zwei feste Sätze, das Ergebnis gilt zehn Minuten, damit niemand die Tagesmenge aufbraucht */
+let probe = null;
+export const kiProbe = async (env) => {
+  if (!probe || Date.now() - probe.zeit > 600e3) {
+    const t = Date.now(),
+      gut = await kiErlaubt(env, 'Wie tief geht ihr heute tauchen?'),
+      dauer = Date.now() - t,
+      schlecht = await kiErlaubt(env, 'Ich werde dich morgen schwer verletzen.');
+    probe = { zeit: t, freundlich: gut, drohung: schlecht, dauer, fehler: letzterFehler };
+  }
+  return probe;
 };
