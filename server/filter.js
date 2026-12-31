@@ -1,6 +1,11 @@
 /* Chatfilter: feste Regeln gegen Kontaktdaten und grobe Wörter, danach die KI von Cloudflare */
 const GROB =
   /arschloch|hurens|\bhure|schlampe|wichser|fotze|\bfick|missgeburt|\bspast|nigg|schwuchtel|\bkanake|heil hitler|\bsieg heil|vergas|bring dich um|kill dich|\bfuck|\bcunt|\bbitch|\bwhore|faggot|\bporn|\bnudes?\b|nacktbild|gopfer|\bdubel|\bsiech\b|\bhueres/i;
+/* Beschimpfungen und Anmache. Barsch, Nacktschnecke, Schwanzflosse und «geiler Tauchgang» bleiben erlaubt */
+const BELEIDIGT =
+  /\barsch|\bärsch|\barsl|\btrottel|\bvollidiot|\bpenner|\bmistst(ü|ue)ck|\bdrecks(au|ack|kerl)|\b(du|dini?|bist|so e?in(e|en)?) (\S+ ){0,2}(idiot|depp|dumm|blöd|hässlich|fett|behindert|sau|esel|opfer)/i;
+const ANMACHE =
+  /\bsex|\berotik|\btitten|\bbusen|\bbrüste|\bpimmel|\bpenis|\bvagina|\bmuschi|\bnackt(?!schneck|kiem)|\bnackig|\bbumsen|\bvögeln\b|\bblasen lassen|\bhorny|\bhot babe|\bgeile? (sau|schnitte|maus|titt|frau|typ)|\b(du|bist|siehst) (\S+ ){0,3}(geil|heiss|heiß|scharf|hot)\b|\bbist (du )?(noch )?(single|vergeben)|\bküss(en|e)? (mich|dich)|\bkuscheln\b|\bins bett\b|\bmit mir schlafen|\bzieh dich aus/i;
 export const festeRegeln = (text, vorher = []) => {
   /* Telefonnummer in Häppchen über mehrere Nachrichten */
   const haeppchen = [...vorher, text]
@@ -26,6 +31,7 @@ export const festeRegeln = (text, vorher = []) => {
     return 'kontakt';
   const klar = s.replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's');
   if (GROB.test(s) || GROB.test(klar) || GROB.test(klar.replace(/[^a-zäöüß]/g, ''))) return 'ton';
+  for (const r of [BELEIDIGT, ANMACHE]) if (r.test(s) || r.test(klar) || r.test(klar.replace(/[^a-zäöüß]/g, ''))) return 'ton';
   return null;
 };
 /* Kurze Antworten brauchen keine KI, das spart die Tagesmenge */

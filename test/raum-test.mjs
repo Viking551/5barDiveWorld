@@ -70,6 +70,7 @@ for (const [n, soll] of [
   ['5bar Team', 'vergeben'],
   ['Mia', 'vergeben'],
   ['Arschloch', 'ton'],
+  ['Sexy Hexy', 'ton'],
   ['0791234567', 'ton'],
   ['boese', 'ton'],
   ['kaputt', 'pause'],
