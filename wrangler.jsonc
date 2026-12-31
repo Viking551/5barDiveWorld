@@ -1,0 +1,13 @@
+{
+  // Treffpunkt Baumgärtli auf Cloudflare. Hochladen: npx wrangler deploy
+  "name": "5bar-dive-world",
+  "main": "server/raum.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "./spiel", "binding": "ASSETS", "run_worker_first": ["/raum", "/raum/*"] },
+  "durable_objects": { "bindings": [{ "name": "RAUM", "class_name": "Raum" }] },
+  // SQLite-Klasse: nur diese Art gibt es im Gratisplan
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Raum"] }],
+  "ai": { "binding": "AI" },
+  // Freier Chat mit KI-Filter: "an" oder "aus". Fertige Sätze gehen immer
+  "vars": { "CHAT": "aus" }
+}

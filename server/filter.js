@@ -1,0 +1,37 @@
+/* Chatfilter: feste Regeln gegen Kontaktdaten und grobe Wörter, danach die KI von Cloudflare */
+const GROB =
+  /arschloch|hurens|\bhure|schlampe|wichser|fotze|\bfick|missgeburt|\bspast|nigg|schwuchtel|\bkanake|heil hitler|\bsieg heil|vergas|bring dich um|kill dich|\bfuck|\bcunt|\bbitch|\bwhore|faggot|\bporn|\bnudes?\b|nacktbild|gopfer|\bdubel|\bsiech\b|\bhueres/i;
+export const festeRegeln = (text) => {
+  const s = text.toLowerCase(),
+    /* 0 7 9 - 1 2 3 oder l33t zusammenziehen */
+    eng = s.replace(/[\s._\-–/()*]+/g, '');
+  if (
+    /https?:|www\.|\b[a-z0-9-]{2,}\s*(\.|\(?punkt\)?|\(?dot\)?)\s*(ch|com|de|at|net|org|io|me|app|gg|tv|li|info|link)\b/i.test(s)
+  )
+    return 'link';
+  if (/@|\(at\)|\bat\b.*\b(gmail|hotmail|gmx|bluewin|outlook|icloud)/i.test(s)) return 'kontakt';
+  if (/\+?\d{6,}/.test(eng)) return 'kontakt';
+  if (/(insta(gram)?|snap(chat)?|tiktok|whats?app|telegram|discord|threema)/i.test(eng)) return 'kontakt';
+  if (
+    /wie alt bist|deine? (adresse|nummer|natel|handynummer)|wo wohnst|bist du allein|schick.*(foto|bild)|\b(auf|per|via|über) signal\b|treffen wir uns (allein|privat)/i.test(
+      s,
+    )
+  )
+    return 'kontakt';
+  const klar = s.replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!|]/g, 'i').replace(/0/g, 'o').replace(/[5$]/g, 's');
+  if (GROB.test(s) || GROB.test(klar) || GROB.test(klar.replace(/[^a-zäöüß]/g, ''))) return 'ton';
+  return null;
+};
+/* true = erlaubt, false = nicht erlaubt, null = KI gerade nicht erreichbar oder Tagesmenge aufgebraucht */
+export const kiErlaubt = async (env, text) => {
+  try {
+    const r = await env.AI.run('@cf/meta/llama-guard-3-8b', { messages: [{ role: 'user', content: text }] }),
+      a = r?.response;
+    if (a && typeof a === 'object' && typeof a.safe === 'boolean') return a.safe;
+    if (typeof a !== 'string') return null;
+    if (/^\s*safe\b/i.test(a)) return true;
+    return /^\s*unsafe\b/i.test(a) ? false : null;
+  } catch (e) {
+    return null;
+  }
+};

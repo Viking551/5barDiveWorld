@@ -1,0 +1,11 @@
+{
+  "name": "5bar-dive-world",
+  "version": "2.0.1",
+  "private": true,
+  "scripts": {
+    "start": "wrangler dev -c test/wrangler.jsonc",
+    "hochladen": "wrangler deploy",
+    "test": "node test/raum-test.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

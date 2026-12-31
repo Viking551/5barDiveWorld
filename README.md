@@ -1,0 +1,64 @@
+# 5bar Dive World (Version 2.0.1)
+
+Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
+Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
+
+## Ordner
+
+| Ordner | Inhalt |
+|---|---|
+| `spiel/` | das ganze Spiel, so wie es im Browser läuft |
+| `spiel/js/treffpunkt/` | alles für mehrere Leute, ein Thema pro Datei |
+| `server/` | der offene Raum auf Cloudflare: `raum.js` (Raum), `filter.js` (Chatfilter) |
+| `test/` | Testserver und Prüfung |
+
+## Wo ändere ich was?
+
+| Was | Datei in `spiel/js/` |
+|---|---|
+| Autos | `welt/autos.js` |
+| Restaurant, Seeterrasse, Steg | `welt/restaurant.js`, `welt/seeterrasse.js`, `welt/steg.js` |
+| Bäume, Büsche, Gras | `welt/baeume.js`, `welt/platzbaum.js`, `welt/buesche.js`, `welt/gras.js` |
+| Strasse, Parkplatz | `welt/strasse-immensee.js`, `welt/strasse-parkplatz.js` |
+| Berge, Wasser, Ufer | `welt/berge.js`, `welt/wasser.js`, `welt/ufer.js` |
+| Hechte, Egli, Trüschen, Krebs | `tauchplatz/hechte.js`, `egli-schwarm.js`, `trueschen-40m.js`, `kamberkrebs.js` |
+| Baum 25 m, Steilwand, Wrack | `tauchplatz/baum-25m.js`, `steilwand.js`, `wrack-53m.js` |
+| Shop innen, Mia | `laden/` |
+| Füllstation, Partnerlogos | `fuellstation/` |
+| Figuren, Frisuren | `figur/` |
+| Kleider, Tauchausrüstung | `kleider/` |
+| Artikel im Katalog | `katalog/` |
+| Fertige Sätze, Spielnamen | `treffpunkt/saetze.js` |
+| Winken, Jubeln | `treffpunkt/gesten.js` |
+
+Neue Dateien in `spiel/index.html` eintragen. Danach `node spiel/werkzeug/pruefen.js`.
+
+## Ausprobieren
+
+    npm install
+    npm start      # Testserver mit gespielter KI auf http://localhost:8787
+    npm test       # in einem zweiten Fenster
+
+## Auf Cloudflare stellen
+
+1. Cloudflare: Workers & Pages, «Create», «Import a repository», dieses Repository wählen.
+2. Deploy-Befehl `npx wrangler deploy`, sonst nichts ändern.
+3. Die Adresse endet auf `workers.dev`. Jede Änderung hier geht danach automatisch online.
+
+Freier Chat: in `wrangler.jsonc` bei `CHAT` `"an"` statt `"aus"` eintragen. Kinderfiguren sehen immer nur fertige Sätze.
+
+## Quellen
+
+
+- three.js r149 (MIT), geladen von cdn.jsdelivr.net
+- Körper, Haut und Haare: MakeHuman (CC0)
+- Schriften Barlow und Barlow Condensed: Google Fonts (OFL)
+- Logos, Motive und Produktbilder: © 5bar.ch, nicht zur Weiterverwendung freigegeben
+- Zugersee-Karte: eigene Bearbeitung, Geodaten © swisstopo
+- Seegrund: aus swissBATHY3D abgeleitet, © swisstopo
+- Musik und Geräusche: Pixabay (Content License), für diese Welt geschnitten und gemischt. Bitte nicht einzeln weitergeben, die Originale gibt es auf pixabay.com
+  - Schritte: «Walking on concrete»
+  - Tauchen: «Diving effect» von peterpiotr
+  - Laden: «Background music» von gr0za
+  - Draussen: «Nature» von monume
+- Fotos von Markus, Claudia und Mike: mit Einverständnis, nicht zur Weiterverwendung

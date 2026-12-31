@@ -1,0 +1,156 @@
+/* Verbindung zum Raum: kommen, gehen und was der Server meldet */
+import { SAETZE } from './saetze.js';
+import { Z, andere, eigen } from './zustand.js';
+import { meinAussehen, ausziehen } from './aussehen.js';
+import { schild, reden } from './schilder.js';
+import { knopf, liste } from './liste.js';
+
+const GRUND = {
+  link: 'Links gehen hier nicht.',
+  kontakt: 'Bitte keine Kontaktdaten oder persönlichen Fragen.',
+  ton: 'Das ging nicht durch. Bitte freundlich bleiben.',
+  langsam: 'Etwas langsamer, bitte.',
+  pause: 'Der Chat macht gerade Pause. Die fertigen Sätze gehen immer.',
+};
+let puls = 0;
+export const sag = (...m) => Z.ws?.readyState === 1 && Z.ws.send(JSON.stringify(m));
+export const verbinden = () => {
+  const a = new URL('raum', location.href);
+  a.protocol = a.protocol.replace('http', 'ws');
+  a.search = a.hash = '';
+  const s = (Z.ws = new WebSocket(a));
+  let offen = false;
+  s.onopen = () => {
+    offen = true;
+    Z.kleid = JSON.stringify(meinAussehen());
+    sag('hallo', { name: Z.name, ...meinAussehen() });
+    clearInterval(puls);
+    puls = setInterval(() => s.readyState === 1 && s.send('ping'), 25000);
+  };
+  s.onmessage = (e) => {
+    if (e.data === 'pong') return;
+    const m = JSON.parse(e.data);
+    ANTWORT[m[0]]?.(...m.slice(1));
+  };
+  s.onclose = () => {
+    if (Z.ws !== s) return;
+    clearInterval(puls);
+    aufraeumen();
+    if (!Z.gewollt) return;
+    Z.versuch++;
+    knopf();
+    if (Z.versuch > 6) {
+      Z.gewollt = false;
+      knopf();
+      return say('Der Treffpunkt ist gerade nicht erreichbar oder voll. Du spielst alleine weiter.', 5000);
+    }
+    setTimeout(() => Z.gewollt && verbinden(), Math.min(20000, 800 * 2 ** Z.versuch) * (0.7 + Math.random() * 0.6));
+    if (offen && Z.versuch === 1) say('Verbindung unterbrochen. Ich versuche es nochmals.', 3000);
+  };
+};
+export const aufraeumen = () => {
+  for (const id of [...andere.keys()]) entfernen(id);
+  Z.ich = null;
+  Z.gesendet = '';
+};
+export const verlassen = () => {
+  Z.gewollt = false;
+  const s = Z.ws;
+  Z.ws = null;
+  s?.close();
+  clearInterval(puls);
+  aufraeumen();
+  $('mpp').hidden = true;
+  if (eigen.el) eigen.el.hidden = true;
+  knopf();
+};
+const dazu = (id, n, c, p) => {
+  andere.set(id, {
+    id,
+    n,
+    c,
+    p,
+    x: null,
+    f: null,
+    el: schild(n),
+    bis: 0,
+    stumm: false,
+    gemeldet: false,
+    wink: 9,
+    art: '',
+    v: 0,
+    alt: true,
+    luft: 0,
+  });
+};
+const entfernen = (id) => {
+  const p = andere.get(id);
+  if (!p) return;
+  ausziehen(p);
+  p.el.remove();
+  andere.delete(id);
+};
+const ANTWORT = {
+  da(id, n, chat, leute) {
+    Z.versuch = 0;
+    Z.ich = { id, n, chat };
+    eigen.el ??= schild('');
+    eigen.el.lastChild.textContent = '';
+    for (const l of leute) dazu(...l);
+    knopf();
+    say(
+      leute.length
+        ? `Du bist ${n}. ${leute.length === 1 ? 'Jemand ist' : leute.length + ' Leute sind'} schon da.`
+        : `Du bist ${n}. Noch ist niemand da, bleib doch ein wenig.`,
+      4500,
+    );
+  },
+  neu(id, n, c, p) {
+    dazu(id, n, c, p);
+    knopf();
+    if (!FILM.an) say(`${n} ist gekommen.`, 2600);
+  },
+  weg(id) {
+    entfernen(id);
+    knopf();
+  },
+  p(l) {
+    for (const [id, ...p] of l) {
+      const a = andere.get(id);
+      if (a) a.p = p;
+    }
+  },
+  kleid(id, c) {
+    const a = andere.get(id);
+    if (a) {
+      a.c = c;
+      a.alt = true;
+    }
+  },
+  satz(id, nr) {
+    ANTWORT.chat(id, SAETZE[nr]);
+  },
+  chat(id, text) {
+    if (!text) return;
+    if (id === Z.ich?.id) return reden(eigen, text);
+    const a = andere.get(id);
+    if (a && !a.stumm) reden(a, text);
+  },
+  geste(id, art) {
+    const a = andere.get(id);
+    if (a) [a.wink, a.art] = [0, art];
+  },
+  darf(chat) {
+    if (Z.ich && Z.ich.chat !== chat) {
+      Z.ich.chat = chat;
+      liste();
+    }
+  },
+  nein(grund, rest) {
+    say((GRUND[grund] || 'Das ging nicht durch.') + (rest === 1 ? ' Beim nächsten Mal musst du eine Pause machen.' : ''), 4500);
+  },
+  raus() {
+    verlassen();
+    say('Du machst 15 Minuten Pause vom Treffpunkt. Alleine spielen geht weiter.', 6000);
+  },
+};
