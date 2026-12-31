@@ -126,16 +126,16 @@
   opacity: 0.8;
 }
 #mpp .klein,
-#mpd .klein {
+:is(#mpd, #mpv) .klein {
   margin: 10px 0 0;
   font-size: 14px;
   line-height: 1.4;
 }
 #mpp a,
-#mpd a {
+:is(#mpd, #mpv) a {
   color: #ffd95e;
 }
-#mpd {
+:is(#mpd, #mpv) {
   position: fixed;
   inset: 0;
   z-index: 3;
@@ -144,30 +144,30 @@
   padding: 16px;
   background: rgba(8, 16, 20, 0.6);
 }
-#mpd > div {
+:is(#mpd, #mpv) > div {
   width: min(420px, 100%);
   padding: 20px;
   border-radius: 10px;
   background: #15191b;
   color: #fff;
 }
-#mpd h2 {
+:is(#mpd, #mpv) h2 {
   font-size: 34px;
 }
-#mpd p {
+:is(#mpd, #mpv) p {
   margin: 12px 0 4px;
 }
-#mpd .wer {
+:is(#mpd, #mpv) .wer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-#mpd label {
+:is(#mpd, #mpv) label {
   display: block;
   margin: 12px 0 6px;
 }
-#mpd .wer input {
+:is(#mpd, #mpv) .wer input {
   flex: 1;
   min-height: 48px;
   padding: 0 12px;
@@ -180,14 +180,14 @@
 #mpf[data-nein] {
   color: #ffb38a;
 }
-#mpd button:disabled {
+:is(#mpd, #mpv) button:disabled {
   opacity: 0.55;
 }
-#mpd .q {
+:is(#mpd, #mpv) .q {
   background: #2b3236;
   color: #fff;
 }
-#mpd .act {
+:is(#mpd, #mpv) .act {
   display: grid;
   gap: 8px;
   margin-top: 16px;

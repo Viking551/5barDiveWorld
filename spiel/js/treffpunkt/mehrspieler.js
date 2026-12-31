@@ -1,6 +1,7 @@
 /* Treffpunkt: andere Leute im selben Raum sehen, winken und reden. Hier startet alles.
    Ohne Server (zum Beispiel als einfache Webseite) bleibt alles wie beim Alleinspielen.
      saetze.js       Spielnamen, fertige Sätze, Gesten (auch der Server liest diese Liste)
+     hinweis.js      Hinweis zum Chat vor dem Start
      begruessung.js  Frage beim Start
      verbindung.js   Verbindung zum Raum
      mitspieler.js   Figuren bewegen

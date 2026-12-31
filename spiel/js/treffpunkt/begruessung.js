@@ -3,6 +3,7 @@ import { FISCHE } from './saetze.js';
 import { Z } from './zustand.js';
 import { verbinden, verlassen } from './verbindung.js';
 import { knopf } from './liste.js';
+import { hinweis } from './hinweis.js';
 
 const HINWEIS = 'Frei wählbar, am besten nicht dein echter Name.',
   GRUND = {
@@ -84,5 +85,6 @@ const bereit = fetch('raum/da', { signal: AbortSignal.timeout(4000) })
 document.querySelector('.pick').addEventListener('click', async (e) => {
   if (!e.target.dataset.s || !(await bereit)) return;
   knopf();
+  await hinweis();
   fragen();
 });
