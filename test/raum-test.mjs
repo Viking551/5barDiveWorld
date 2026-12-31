@@ -28,7 +28,7 @@ await warte(300);
 const letzte = b.hat('p').at(-1)?.[1]?.[0];
 pruefe(
   'Position kommt an und ist begrenzt',
-  letzte?.[1] === 200 && letzte?.[2] === 0 && letzte?.[9] === '',
+  letzte?.[1] === 300 && letzte?.[2] === 0 && letzte?.[9] === '',
   JSON.stringify(letzte),
 );
 a.sag('satz', 1);

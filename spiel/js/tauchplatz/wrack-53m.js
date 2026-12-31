@@ -1,4 +1,4 @@
-/* Wrack, 53 m: Kajütboot nach dem Tauchvideo «1st Tec Dive». Es liegt rund 25 m hinter dem Ende der Steilwand.
+/* Wrack, 53 m: Kajütboot nach dem Tauchvideo «1st Tec Dive». Es liegt rund 60 m hinter dem Ende der Steilwand, Dach und Scheiben fehlen.
    Bug = +z. s läuft vom Heck (0) zum Bug (1), v quer von -1 bis 1 */
 {
   const LANG = 8.6,
@@ -23,8 +23,6 @@
         Z(s),
       ];
     },
-    /* halbe Innenbreite auf der Höhe y */
-    breitBei = (s, y) => wand(s, Math.max(0, Math.min(1, (y - kiel(s)) / (bord(s) - kiel(s)))) ** (1 / 1.7), 1, 0.1)[0],
     flaeche = (nu, nv, f, mat, uvx = 1) => {
       const P = [],
         U = [],
@@ -49,16 +47,6 @@
     },
     linie = (pts, r, mat, n = 40) => {
       const m = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V3(...p))), n, r, 6), mat);
-      g.add(m);
-      return m;
-    },
-    /* gerader Balken zwischen zwei Punkten */
-    balken = (a, b, d, h, mat) => {
-      const A = V3(...a),
-        B = V3(...b),
-        m = mesh(box(d, h, A.distanceTo(B)), mat);
-      m.position.copy(A).add(B).multiplyScalar(0.5);
-      m.lookAt(B);
       g.add(m);
       return m;
     };
@@ -147,31 +135,12 @@
   };
   for (const e of [-1, 1]) {
     flaeche(RAND.length - 1, 2, (u, v) => auf(Math.round(u * (RAND.length - 1)), e, v * 0.28 - 0.18), deck);
-    /* Gerippe: die Scheiben und das Dach fehlen */
-    const n = RAND.length - 1,
-      H = (i) => 0.86 - 0.5 * ss(9, n, i);
-    for (const i of [0, 3, 6, 10, 13, 16]) balken(auf(i, e, 0.06), auf(i, e, H(i)), 0.05, 0.05, holz);
-    linie(
-      RAND.map((_, i) => auf(i, e, H(i))),
-      0.032,
-      holz,
-    );
     linie(
       RAND.map((_, i) => auf(i, e, 0.1)),
       0.026,
       hell,
     );
   }
-  /* Querbalken des fehlenden Dachs, einer ist abgebrochen */
-  for (const [i, h] of [
-    [0, 0.88],
-    [6, 0.88],
-    [10, 0.84],
-    [13, 0.68],
-  ])
-    balken(auf(i, -1, h), auf(i, 1, h), 0.06, 0.05, holz);
-  balken(auf(3, -1, 0.86), [0.1, bord(0.4) - 0.25, Z(0.42)], 0.06, 0.05, holz);
-  balken([0, bord(0.55) + 0.9, Z(0.54)], [0.04, bord(KAJ) + 0.94, Z(KAJ)], 0.05, 0.05, holz);
   /* Schott hinten an der Kajüte: helle Wand mit offenem Durchgang */
   const yS = bord(KAJ);
   for (const [x, b] of [
@@ -179,7 +148,6 @@
     [0.73, 0.66],
   ])
     g.add(mesh(box(b, 0.95, 0.05), deck, x, yS - 0.2, Z(KAJ)));
-  g.add(mesh(box(2.3, 0.2, 0.07), hell, 0, yS + 0.86, Z(KAJ)), mesh(box(0.8, 0.44, 0.04), deck, -0.7, yS + 0.56, Z(KAJ)));
   /* Steuerstand und zwei Bänke */
   g.add(mesh(box(0.62, 0.5, 0.4), deck, 0.62, yS - 0.42, Z(KAJ) - 0.32));
   const rad = mesh(new THREE.TorusGeometry(0.19, 0.016, 8, 30), dunkel, 0.62, yS - 0.04, Z(KAJ) - 0.56);
@@ -255,5 +223,5 @@
   world.wrack = g;
   KUGELN.push([x, y + 0.3, z, 1.25]);
   for (const l of [-2.4, 2.2]) KUGELN.push([x + f[0] * l, y + 0.2 + (b(l, 0) - b(0, 0)) * 0.8, z + f[1] * l, 1.0]);
-  spot('wrack', 'Das Bootswrack auf 53 m, hinter der Steilwand. Tiefer geht es heute nicht.', x, y + 1.2, z, 8);
+  spot('wrack', 'Das Bootswrack auf 53 m, weit hinter der Steilwand. Tiefer geht es heute nicht.', x, y + 1.2, z, 8);
 }

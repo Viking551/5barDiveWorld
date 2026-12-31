@@ -143,7 +143,7 @@ export class Raum extends DurableObject {
       /* x, y, z, Richtung, Tempo, schwimmt, Oberfläche, ausgerüstet, Ort */
       const q = m.slice(1);
       ich.p = [
-        zahl(q[0], -200, 200),
+        zahl(q[0], -200, 300),
         zahl(q[1], -60, 40),
         zahl(q[2], -200, 60),
         zahl(q[3], -7, 7),

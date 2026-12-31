@@ -110,7 +110,7 @@ function seeTiefe(x, s) {
   return d + Math.max(0, s - 150) * 0.35;
 }
 /* Absatz im Hang, auf dem das Bootswrack liegt: [x, z, Tiefe] */
-const WRACKPLATZ = [166, -80, 53];
+const WRACKPLATZ = [203, -75.5, 53];
 function ground(x, z) {
   const e = z + shore(x, z);
   if (e >= 0) {
@@ -141,7 +141,7 @@ function ground(x, z) {
   }
   const d = Math.max(0, seeTiefe(X, s)),
     y = -0.04 - d + wob(x * 1.4, z * 1.4) * Math.min(1.1, d * 0.09);
-  if (x > 148 && x < 184 && z < -66 && z > -94) {
+  if (Math.abs(x - WRACKPLATZ[0]) < 18 && Math.abs(z - WRACKPLATZ[1]) < 12) {
     const [wx, wz, wt] = WRACKPLATZ,
       w = 1 - ss(0.45, 1, Math.hypot((x - wx) / 17, (z - wz) / 11));
     return y + (-wt + (z - wz) * 0.16 + wob(x * 1.1, z * 1.1) * 0.16 - y) * w;

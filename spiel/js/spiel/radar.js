@@ -6,7 +6,7 @@ const plan = (() => {
   c.width = c.height = n;
   const g = c.getContext('2d'),
     I = g.createImageData(n, n),
-    X = (i) => 200 - (i / n) * 282,
+    X = (i) => 245 - (i / n) * 327,
     Z = (j) => 60 - (j / n) * 220;
   for (let j = 0; j < n; j++)
     for (let i = 0; i < n; i++) {
@@ -35,7 +35,7 @@ const plan = (() => {
   g.putImageData(I, 0, 0);
   const R_ = (x0, x1, z0, z1, c) => {
     g.fillStyle = c;
-    g.fillRect(((200 - x1) / 282) * n, ((60 - z1) / 220) * n, ((x1 - x0) / 282) * n, ((z1 - z0) / 220) * n);
+    g.fillRect(((245 - x1) / 327) * n, ((60 - z1) / 220) * n, ((x1 - x0) / 327) * n, ((z1 - z0) / 220) * n);
   };
   R_(-28, 68, 14.7, 20.1, '#d3d4d2');
   R_(STEG.x - 1, STEG.x + 1, STEG.vorn, STEG.oben, '#c9b48c');
@@ -61,8 +61,8 @@ function karteMalen() {
   g.translate(s / 2, s * 0.6);
   g.rotate(yaw);
   const k = s / 62;
-  g.scale((k * 282) / 512, (k * 220) / 512);
-  g.drawImage(plan, (-(200 - pos.x) / 282) * 512, (-(60 - pos.z) / 220) * 512);
+  g.scale((k * 327) / 512, (k * 220) / 512);
+  g.drawImage(plan, (-(245 - pos.x) / 327) * 512, (-(60 - pos.z) / 220) * 512);
   g.restore();
   g.save();
   g.translate(s / 2, s * 0.6);

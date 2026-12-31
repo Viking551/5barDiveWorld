@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.0.7)
+# 5bar Dive World (Version 2.0.8)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
