@@ -348,3 +348,8 @@
     bottom: 40px;
   }
 }
+
+#card button.q {
+  background: #2b3236;
+  color: #fff;
+}

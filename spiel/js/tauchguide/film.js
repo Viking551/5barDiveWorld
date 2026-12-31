@@ -2,7 +2,7 @@
 /* allein = im Treffpunkt rödelt jeder für sich an, der Buddy ist dann ein anderer Spieler */
 const FILM = { an: false, allein: false, ruestet: false };
 {
-  /* pa = wer mitkommt (Nik oder dein Buddy), dn = derselbe im Trocki, art = 'guide' oder 'ruesten' */
+  /* pa = wer mitkommt (Nik oder dein Buddy), dn = derselbe im Trocki, art = 'guide', 'ruesten' oder 'buddy' */
   let R_, ich, dn, pa, art, key, sz, i, s, bild, alles, kam, blick, atem;
   const C = V3(0, 0, 0),
     T_ = V3(0, 0, -1),
@@ -54,7 +54,7 @@ const FILM = { an: false, allein: false, ruestet: false };
     BX = BANK.x - 0.27,
     DX = BX - 0.55,
     [Z1, Z2] = BANK.z,
-    platz = () => [[ich, Z1, BANK.plaetze[0]], ...(FILM.allein ? [] : [[dn, Z2, BANK.plaetze[1]]])];
+    platz = () => [...(art === 'buddy' ? [] : [[ich, Z1, BANK.plaetze[0]]]), ...(FILM.allein ? [] : [[dn, Z2, BANK.plaetze[1]]])];
   /* Szenen: d = Dauer, an = beim Schnitt, los(u, dt) = pro Bild, u von 0 bis 1 */
   /* Zusatzausrüstung: [Name, Lage auf der Bank x, z, Hand, Untertitel]. Blick zur Bank: links ist -z */
   const PACK = 9.6,
@@ -504,6 +504,72 @@ const FILM = { an: false, allein: false, ruestet: false };
       schau(XT + 0.3 - 0.5 * u, y + 1.5, ZV - D, XT, y + 1.15, ZV);
     },
   };
+  /* Du bist schon ausgerüstet und fragst Sina oder Luca: anziehen, anrödeln, Buddycheck */
+  const mitBuddy = (S) => {
+    const BLICK = Math.PI / 2,
+      warten = (dt) => ich.animate(dt, t + 1, 0, false),
+      /* die eigene Seite der Bank ist schon leer */
+      leer = () => Object.values(BANK.plaetze[0]).forEach((q) => (q.visible = false));
+    return [
+      {
+        d: 5.2,
+        an() {
+          zeige(ich, pa);
+          BANK.voll();
+          leer();
+          ich.cfg.zeig = LAND;
+          hin(ich, V1 + 0.1, ZV, -BLICK - 0.35);
+          hin(pa, V2 - 0.1, ZV, BLICK + 0.35);
+          ruhe(ich, pa);
+        },
+        los(u, dt) {
+          const f = ss(0.04, 0.12, u) * (1 - ss(0.36, 0.44, u)),
+            a = ss(0.48, 0.56, u) * (1 - ss(0.9, 1, u));
+          text(u < 0.46 ? 'Du: Willst du mein Buddy sein?' : pa.name + ': Klar, gerne! Ich ziehe mich schnell an.');
+          ich.cfg.geste = f > 0 ? { w: f, R: [0.5 + 0.05 * Math.sin(t * 5), 0.1, 1.2, 0.3, 0.8], head: [0.03, 0, 0] } : null;
+          pa.cfg.geste = a > 0 ? { w: a, R: [0.72, 0.06, 1.7, 0.2, 0.7], head: [0.05 + 0.08 * Math.sin(u * 45), 0, 0] } : null;
+          warten(dt);
+          pa.animate(dt, t, 0, false);
+          schau(XT + 0.4 - 0.4 * u, Y0 + 1.55, ZV - 2.9 * breit(), XT, Y0 + 1.15, ZV);
+        },
+      },
+      {
+        /* Drehung, in der Mitte sitzt der Trocki */
+        d: 2.2,
+        an() {
+          ich.cfg.geste = pa.cfg.geste = null;
+          dn.cfg.zeig = [];
+          text('Zuerst in den Trocki.');
+        },
+        los(u, dt) {
+          const v = ss(0.05, 0.9, u),
+            f = v > 0.5 ? dn : pa;
+          pa.root.visible = f === pa;
+          dn.root.visible = f === dn;
+          hin(f, V2 - 0.1, ZV, BLICK + 0.35 + v * Math.PI * 2);
+          f.animate(dt, t, 0, false);
+          warten(dt);
+          schau(XT, Y0 + 1.5, ZV - 2.9 * breit(), XT, Y0 + 1.1, ZV);
+        },
+      },
+      {
+        ...S[2],
+        an() {
+          S[2].an();
+          leer();
+          ich.cfg.zeig = LAND;
+          hin(ich, 1.35, 22.75, 2.2);
+          ruhe(ich);
+          text(pa.name + ' geht rückwärts an die Bank und ins Doppel 12.');
+        },
+        los(u, dt) {
+          S[2].los(u, dt);
+          warten(dt);
+        },
+      },
+      S[4],
+    ];
+  };
   /* Beide Taucher auf dem Weg: Nik vorne, du schräg dahinter */
   const paar = (z, dt, oben) => {
     const r = R_;
@@ -701,11 +767,11 @@ const FILM = { an: false, allein: false, ruestet: false };
     ICH.wz = -99;
     ICH.dreh = 0;
     me.cfg.geste = null;
-    raumwechsel(a === 'ruesten' ? 'Rüstbank' : 'Tauchgang', world, () => {
-      BUDDY.ablegen();
+    raumwechsel(a !== 'guide' ? 'Rüstbank' : 'Tauchgang', world, () => {
+      if (a !== 'buddy') BUDDY.ablegen();
       art = a;
-      FILM.ruestet = a === 'ruesten';
-      FILM.allein = FILM.ruestet && !!window.MP?.ich;
+      FILM.ruestet = a !== 'guide';
+      FILM.allein = a === 'ruesten' && !!window.MP?.ich;
       R_ = ROUTEN[level];
       kam = V3(0, 0, 0);
       blick = V3(0, 0, 0);
@@ -722,11 +788,13 @@ const FILM = { an: false, allein: false, ruestet: false };
       sz = szenen();
       if (a === 'ruesten') sz.length = 5; // bis und mit Buddycheck
       if (FILM.allein) sz[4] = selberPruefen;
+      if (a === 'buddy') sz = mitBuddy(sz);
       schnitt(0);
     });
   };
   FILM.start = (level) => beginne('guide', nik, level);
   FILM.ruesten = () => beginne('ruesten', kumpel, 'owd');
+  FILM.mitBuddy = () => beginne('buddy', kumpel, 'owd');
   FILM.springe = (n, z = 0) => {
     schnitt(n);
     s = z;
@@ -791,7 +859,7 @@ const FILM = { an: false, allein: false, ruestet: false };
       kumpel.h = Math.PI;
       swim = false;
       camY = null;
-      if (art === 'ruesten') {
+      if (art !== 'guide') {
         /* ausgerüstet und zu zweit bereit zum Tauchen */
         pos.set(1.9, tritt(1.9, 19), 19);
         heading = yaw = Math.PI;
@@ -806,7 +874,7 @@ const FILM = { an: false, allein: false, ruestet: false };
           /* nicht alle auf demselben Fleck */
           pos.x += (((MP.ich?.id || 0) % 5) - 2) * 0.45;
           kumpel.war = true;
-          return kumpel.say('Bereit! Warte auf deinen Buddy, dann taucht ihr zusammen ab.', 6);
+          return kumpel.say('Bereit! Tauch mit jemandem aus dem Raum, oder frag mich als Buddy.', 6);
         }
         kumpel.say('Buddycheck ok! Ich bleibe neben dir. Die Stufen sind gleich gegenüber.', 6);
         return;

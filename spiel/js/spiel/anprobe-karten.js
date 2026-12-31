@@ -106,7 +106,7 @@ $('card').onclick = (e) => {
   const lv = e.target.closest('[data-level]');
   if (mode === 'walk' && lv) return FILM.start(lv.dataset.level);
   if (mode === 'walk' && d.nik) return nikFragt();
-  if (mode === 'walk' && d.bank) return bankKlick();
+  if (mode === 'walk' && d.bank) return bankKlick(d.bank);
   if (mode === 'walk' && d.fuell) return DOPPEL.start();
   if (mode !== 'laden' && !(mode === 'walk' && d.id)) return;
   if (d.lina) LINA.red();

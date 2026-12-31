@@ -54,17 +54,19 @@ function bankKarte() {
       Math.hypot(pos.x - 3.6, pos.z - 20.2) < 1.1 ||
       Math.hypot(pos.x - kumpel.x, pos.z - kumpel.z) < 1.3);
   if (!da) return false;
-  const k = 'bank' + BUDDY.an + !!window.MP?.ich;
+  const k = 'bank' + BUDDY.an + !!BUDDY.f + !!window.MP?.ich;
   if (karte === k) return true;
   karte = k;
   const e = $('card');
   e.style.opacity = 1;
   e.style.pointerEvents = '';
   e.hidden = false;
-  e.innerHTML = `<div><button data-bank="1">${BUDDY.an ? 'Ausrüstung ablegen' : window.MP?.ich ? 'Anrödeln' : 'Mit ' + kumpel.name + ' anrödeln'}</button></div>`;
+  const frage = BUDDY.an && !BUDDY.f ? `<button data-bank="2">${kumpel.name} als Buddy fragen</button>` : '';
+  e.innerHTML = `<div>${frage}<button data-bank="1"${frage && ' class="q"'}>${BUDDY.an ? 'Ausrüstung ablegen' : window.MP?.ich ? 'Anrödeln' : 'Mit ' + kumpel.name + ' anrödeln'}</button></div>`;
   return true;
 }
-function bankKlick() {
+function bankKlick(nr) {
+  if (nr === '2') return FILM.mitBuddy();
   if (BUDDY.an) {
     mode = 'wait';
     fade(() => {
@@ -142,6 +144,8 @@ function buddyTick(dt) {
           : `Hoi, ich bin ${kumpel.name}, dein Buddy. Zuerst anrödeln, dann Buddycheck, dann tauchen!`,
         6,
       );
+    if (nah && !kumpel.war && nik.tt <= 0 && BUDDY.an)
+      kumpel.say('Suchst du noch einen Buddy? Frag mich, ich komme gerne mit!', 5);
     kumpel.war = nah || (kumpel.war && d < 7);
     kumpel.tt -= dt;
     if (kumpel.tt <= 0 || d > 6 || swim) return false;

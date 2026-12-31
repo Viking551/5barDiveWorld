@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.0.5)
+# 5bar Dive World (Version 2.0.6)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
@@ -46,6 +46,17 @@ Neue Dateien in `spiel/index.html` eintragen. Danach `node spiel/werkzeug/pruefe
 1. Cloudflare: Workers & Pages, «Create», «Import a repository», dieses Repository wählen.
 2. Deploy-Befehl `npx wrangler deploy`, sonst nichts ändern.
 3. Die Adresse endet auf `workers.dev`. Jede Änderung hier geht danach automatisch online.
+
+### Eigene Adresse diveworld.5bar.ch
+
+Ordner `adresse/`: ein Cloudflare-Pages-Projekt, damit ein CNAME bei Hostpoint genügt. Es liefert das Spiel aus und gibt nur `/raum` an den Worker weiter.
+
+| Feld bei Cloudflare | Wert |
+| --- | --- |
+| Projektname | `diveworld` |
+| Build command | `mkdir -p public && cp -r ../spiel/. public/` |
+| Build output directory | `public` |
+| Root directory | `adresse` |
 
 Freier Chat: in `wrangler.jsonc` bei `CHAT` `"an"` oder `"aus"`. Kinderfiguren sehen immer nur fertige Sätze. Ob Raum und KI-Filter laufen, zeigt `werkzeug/raum-probe.html` auf der Webseite.
 
