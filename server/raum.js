@@ -2,11 +2,12 @@
    Der Server prüft alles, was von den Browsern kommt, und gibt es an die anderen weiter. Gespeichert wird nichts. */
 import { DurableObject } from 'cloudflare:workers';
 import { FISCHE, SAETZE, GESTEN } from '../spiel/js/treffpunkt/saetze.js';
-import { festeRegeln, kiErlaubt } from './filter.js';
+import { festeRegeln, harmlos, kiErlaubt } from './filter.js';
 
 const PLAETZE = 20, // so viele Leute pro Raum
   RAEUME = 5, // so viele Räume höchstens
   TAKT = 120, // ms, so oft gehen Positionen hinaus
+  HOERWEITE = 20, // Meter, so weit reicht der Chat
   SPERRE = 15 * 60e3,
   ORTE = ['', 'see', 'shop', 'studio'];
 
@@ -132,23 +133,7 @@ export class Raum extends DurableObject {
     ich.seit = Date.now();
     const [art, a, b] = m;
 
-    if (art === 'hallo' && !ich.da) {
-      const i = zahl(a?.name?.[0], 0, FISCHE.length - 1) | 0;
-      ich.n = `${FISCHE[i]} ${zahl(a?.name?.[1], 1, 99) | 0 || 1}`;
-      ich.c = aussehen(a);
-      ich.da = true;
-      ws.serializeAttachment(ich);
-      const chat = this.env.CHAT === 'an' && ich.c.sex !== 'k';
-      this.an(ws, [
-        'da',
-        ich.id,
-        ich.n,
-        chat,
-        [...this.leute.values()].filter((p) => p.da && p !== ich).map((p) => [p.id, p.n, p.c, p.p]),
-      ]);
-      this.alle(['neu', ich.id, ich.n, ich.c, null], ws);
-      return;
-    }
+    if (art === 'hallo' && !ich.da) return this.hallo(ws, ich, a);
     if (!ich.da) return;
 
     if (art === 'p') {
@@ -180,11 +165,59 @@ export class Raum extends DurableObject {
     } else if (art === 'geste') {
       if (!GESTEN.includes(a) || !this.darf(ws, 'geste', 0.5, 4)) return;
       this.alle(['geste', ich.id, a], ws);
+    } else if (art === 'frage') {
+      /* Einladung zum Chatten, nur an jemanden in der Nähe */
+      if (!this.darf(ws, 'frage', 0.15, 3)) return;
+      for (const [w, p] of this.nah(ich)) if (p.id === a) this.an(w, ['frage', ich.id]);
+    } else if (art === 'tippt') {
+      if (this.env.CHAT !== 'an' || ich.c.sex === 'k' || !this.darf(ws, 'tippt', 0.6, 3)) return;
+      for (const [w, p] of this.nah(ich)) if (p.c.sex !== 'k') this.an(w, ['tippt', ich.id]);
     } else if (art === 'chat') {
       await this.chat(ws, ich, a);
     } else if (art === 'melden') {
       this.melden(ich, a);
     }
+  }
+
+  /* Hereinkommen. Der Spielname ist frei, muss aber durch dieselben Filter wie der Chat */
+  async hallo(ws, ich, a) {
+    if (ich.kommt) return;
+    if (!this.darf(ws, 'name', 0.2, 6)) return this.an(ws, ['nein', 'langsam']);
+    ich.kommt = true;
+    const n = await this.name(a?.name);
+    ich.kommt = false;
+    if (!this.leute.has(ws)) return;
+    if (!n.ok) return this.an(ws, ['name', n.grund]);
+    /* gleiche Namen bekommen eine Nummer */
+    const da = new Set([...this.leute.values()].filter((p) => p.da).map((p) => p.n.toLowerCase()));
+    let name = n.ok;
+    for (let i = 2; da.has(name.toLowerCase()); i++) name = `${n.ok} ${i}`;
+    ich.n = name;
+    ich.c = aussehen(a);
+    ich.da = true;
+    ws.serializeAttachment(ich);
+    const chat = this.env.CHAT === 'an' && ich.c.sex !== 'k';
+    this.an(ws, [
+      'da',
+      ich.id,
+      ich.n,
+      chat,
+      [...this.leute.values()].filter((p) => p.da && p !== ich).map((p) => [p.id, p.n, p.c, p.p]),
+    ]);
+    this.alle(['neu', ich.id, ich.n, ich.c, null], ws);
+  }
+  async name(roh) {
+    const n = String(roh ?? '')
+      .normalize('NFC')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!/^[\p{L}\p{N}][\p{L}\p{N} ._'-]{1,15}$/u.test(n)) return { grund: 'form' };
+    if (FISCHE.some((f) => new RegExp(`^${f} \\d{1,2}$`).test(n))) return { ok: n };
+    /* niemand soll sich als 5bar oder als Figur aus dem Spiel ausgeben */
+    if (/5\s*bar|admin|moderator|^(mia|alea|nik|sina|luca)$/i.test(n)) return { grund: 'vergeben' };
+    if (festeRegeln(n)) return { grund: 'ton' };
+    const ok = await kiErlaubt(this.env, `Mein Spielname ist ${n}.`);
+    return ok ? { ok: n } : { grund: ok === null ? 'pause' : 'ton' };
   }
 
   hinaus() {
@@ -195,7 +228,21 @@ export class Raum extends DurableObject {
     if (Date.now() - (this.gefegt || 0) > 20e3) this.fegen();
   }
 
-  /* Freier Text: zuerst feste Regeln, dann die KI. Ohne klares Ja der KI kommt nichts durch */
+  /* Wer in Hörweite ist: gleicher Ort, höchstens HOERWEITE Meter */
+  nah(ich) {
+    return [...this.leute].filter(
+      ([, p]) =>
+        p !== ich &&
+        p.da &&
+        p.p &&
+        ich.p &&
+        ich.p[8] &&
+        p.p[8] === ich.p[8] &&
+        Math.hypot(p.p[0] - ich.p[0], p.p[1] - ich.p[1], p.p[2] - ich.p[2]) <= HOERWEITE,
+    );
+  }
+  /* Freier Text: zuerst feste Regeln, dann die KI. Ohne klares Ja der KI kommt nichts durch.
+     Kinderfiguren schreiben und lesen keinen freien Text */
   async chat(ws, ich, text) {
     if (this.env.CHAT !== 'an' || ich.c.sex === 'k' || typeof text !== 'string') return;
     text = text
@@ -204,14 +251,19 @@ export class Raum extends DurableObject {
       .trim()
       .slice(0, 120);
     if (!text) return;
-    if (!this.darf(ws, 'reden', 0.4, 4)) return this.an(ws, ['nein', 'langsam']);
-    const grund = festeRegeln(text);
+    if (!this.darf(ws, 'schreiben', 0.8, 5)) return this.an(ws, ['nein', 'langsam']);
+    const da = this.nah(ich);
+    if (!da.some(([, p]) => p.c.sex !== 'k')) return this.an(ws, ['nein', da.length ? 'kind' : 'leer']);
+    const grund = festeRegeln(text, ich.letzte);
+    ich.letzte = [...(ich.letzte || []), text].slice(-3);
     if (grund) return this.strafe(ws, ich, grund);
-    const ok = await kiErlaubt(this.env, text);
+    const ok = harmlos(text) || (await kiErlaubt(this.env, text));
     if (!this.leute.has(ws)) return;
     if (ok === null) return this.an(ws, ['nein', 'pause']);
     if (!ok) return this.strafe(ws, ich, 'ton');
-    this.alle(['chat', ich.id, text]);
+    const s = JSON.stringify(['chat', ich.id, text]);
+    this.an(ws, s);
+    for (const [w, p] of this.nah(ich)) if (p.c.sex !== 'k') this.an(w, s);
   }
   strafe(ws, ich, grund) {
     ich.strafe++;

@@ -2,7 +2,7 @@
 export const Z = {
   ws: null, // Verbindung
   ich: null, // { id, n, chat }, sobald man im Raum ist
-  name: null, // [Fisch, Nummer]
+  name: '', // Spielname
   gewollt: false, // will zusammen spielen
   kannMit: false, // es gibt einen Server
   versuch: 0,

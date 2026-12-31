@@ -7,7 +7,8 @@
      aussehen.js     Kleider der anderen
      gesten.js       Winken, Jubeln
      schilder.js     Namen und Sprechblasen
-     liste.js        Knopf und Fenster */
+     liste.js        Knopf und Fenster
+     chat.js         Kärtchen «Chatten» und Live-Chat */
 import { Z, andere, eigen } from './zustand.js';
 import { tick } from './mitspieler.js';
 import { sag, verbinden, aufraeumen } from './verbindung.js';

@@ -163,8 +163,25 @@
   justify-content: space-between;
   gap: 12px;
 }
-#mpd .wer b {
-  font-size: 30px;
+#mpd label {
+  display: block;
+  margin: 12px 0 6px;
+}
+#mpd .wer input {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #58636a;
+  border-radius: 6px;
+  background: #0e1214;
+  color: #fff;
+  font: 600 20px Barlow, system-ui, sans-serif;
+}
+#mpf[data-nein] {
+  color: #ffb38a;
+}
+#mpd button:disabled {
+  opacity: 0.55;
 }
 #mpd .q {
   background: #2b3236;
@@ -175,8 +192,159 @@
   gap: 8px;
   margin-top: 16px;
 }
+.film #mpc,
+.film #mpt,
 .film #mpb,
 .film #mpp,
 .film #mpl {
   display: none;
+}
+
+/* Kärtchen, wenn jemand in der Nähe ist */
+#mpc {
+  position: fixed;
+  left: 50%;
+  bottom: 172px;
+  z-index: 1;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(14, 18, 20, 0.9);
+  color: #fff;
+  text-align: center;
+}
+#mpc p {
+  margin: 0 0 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#mpc div {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+#mpc button,
+#mpt button {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  background: #2b3236;
+  color: #fff;
+}
+#mpc button.g,
+#mpt button.g {
+  background: var(--pike);
+  color: #14181a;
+}
+/* Chatfenster: auf dem Handy oben, damit die Tastatur nichts verdeckt */
+#mpt {
+  position: fixed;
+  inset: 68px 12px auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: min(330px, 44dvh);
+  border-radius: 8px;
+  background: rgba(14, 18, 20, 0.93);
+  color: #fff;
+  color-scheme: dark;
+  overflow: hidden;
+}
+#mpt header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+}
+#mpt header b {
+  font-size: 20px;
+}
+#mpt .v {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 12px 8px;
+}
+#mpt .v p {
+  align-self: flex-start;
+  max-width: 84%;
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: #2b3236;
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#mpt .v small {
+  display: block;
+  font-size: 13px;
+  color: #ffd95e;
+}
+#mpt .v .ich {
+  align-self: flex-end;
+  background: #0c6a68;
+}
+#mpt .v .wartet {
+  opacity: 0.6;
+}
+#mpt .v .h,
+#mpt .v .nein {
+  align-self: center;
+  max-width: 100%;
+  padding: 2px 6px;
+  background: none;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0.85;
+}
+#mpt .v .nein {
+  color: #ffb38a;
+  opacity: 1;
+}
+#mpt .s {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#mpt .s button {
+  flex: none;
+}
+#mpt form {
+  display: flex;
+  gap: 7px;
+  padding: 0 12px 12px;
+}
+#mpt input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #58636a;
+  border-radius: 6px;
+  background: #0e1214;
+  color: #fff;
+  font: 16px Barlow, system-ui, sans-serif;
+}
+#mpt .klein {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 14px;
+}
+@media (min-width: 760px) {
+  #mpt {
+    inset: auto 20px 20px auto;
+    width: 360px;
+    height: min(440px, calc(100dvh - 150px));
+  }
+  #mpc {
+    bottom: 40px;
+  }
 }

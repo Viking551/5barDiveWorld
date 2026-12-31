@@ -4,6 +4,7 @@ import { meinAussehen, kleiden, ausziehen } from './aussehen.js';
 import { belegt, zeigSchild } from './schilder.js';
 import { geste } from './gesten.js';
 import { sag } from './verbindung.js';
+import { chatTick } from './chat.js';
 
 const ORT = { see: () => world, shop: () => inn, studio: () => stu },
   /* so viele Figuren werden höchstens gezeichnet */
@@ -72,6 +73,7 @@ export function tick(dt) {
       p.x = null;
     }
   }
+  chatTick();
   hier.sort((a, b) => a.nah - b.nah);
   hier.forEach((p, i) => {
     if (i >= FIGUREN) {

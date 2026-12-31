@@ -8,5 +8,7 @@
   // SQLite-Klasse: nur diese Art gibt es im Gratisplan
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TestRaum"] }],
   // Freier Chat mit KI-Filter: "an" oder "aus". Fertige Sätze gehen immer
+  // Fehler des KI-Filters sind bei Cloudflare unter «Observability» sichtbar
+  "observability": { "enabled": true },
   "vars": { "CHAT": "an" }
 }

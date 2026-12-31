@@ -9,5 +9,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Raum"] }],
   "ai": { "binding": "AI" },
   // Freier Chat mit KI-Filter: "an" oder "aus". Fertige Sätze gehen immer
-  "vars": { "CHAT": "aus" }
+  // Fehler des KI-Filters sind bei Cloudflare unter «Observability» sichtbar
+  "observability": { "enabled": true },
+  "vars": { "CHAT": "an" }
 }

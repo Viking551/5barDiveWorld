@@ -4,6 +4,8 @@ import { Z, andere, eigen } from './zustand.js';
 import { meinAussehen, ausziehen } from './aussehen.js';
 import { schild, reden } from './schilder.js';
 import { knopf, liste } from './liste.js';
+import { drin, nameNein } from './begruessung.js';
+import { nachricht, abgelehnt, schreibt, gefragt, rechte, leeren } from './chat.js';
 
 const GRUND = {
   link: 'Links gehen hier nicht.',
@@ -11,6 +13,8 @@ const GRUND = {
   ton: 'Das ging nicht durch. Bitte freundlich bleiben.',
   langsam: 'Etwas langsamer, bitte.',
   pause: 'Der Chat macht gerade Pause. Die fertigen Sätze gehen immer.',
+  leer: 'Es ist niemand nah genug. Geh etwas näher hin.',
+  kind: 'Hier spielt ein Kind mit. Es sieht nur fertige Sätze.',
 };
 let puls = 0;
 export const sag = (...m) => Z.ws?.readyState === 1 && Z.ws.send(JSON.stringify(m));
@@ -41,6 +45,7 @@ export const verbinden = () => {
     knopf();
     if (Z.versuch > 6) {
       Z.gewollt = false;
+      drin();
       knopf();
       return say('Der Treffpunkt ist gerade nicht erreichbar oder voll. Du spielst alleine weiter.', 5000);
     }
@@ -51,6 +56,7 @@ export const verbinden = () => {
 export const aufraeumen = () => {
   for (const id of [...andere.keys()]) entfernen(id);
   Z.ich = null;
+  leeren();
   Z.gesendet = '';
 };
 export const verlassen = () => {
@@ -91,7 +97,9 @@ const entfernen = (id) => {
   andere.delete(id);
 };
 const ANTWORT = {
+  name: nameNein,
   da(id, n, chat, leute) {
+    drin();
     Z.versuch = 0;
     Z.ich = { id, n, chat };
     eigen.el ??= schild('');
@@ -130,8 +138,11 @@ const ANTWORT = {
   satz(id, nr) {
     ANTWORT.chat(id, SAETZE[nr]);
   },
+  frage: gefragt,
+  tippt: schreibt,
   chat(id, text) {
     if (!text) return;
+    nachricht(id, text);
     if (id === Z.ich?.id) return reden(eigen, text);
     const a = andere.get(id);
     if (a && !a.stumm) reden(a, text);
@@ -143,14 +154,17 @@ const ANTWORT = {
   darf(chat) {
     if (Z.ich && Z.ich.chat !== chat) {
       Z.ich.chat = chat;
+      rechte();
       liste();
     }
   },
   nein(grund, rest) {
-    say((GRUND[grund] || 'Das ging nicht durch.') + (rest === 1 ? ' Beim nächsten Mal musst du eine Pause machen.' : ''), 4500);
+    const s = (GRUND[grund] || 'Das ging nicht durch.') + (rest === 1 ? ' Beim nächsten Mal musst du eine Pause machen.' : '');
+    if (!abgelehnt(s)) say(s, 4500);
   },
   raus() {
     verlassen();
+    drin();
     say('Du machst 15 Minuten Pause vom Treffpunkt. Alleine spielen geht weiter.', 6000);
   },
 };

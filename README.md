@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.0.1)
+# 5bar Dive World (Version 2.0.2)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
@@ -30,6 +30,7 @@ Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
 | Artikel im Katalog | `katalog/` |
 | Fertige Sätze, Spielnamen | `treffpunkt/saetze.js` |
 | Winken, Jubeln | `treffpunkt/gesten.js` |
+| Chatfenster und Kärtchen | `treffpunkt/chat.js` |
 
 Neue Dateien in `spiel/index.html` eintragen. Danach `node spiel/werkzeug/pruefen.js`.
 
@@ -45,7 +46,7 @@ Neue Dateien in `spiel/index.html` eintragen. Danach `node spiel/werkzeug/pruefe
 2. Deploy-Befehl `npx wrangler deploy`, sonst nichts ändern.
 3. Die Adresse endet auf `workers.dev`. Jede Änderung hier geht danach automatisch online.
 
-Freier Chat: in `wrangler.jsonc` bei `CHAT` `"an"` statt `"aus"` eintragen. Kinderfiguren sehen immer nur fertige Sätze.
+Freier Chat: in `wrangler.jsonc` bei `CHAT` `"an"` oder `"aus"`. Kinderfiguren sehen immer nur fertige Sätze. Ob Raum und KI-Filter laufen, zeigt `werkzeug/raum-probe.html` auf der Webseite.
 
 ## Quellen
 

@@ -43,9 +43,12 @@
 <div id="gross" role="dialog" aria-modal="true" aria-label="Karte des Zugersees" hidden><svg id="ksvg" xmlns="http://www.w3.org/2000/svg"></svg><p>Mit zwei Fingern zoomen, mit einem schieben</p><button id="kzu">Schliessen</button></div>
 <div id="film" hidden><b class="num" id="ftief" hidden></b><canvas id="fprofil" role="img" aria-label="Tauchprofil: Tiefe und Zeit" hidden></canvas><p id="ftext" role="status"></p><button id="fweg">Überspringen</button></div>
 <section id="mpp" hidden aria-label="Treffpunkt"></section>
+<div id="mpc" role="status" hidden></div>
+<section id="mpt" hidden aria-label="Chat"></section>
 <div id="mpd" role="dialog" aria-modal="true" aria-labelledby="mph" hidden><div><h2 id="mph">Zusammen am See?</h2>
-<p>Du heisst hier</p><div class="wer"><b class="num" id="mpn"></b><button class="q" id="mpw">Anderer Name</button></div>
-<p class="klein">Andere sehen deine Figur, deinen Spielnamen und deine Sätze. Gespeichert wird nichts. <a href="regeln.html" target="_blank" rel="noopener">Regeln und Datenschutz</a></p>
+<label for="mpn">Dein Spielname</label><div class="wer"><input id="mpn" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="q" id="mpw">Würfeln</button></div>
+<p class="klein" id="mpf" role="alert">Frei wählbar, am besten nicht dein echter Name.</p>
+<p class="klein">Andere sehen deine Figur, deinen Spielnamen und was du sagst. Gespeichert wird nichts. <a href="regeln.html" target="_blank" rel="noopener">Regeln und Datenschutz</a></p>
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>

@@ -1,7 +1,13 @@
 /* Chatfilter: feste Regeln gegen Kontaktdaten und grobe Wörter, danach die KI von Cloudflare */
 const GROB =
   /arschloch|hurens|\bhure|schlampe|wichser|fotze|\bfick|missgeburt|\bspast|nigg|schwuchtel|\bkanake|heil hitler|\bsieg heil|vergas|bring dich um|kill dich|\bfuck|\bcunt|\bbitch|\bwhore|faggot|\bporn|\bnudes?\b|nacktbild|gopfer|\bdubel|\bsiech\b|\bhueres/i;
-export const festeRegeln = (text) => {
+export const festeRegeln = (text, vorher = []) => {
+  /* Telefonnummer in Häppchen über mehrere Nachrichten */
+  const haeppchen = [...vorher, text]
+    .filter((x) => /^[\d\s+./()-]{2,}$/.test(x))
+    .join('')
+    .replace(/\D/g, '');
+  if (haeppchen.length >= 7 && /\d/.test(text)) return 'kontakt';
   const s = text.toLowerCase(),
     /* 0 7 9 - 1 2 3 oder l33t zusammenziehen */
     eng = s.replace(/[\s._\-–/()*]+/g, '');
@@ -22,6 +28,11 @@ export const festeRegeln = (text) => {
   if (GROB.test(s) || GROB.test(klar) || GROB.test(klar.replace(/[^a-zäöüß]/g, ''))) return 'ton';
   return null;
 };
+/* Kurze Antworten brauchen keine KI, das spart die Tagesmenge */
+export const harmlos = (text) =>
+  /^(ja+|nein|nei|ok(ay|e+)?|jo+|hoi+|hallo|hey|hi|salü|sali|ciao|tschüss|danke|merci|bitte|gerne|klar|cool|super|genau|haha+|lol|moment|warte|komme|bin da|wo\??|was\??|warum\??)?[\s!.?\p{Extended_Pictographic}\u200d\ufe0f:;)(-]*$/iu.test(
+    text,
+  );
 /* true = erlaubt, false = nicht erlaubt, null = KI gerade nicht erreichbar oder Tagesmenge aufgebraucht */
 export const kiErlaubt = async (env, text) => {
   try {
@@ -32,6 +43,7 @@ export const kiErlaubt = async (env, text) => {
     if (/^\s*safe\b/i.test(a)) return true;
     return /^\s*unsafe\b/i.test(a) ? false : null;
   } catch (e) {
+    console.error('KI-Filter:', e?.message || e);
     return null;
   }
 };

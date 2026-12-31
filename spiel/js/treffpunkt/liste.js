@@ -3,6 +3,7 @@ import { SAETZE } from './saetze.js';
 import { Z, andere, eigen } from './zustand.js';
 import { sag, verlassen } from './verbindung.js';
 import { fragen } from './begruessung.js';
+import { oeffnen, schliessen } from './chat.js';
 
 const WO = { see: 'am See', shop: 'im Shop', studio: 'im Design Studio', '': 'auf geführtem Tauchgang' };
 
@@ -16,8 +17,6 @@ export const knopf = () => {
 export function liste() {
   const e = $('mpp');
   if (!Z.ich) return (e.hidden = true);
-  const text = e.querySelector('input')?.value || '',
-    war = document.activeElement?.closest?.('#mpp form');
   e.replaceChildren();
   const neu = (art, eltern, inhalt, klasse) => {
     const q = document.createElement(art);
@@ -34,25 +33,7 @@ export function liste() {
   ])
     neu('button', s, n, 'g').dataset.geste = k;
   SAETZE.forEach((x, i) => (neu('button', s, x).dataset.satz = i));
-  if (Z.ich.chat) {
-    const f = neu('form', e),
-      i = neu('input', f);
-    i.maxLength = 120;
-    i.placeholder = 'Eigene Nachricht';
-    i.setAttribute('aria-label', 'Eigene Nachricht');
-    i.autocomplete = 'off';
-    i.value = text;
-    /* beim Tippen nicht loslaufen */
-    i.onkeydown = i.onkeyup = (q) => q.stopPropagation();
-    neu('button', f, 'Senden', 'g');
-    f.onsubmit = (q) => {
-      q.preventDefault();
-      if (i.value.trim()) sag('chat', i.value.trim());
-      i.value = '';
-      i.blur();
-    };
-    if (war) i.focus();
-  }
+  neu('button', s, 'Chat öffnen', 'g').dataset.chat = 1;
   neu('h3', e, `${Z.ich.n} (du)${andere.size ? ' und' : ''}`);
   const u = neu('ul', e);
   for (const p of andere.values()) {
@@ -69,6 +50,7 @@ export function liste() {
   if (!andere.size) neu('p', e, 'Sonst ist gerade niemand da. Schick Freunden den Link.', 'klein');
   const a = neu('div', e, undefined, 's');
   a.style.marginTop = '14px';
+  neu('button', a, 'Namen ändern').dataset.name = 1;
   neu('button', a, 'Treffpunkt verlassen').dataset.raus = 1;
   const kl = neu('p', e, undefined, 'klein'),
     li = neu('a', kl, 'Regeln und Datenschutz');
@@ -79,13 +61,15 @@ export function liste() {
 $('mpb').onclick = () => {
   if (!Z.ich) return Z.gewollt ? verlassen() : fragen();
   const e = $('mpp');
+  schliessen();
   e.hidden = !e.hidden;
   $('mpb').setAttribute('aria-expanded', !e.hidden);
   liste();
 };
 $('mpp').onclick = (e) => {
   const d = e.target.dataset;
-  if (d.satz !== undefined) sag('satz', +d.satz);
+  if (d.chat) oeffnen();
+  else if (d.satz !== undefined) sag('satz', +d.satz);
   else if (d.geste) {
     sag('geste', d.geste);
     if (!swim && !FL && !G) [eigen.wink, eigen.art] = [0, d.geste];
@@ -105,6 +89,9 @@ $('mpp').onclick = (e) => {
       say(`${p.n} ist gemeldet und für dich stumm. Melden mehrere, muss die Person gehen.`, 4500);
     }
     return liste();
+  } else if (d.name) {
+    verlassen();
+    return fragen();
   } else if (d.raus) return verlassen();
   else return;
   $('mpp').hidden = true;

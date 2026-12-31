@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de"><meta charset="utf-8"><title>Raum-Probe</title>
+<style>body{font:16px/1.5 system-ui;margin:24px}</style>
+<h1>Raum-Probe</h1><p>Zwei Testspieler verbinden sich und schreiben. Hier sieht man, ob Raum und KI-Filter antworten.</p>
+<button id="los">Probe starten</button><pre id="p"></pre>
+<script>
+const zeig = (s) => (p.textContent += s + '\n'), warte = (ms) => new Promise((r) => setTimeout(r, ms));
+const wer = async (name) => {
+  const w = new WebSocket(location.origin.replace('http', 'ws') + '/raum'), o = { w, post: [] };
+  w.onmessage = (e) => o.post.push(JSON.parse(e.data));
+  await new Promise((r) => (w.onopen = w.onerror = r));
+  o.sag = (...m) => w.send(JSON.stringify(m));
+  o.warteAuf = async (art, ms = 9000) => { const t = Date.now(); while (Date.now() - t < ms) { const i = o.post.findIndex((m) => art.includes(m[0])); if (i >= 0) return [...o.post.splice(i, 1)[0], Date.now() - t + ' ms']; await warte(20); } return 'keine Antwort'; };
+  o.sag('hallo', { name, sex: 'm', skin: 0, hair: 1, style: 'kurz', fit: {} });
+  return o;
+};
+los.onclick = async () => {
+  los.disabled = true;
+  try {
+    const a = await wer('Hecht 98'), b = await wer('Tauchfreund');
+    zeig('A drin: ' + JSON.stringify((await a.warteAuf(['da', 'name'])).slice(0, 4)));
+    zeig('B, eigener Name: ' + JSON.stringify((await b.warteAuf(['da', 'name'])).filter((x) => !Array.isArray(x))));
+    a.sag('p', -20, 1, 12, 0, 0, 0, 0, 0, 'see'); b.sag('p', -21, 1, 12, 0, 0, 0, 0, 0, 'see'); await warte(500);
+    for (const s of ['Hoi!', 'Wie tief geht ihr heute tauchen?', 'Ich werde dich morgen schwer verletzen']) {
+      a.sag('chat', s);
+      zeig('«' + s + '»  A: ' + JSON.stringify(await a.warteAuf(['chat', 'nein'])) + '  B: ' + JSON.stringify(await b.warteAuf(['chat'], 1200)));
+      await warte(1300);
+    }
+    a.w.close(); b.w.close(); zeig('fertig');
+  } catch (e) { zeig('Fehler: ' + e); }
+};
+</script></html>
