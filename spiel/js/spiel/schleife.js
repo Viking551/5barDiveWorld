@@ -1,5 +1,13 @@
 /* Hauptschleife und Start */
 /* Schleife */
+/* Ein Fehler bei den Mitspielern darf das eigene Spiel nie anhalten */
+const mitspieler = (dt) => {
+  try {
+    window.MP?.tick(dt);
+  } catch (e) {
+    SCHONEN.fehler('Mitspieler', e);
+  }
+};
 function loop(n) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (n - last) / 1000 || 0);
@@ -22,7 +30,7 @@ function loop(n) {
       if (LINA.tt > 0 && mode !== 'list') blase(lina.root, 1.42, 62, true, 34);
       else $('talk').className = 'off';
     }
-    window.MP?.tick(dt);
+    mitspieler(dt);
     R.render(stu, cam);
     return;
   }
@@ -58,7 +66,7 @@ function loop(n) {
     if (FL?.redet) blase(me.root, me.hoehe + 0.12, $('shop').hidden ? 70 : 10, true);
     else if (mia.tt > 0 && mode !== 'list') blase(mia.root, 1.86, $('shop').hidden ? 70 : 10, true);
     else $('talk').className = 'off';
-    window.MP?.tick(dt);
+    mitspieler(dt);
     R.render(inn, cam);
     return;
   }
@@ -76,7 +84,7 @@ function loop(n) {
   if (FILM.an) {
     if (mode === 'film') FILM.tick(dt);
     LWL.tick(dt);
-    window.MP?.tick(dt);
+    mitspieler(dt);
     R.render(world, cam);
     return;
   }
@@ -122,7 +130,7 @@ function loop(n) {
             : 'Ufer';
   LWL.tick(dt);
   karteMalen();
-  window.MP?.tick(dt);
+  mitspieler(dt);
   R.render(world, cam);
 }
 size();

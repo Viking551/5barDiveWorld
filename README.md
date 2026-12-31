@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.0.17)
+# 5bar Dive World (Version 2.0.18)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
@@ -31,6 +31,7 @@ Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
 | Kamberkrebs | `tauchplatz/kamberkrebs.js` |
 | Lage des Wracks | `WRACKPLATZ` in `welt/gelaende-form.js` |
 | Baum 25 m, Steilwand, Wrack | `tauchplatz/baum-25m.js`, `steilwand.js`, `wrack-53m.js` |
+| Absturzschutz, sparsame Grafik, Fehlermeldung | `kern/schonen.js` |
 | Shop innen, Mia | `laden/` |
 | Kasse mit Checkout auf 5bar.ch | `spiel/checkout.js`, `css/kasse.css`; Artikelnummern, Grössen, Preise in `daten/shop-varianten.js` (neu erzeugen mit `werkzeug/shop-varianten.py`) |
 | Vorhang und Tür TecDiving | `laden/vorhang.js` |

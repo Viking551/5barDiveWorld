@@ -34,6 +34,7 @@ RAUM.vorbereiten = (szene, zeig, danach) => {
           const b = o.image;
           /* noch nicht angekommene Bilder kommen beim Zeichnen dran */
           if (!b || b.complete === false || (Array.isArray(b) && b.length < 6)) continue;
+          if (szene !== stu) SCHONEN.bild(o);
           R.initTexture(o);
           RAUM.fertig.add(o);
         } else {

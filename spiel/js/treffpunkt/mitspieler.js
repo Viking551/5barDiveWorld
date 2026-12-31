@@ -10,7 +10,7 @@ import { chatTick } from './chat.js';
 
 const ORT = { see: () => world, shop: () => inn, studio: () => stu },
   /* so viele Figuren werden höchstens gezeichnet */
-  FIGUREN = matchMedia('(pointer:coarse)').matches ? 10 : 19;
+  FIGUREN = SCHONEN.an ? 5 : matchMedia('(pointer:coarse)').matches ? 7 : 19;
 
 function senden(dt) {
   Z.sendeUhr -= dt;
@@ -95,9 +95,24 @@ export function tick(dt) {
     }
     if (p.alt && Z.bauUhr <= 0) {
       Z.bauUhr = 0.3;
-      kleiden(p);
+      p.alt = false;
+      SCHONEN.merk('Figur ' + p.n + ' anziehen');
+      try {
+        kleiden(p);
+      } catch (e) {
+        SCHONEN.fehler('Figur', e);
+      }
+      setTimeout(() => SCHONEN.merk('mit ' + andere.size + ' Mitspielern'), 4000);
     }
-    if (p.f) bewegen(p, dt, w);
+    if (!p.f || p.kaputt) return;
+    try {
+      bewegen(p, dt, w);
+    } catch (e) {
+      /* nur diese eine Figur weglassen */
+      p.kaputt = true;
+      p.f.root.visible = false;
+      SCHONEN.fehler('Mitspieler', e);
+    }
   });
 }
 function bewegen(p, dt, szene) {

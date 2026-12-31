@@ -30,6 +30,7 @@ document.querySelector('.pick').onclick = (e) => {
   heading = 0.25;
   yaw = 0.12;
   mode = 'walk';
+  SCHONEN.start();
   keep();
   size();
   disc();

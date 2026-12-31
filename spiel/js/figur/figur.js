@@ -637,9 +637,9 @@ function makeFigure(o) {
           q = ['head', 0, y, haut_(0, y)];
         } else if (n.startsWith('backe')) {
           /* seitlich auf der Backe, weit weg vom Mund */
-          const x = (n.endsWith('L') ? 1 : -1) * 0.058 * f,
-            y = M.top - 0.172 * f;
-          q = ['head', x, y, haut_(x, y)];
+          const x = (n.endsWith('L') ? 1 : -1) * 0.063 * f,
+            y = M.top - 0.16 * f;
+          q = ['head', x, y, haut_(x, y) - 0.008];
         } else if (n.startsWith('wange')) {
           const x = (n.endsWith('L') ? 1 : -1) * 0.044 * f,
             y = M.top - 0.168 * f;

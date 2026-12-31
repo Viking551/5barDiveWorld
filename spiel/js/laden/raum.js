@@ -6,7 +6,7 @@
   const l = new THREE.DirectionalLight('#fff1dc', 0.8);
   l.position.set(2.2, 10, 4.5);
   l.castShadow = true;
-  l.shadow.mapSize.set(2048, 2048);
+  l.shadow.mapSize.setScalar(SCHONEN.klein ? 1024 : 2048);
   Object.assign(l.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 26 });
   l.shadow.normalBias = 0.05;
   inn.add(l);

@@ -53,10 +53,10 @@ function begruessung(a, b, art, A, mb, hb, sag) {
       wb = z(0.1, 0.8, q) * (1 - z(3.7, 4.5, q));
       ga = {
         spine05: [0.16 * n, 0, 0],
-        spine03: [0.2 * n, -0.06 * c, -0.03 * c],
-        spine01: [0.18 * n, -0.06 * c, -0.04 * c],
-        neck: [0.1 * n, -0.08 * c, -0.05 * c],
-        head: [-0.12 * n, -0.16 * c, -0.12 * c],
+        spine03: [0.2 * n, 0.04 * c, -0.04 * c],
+        spine01: [0.18 * n, 0.04 * c, -0.05 * c],
+        neck: [0.1 * n, 0.24 * c, -0.04 * c],
+        head: [-0.12 * n, 0.4 * c, -0.05 * c],
         L: [0.62, 0.12, 0.95, 0.5, 0.2],
         R: [0.62, 0.12, 0.95, 0.5, 0.2],
       };
@@ -65,8 +65,8 @@ function begruessung(a, b, art, A, mb, hb, sag) {
         spine03: [0.06, 0.04 * c, 0],
         spine01: [0.03, 0.05 * c, 0],
         /* Mia dreht das Gesicht weg und hält die Wange hin */
-        neck: [0.02, -0.34 * c, -0.03 * c],
-        head: [0.02, -0.74 * c, -0.06 * c],
+        neck: [0.02, -0.12 * c, -0.03 * c],
+        head: [0.02, -0.26 * c, -0.06 * c],
         L: [0.42, 0.1, 0.95, 0.4, 0.2],
         R: [0.42, 0.1, 0.95, 0.4, 0.2],
       };
@@ -200,7 +200,9 @@ function begruessung(a, b, art, A, mb, hb, sag) {
       p2 = b
         .ort('backeR')
         .lerp(b.ort('backeL'), (st.c + 1) / 2)
-        .addScaledVector(ri, 0.022 + 0.06 * (1 - st.nah) + 0.17 * (1 - st.c * st.c));
+        /* Abstand schräg nach aussen: der Kopf kommt neben ihr Gesicht, nicht davor */
+        .addScaledVector(ri, (0.012 + 0.06 * (1 - st.nah)) * 0.6 + 0.2 * (1 - st.c * st.c))
+        .addScaledVector(V3(ri.z, 0, -ri.x), (0.012 + 0.06 * (1 - st.nah)) * 0.8 * st.c);
     } else {
       ko = art === 'hand' ? z(2.2, 2.85, q) * (1 - z(4.5, 5.1, q)) : z(0.4, 1, q) * (1 - z(1.2, 1.8, q));
       p1 = a.ort('handR');

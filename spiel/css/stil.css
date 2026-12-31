@@ -971,3 +971,26 @@ body {
     transition: none;
   }
 }
+
+/* Meldung bei einem Fehler */
+#panne {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 60;
+  max-width: 520px;
+  margin: 0 auto;
+  background: #7c2029;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+#panne p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}

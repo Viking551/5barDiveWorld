@@ -45,7 +45,7 @@ const himmel = canvasTex(1024, 512, (g, w, h) => {
 himmel.mapping = THREE.EquirectangularReflectionMapping;
 let R;
 try {
-  R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' });
+  R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: !SCHONEN.an, powerPreference: 'high-performance' });
 } catch (e) {
   document.querySelector('#start p').textContent = 'Dieses Gerät kann die 3D-Welt leider nicht anzeigen.';
   $('lade').hidden = true;
@@ -70,7 +70,7 @@ world.fog = new THREE.Fog(SKY, 30, 420);
 const hemi = new THREE.HemisphereLight('#d6e2ee', '#7d7759', 0.42),
   sun = new THREE.DirectionalLight('#ffe6c2', 1.35);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.setScalar(SCHONEN.klein ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 90 });
 sun.shadow.bias = -0.0006;
 sun.shadow.normalBias = 0.035;

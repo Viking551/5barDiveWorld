@@ -37,7 +37,11 @@ export const verbinden = () => {
   s.onmessage = (e) => {
     if (e.data === 'pong') return;
     const m = JSON.parse(e.data);
-    ANTWORT[m[0]]?.(...m.slice(1));
+    try {
+      ANTWORT[m[0]]?.(...m.slice(1));
+    } catch (f) {
+      SCHONEN.fehler('Treffpunkt ' + m[0], f);
+    }
   };
   s.onclose = () => {
     if (Z.ws !== s) return;
@@ -108,6 +112,11 @@ const ANTWORT = {
     eigen.el ??= schild('');
     eigen.el.lastChild.textContent = '';
     for (const l of leute) dazu(...l);
+    /* noch am Startplatz: nebeneinander hinstellen, nicht ineinander */
+    if (Math.hypot(pos.x - 6.6, pos.z - 16.6) < 0.3) {
+      pos.x += ((id - 1) % 4) * 0.8;
+      pos.z += (((id - 1) >> 2) % 3) * 0.8;
+    }
     knopf();
     say(
       leute.length

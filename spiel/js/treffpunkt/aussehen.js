@@ -13,12 +13,12 @@ const geprueft = (c) => ({
 });
 export const kleiden = (p) => {
   const c = geprueft(p.c);
-  if (!p.f) {
-    p.f = frei.pop() || makeFigure({ greift: false, ...c });
-    p.f.root.visible = false;
-  }
+  const alt = p.f || frei.pop();
+  /* eine neue Figur ist schon fertig angezogen */
+  p.f = alt || makeFigure({ greift: false, ...c });
+  if (!p.f.root.parent) p.f.root.visible = false;
   Object.assign(p.f.cfg, c, { geste: null });
-  p.f.build();
+  if (alt) alt.build();
   p.alt = false;
 };
 export const ausziehen = (p) => {
