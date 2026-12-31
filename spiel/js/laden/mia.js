@@ -139,18 +139,22 @@ mia.lobe = (p, voll) => {
   const tipp = p.s.k === 'hoodie' && groesse(p) && !lob['gr' + save.sex],
     mann = save.sex === 'm';
   if (tipp) lob['gr' + save.sex] = 1;
-  if (polar)
-    mia.say(
-      s +
-        (tipp
-          ? mann
-            ? ' Und nimm ihn eine Grösse grösser, dann sitzt er schön locker.'
-            : ' Bei Hoodies passt dir deine normale Grösse.'
-          : ''),
-      tipp ? 16 : 14,
-      '1',
-    );
-  else if (personFoto(p.id)) mia.tt = 0;
+  if (polar) {
+    /* zuerst das Foto von Mike in der Antarktis, danach erzählt Mia */
+    const polarText = () =>
+      mia.say(
+        s +
+          (tipp
+            ? mann
+              ? ' Und nimm ihn eine Grösse grösser, dann sitzt er schön locker.'
+              : ' Bei Hoodies passt dir deine normale Grösse.'
+            : ''),
+        tipp ? 16 : 14,
+        '1',
+      );
+    mia.tt = 0;
+    zeigBild('personen/mike.webp', 'Mike in der Antarktis', 3000, polarText);
+  } else if (personFoto(p.id)) mia.tt = 0;
   else if (
     tipp &&
     mann &&

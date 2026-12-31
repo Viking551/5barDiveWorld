@@ -29,7 +29,7 @@ const zeigBild = (() => {
   };
 })();
 /* Wer aus dem 5bar-Team trägt was? Erst das Foto (aus dem Shop auf 5bar.ch), dann kommt Mia dazu
-   und flüstert (leise: true) oder sagt den Satz ganz normal */
+   und flüstert (leise: true) oder sagt den Satz ganz normal. ruft: true = sie jubelt laut von dort, wo sie steht */
 const PERSONEN = {
   d12bio: {
     bild: 'markus',
@@ -45,11 +45,18 @@ const PERSONEN = {
     schluss: { f: 'Schreib uns auf info@5bar.ch, wir leiten es gerne weiter.' },
   },
   retro: { bild: 'claudia', name: 'Claudia', text: 'Claudia isch en cooli, gäl?', leise: false },
+  leggings: { bild: 'claudia-narcosis', name: 'Claudia', text: 'Yeahh Claudia!', ruft: true },
 };
 const personFoto = (id) => {
   const p = PERSONEN[id];
   if (!p) return false;
-  zeigBild(`personen/${p.bild}.webp`, `${p.name} trägt dieses Shirt`, 2600, () => {
+  zeigBild(`personen/${p.bild}.webp`, `${p.name} trägt diesen Artikel`, 2600, () => {
+    if (p.ruft && (mode === 'laden' || mode === 'shop')) {
+      mia.say(p.text, 3.8, 'r');
+      mia.hop = 2.4;
+      mia.freude = true;
+      return;
+    }
     /* draussen am Schaufenster ist Mia nicht dabei */
     if (!fluestern(p.text, p.leise, p.antwort?.[save.sex], p.schluss?.[save.sex]))
       say((p.leise ? 'Mia flüstert: ' : 'Mia: ') + p.text, 4200 + p.text.length * 25);
