@@ -21,6 +21,15 @@
     if ((x < 53 && s > 0) || (s < 0 && x > 54 && x < 106)) continue;
     bs.push([x, z, 0.5 + hash(i, 42) * 0.5]);
   }
+  /* verstecken die Zapfsäule neben dem Restaurant, siehe dekobier.js */
+  for (const q of [
+    [-46.7, 26.2, 0.75],
+    [-46.0, 26.0, 0.6],
+    [-49.9, 26.1, 0.6],
+  ]) {
+    bs.push(q);
+    block.push([q[0], q[1], 0.45]);
+  }
   const b = inst(krone(38, 1.0, 4), blatt(0.03), bs.length, true);
   bs.forEach(([x, z, s], i) => {
     soft.push([x, ground(x, z) + s * 0.4, z, s * 1.25]);
