@@ -54,14 +54,14 @@ function bankKarte() {
       Math.hypot(pos.x - 3.6, pos.z - 20.2) < 1.1 ||
       Math.hypot(pos.x - kumpel.x, pos.z - kumpel.z) < 1.3);
   if (!da) return false;
-  const k = 'bank' + BUDDY.an;
+  const k = 'bank' + BUDDY.an + !!window.MP?.ich;
   if (karte === k) return true;
   karte = k;
   const e = $('card');
   e.style.opacity = 1;
   e.style.pointerEvents = '';
   e.hidden = false;
-  e.innerHTML = `<div><button data-bank="1">${BUDDY.an ? 'Ausrüstung ablegen' : 'Mit ' + kumpel.name + ' anrödeln'}</button></div>`;
+  e.innerHTML = `<div><button data-bank="1">${BUDDY.an ? 'Ausrüstung ablegen' : window.MP?.ich ? 'Anrödeln' : 'Mit ' + kumpel.name + ' anrödeln'}</button></div>`;
   return true;
 }
 function bankKlick() {
@@ -75,20 +75,23 @@ function bankKlick() {
   } else if (save.sex === 'k') kumpel.say('Zum Tauchen bist du noch zu jung. Aber planschen am Ufer geht immer!', 5);
   else FILM.ruesten();
 }
-/* Trocki anbehalten, Buddy läuft mit */
+/* Trocki anbehalten, Buddy läuft mit. Ohne f (Treffpunkt) sind die Mitspieler deine Buddys */
 BUDDY.los = (f) => {
   const F = fitNow();
   if (!BUDDY.an) BUDDY.anzugVorher = F.anzug || null;
   F.anzug = F.anzug || 'tro1';
   BUDDY.an = true;
   BUDDY.f = f;
-  BUDDY.swim = f.taucht = false;
-  kumpel.root.visible = false;
-  f.root.visible = true;
+  BUDDY.swim = false;
+  kumpel.root.visible = !f;
+  if (f) {
+    f.taucht = false;
+    f.root.visible = true;
+  }
   apply();
   me.cfg.zeig = GERAET.land;
   me.build();
-  BUDDY.zuMir();
+  if (f) BUDDY.zuMir();
 };
 BUDDY.ablegen = () => {
   if (!BUDDY.an) return;
@@ -96,7 +99,8 @@ BUDDY.ablegen = () => {
   if (BUDDY.anzugVorher) F.anzug = BUDDY.anzugVorher;
   else delete F.anzug;
   BUDDY.an = false;
-  BUDDY.f.root.visible = false;
+  if (BUDDY.f) BUDDY.f.root.visible = false;
+  BUDDY.f = null;
   kumpel.root.visible = true;
   kumpel.war = true;
   BANK.voll();
@@ -125,14 +129,19 @@ BUDDY.zuMir = () => {
 /* Pro Bild: Figur neben der Bank oder Buddy, der mitläuft und mittaucht */
 function buddyTick(dt) {
   me.cfg.zeig = BUDDY.an ? (me.cfg.nass ? GERAET.voll : GERAET.land) : [];
-  if (!BUDDY.an) {
+  if (!BUDDY.f) {
     const d = Math.hypot(pos.x - kumpel.x, pos.z - kumpel.z),
       nah = d < 3 && !swim;
     kumpel.h += wrap((nah ? Math.atan2(pos.x - kumpel.x, pos.z - kumpel.z) : Math.PI) - kumpel.h) * (1 - Math.exp(-dt * 3.5));
     kumpel.root.rotation.y = kumpel.h;
     if (d < 40) kumpel.animate(dt, t, 0, false);
-    if (nah && !kumpel.war && nik.tt <= 0)
-      kumpel.say(`Hoi, ich bin ${kumpel.name}, dein Buddy. Zuerst anrödeln, dann Buddycheck, dann tauchen!`, 6);
+    if (nah && !kumpel.war && nik.tt <= 0 && !BUDDY.an)
+      kumpel.say(
+        window.MP?.ich
+          ? `Hoi, ich bin ${kumpel.name}. Rödle hier an, dann könnt ihr zusammen abtauchen!`
+          : `Hoi, ich bin ${kumpel.name}, dein Buddy. Zuerst anrödeln, dann Buddycheck, dann tauchen!`,
+        6,
+      );
     kumpel.war = nah || (kumpel.war && d < 7);
     kumpel.tt -= dt;
     if (kumpel.tt <= 0 || d > 6 || swim) return false;
@@ -221,7 +230,9 @@ function weigern() {
         : [
             'Nein! Ohne Trocki und Doppelgerät gehe ich da nicht hinein. 6 Grad!',
             'Vergiss es! Zuerst an der Rüstbank bei der Füllstation anrödeln.',
-            'Alleine tauchen? Sicher nicht. Mein Buddy wartet bei der Füllstation.',
+            window.MP?.ich
+              ? 'Zuerst anrödeln, dann tauchen wir zusammen ab.'
+              : 'Alleine tauchen? Sicher nicht. Mein Buddy wartet bei der Füllstation.',
           ];
   $('talk').textContent = T[ICH.n++ % T.length];
   $('talk').dataset.wer = 'Du';

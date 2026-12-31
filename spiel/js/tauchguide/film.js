@@ -1,5 +1,6 @@
 /* Der Film: anziehen, Doppelgerät anlegen, abtauchen, zurückkommen */
-const FILM = { an: false };
+/* allein = im Treffpunkt rödelt jeder für sich an, der Buddy ist dann ein anderer Spieler */
+const FILM = { an: false, allein: false, ruestet: false };
 {
   /* pa = wer mitkommt (Nik oder dein Buddy), dn = derselbe im Trocki, art = 'guide' oder 'ruesten' */
   let R_, ich, dn, pa, art, key, sz, i, s, bild, alles, kam, blick, atem;
@@ -53,10 +54,7 @@ const FILM = { an: false };
     BX = BANK.x - 0.27,
     DX = BX - 0.55,
     [Z1, Z2] = BANK.z,
-    platz = () => [
-      [ich, Z1, BANK.plaetze[0]],
-      [dn, Z2, BANK.plaetze[1]],
-    ];
+    platz = () => [[ich, Z1, BANK.plaetze[0]], ...(FILM.allein ? [] : [[dn, Z2, BANK.plaetze[1]]])];
   /* Szenen: d = Dauer, an = beim Schnitt, los(u, dt) = pro Bild, u von 0 bis 1 */
   /* Zusatzausrüstung: [Name, Lage auf der Bank x, z, Hand, Untertitel]. Blick zur Bank: links ist -z */
   const PACK = 9.6,
@@ -74,7 +72,7 @@ const FILM = { an: false };
         nass(false);
         me.cfg.nass = false;
         BANK.voll();
-        text(pa.name + ': Zuerst ziehen wir den Trocki an.');
+        text(FILM.allein ? 'Zuerst in den Trocki.' : pa.name + ': Zuerst ziehen wir den Trocki an.');
         hin(me, V1, ZV, Math.PI + 0.55);
         hin(pa, V2, ZV, Math.PI - 0.55);
         ruhe(me, pa);
@@ -278,6 +276,7 @@ const FILM = { an: false };
           const w = wide() ? 0 : 1;
           if (pi === 0) schau(3.24, Y0 + 1.75, Z1 - 0.62 - 0.35 * w, DX + 0.12, Y0 + 1.42 - 0.05 * w, Z1);
           else if (pi === 1) schau(DX + 0.05, Y0 + 1.5, Z1 - 1.45 - 0.6 * w, DX + 0.3, Y0 + 1.12, Z1);
+          else if (FILM.allein) schau(DX + 0.5, Y0 + 1.6, Z1 + 0.92, DX + 0.12, Y0 + 1.0, Z1);
           else schau(DX + 0.5, Y0 + 1.6, Z2 + 0.92, DX + 0.12, Y0 + 1.0, Z2);
         }
         /* zum Schluss die 5bar-Maske aus der Nähe */
@@ -479,6 +478,32 @@ const FILM = { an: false };
       },
     },
   ];
+  /* Allein angerödelt: kurz selber prüfen, der Buddycheck folgt mit dem Mitspieler */
+  const selberPruefen = {
+    d: 6.4,
+    an() {
+      zeige(ich);
+      zeug(LAND);
+      ich.cfg.geste = null;
+      hin(ich, XT, ZV, Math.PI + 0.25);
+      ruhe(ich);
+    },
+    los(u, dt) {
+      text(
+        u < 0.55 ? 'Trocki zu, Inflator angeschlossen, Ventile offen, 200 bar.' : 'Alles ok! Jetzt fehlt nur noch dein Buddy.',
+      );
+      const a = ss(0.05, 0.15, u) * (1 - ss(0.45, 0.55, u)),
+        c = ss(0.6, 0.7, u) * (1 - ss(0.93, 1, u)),
+        y = boden(XT, ZV);
+      ich.cfg.geste =
+        c > 0
+          ? { w: c, R: [0.72, 0.06, 1.7, 0.2, 0.7], head: [0.04 + 0.08 * Math.sin(u * 40) * c, 0, 0] }
+          : { w: a, L: [0.3, 0.02, 1.45, 0.75], R: [0.3, 0.02, 1.45, 0.75], head: [0.34, 0, 0], neck: [0.12, 0, 0] };
+      ich.animate(dt, t, 0, false);
+      const D = 2.35 * breit();
+      schau(XT + 0.3 - 0.5 * u, y + 1.5, ZV - D, XT, y + 1.15, ZV);
+    },
+  };
   /* Beide Taucher auf dem Weg: Nik vorne, du schräg dahinter */
   const paar = (z, dt, oben) => {
     const r = R_;
@@ -679,6 +704,8 @@ const FILM = { an: false };
     raumwechsel(a === 'ruesten' ? 'Rüstbank' : 'Tauchgang', world, () => {
       BUDDY.ablegen();
       art = a;
+      FILM.ruestet = a === 'ruesten';
+      FILM.allein = FILM.ruestet && !!window.MP?.ich;
       R_ = ROUTEN[level];
       kam = V3(0, 0, 0);
       blick = V3(0, 0, 0);
@@ -694,6 +721,7 @@ const FILM = { an: false };
       alles = { hecht: pikes[1].m };
       sz = szenen();
       if (a === 'ruesten') sz.length = 5; // bis und mit Buddycheck
+      if (FILM.allein) sz[4] = selberPruefen;
       schnitt(0);
     });
   };
@@ -722,6 +750,7 @@ const FILM = { an: false };
       }
     }
     sz[i].los(Math.min(1, s / sz[i].d), dt);
+    if (FILM.allein) dn.root.visible = pa.root.visible = false;
     /* Licht, Nebel und Lampe richten sich nach pos */
     if (i >= 7 && i <= 9) pos.copy(C);
     else pos.copy(ich.root.visible ? ich.root.position : me.root.position);
@@ -748,7 +777,7 @@ const FILM = { an: false };
     if (!FILM.an || mode === 'wait') return;
     mode = 'wait';
     raumwechsel('Baumgärtli', world, () => {
-      FILM.an = false;
+      FILM.an = FILM.ruestet = false;
       LWL.licht = LWL.nacht = LWL.dunkel = 0;
       document.body.classList.remove('film');
       $('film').hidden = true;
@@ -768,11 +797,17 @@ const FILM = { an: false };
         heading = yaw = Math.PI;
         pitch = 0.2;
         used = 1;
-        BANK.plaetze.forEach((P) => Object.values(P).forEach((q) => (q.visible = false)));
+        BANK.plaetze.slice(0, FILM.allein ? 1 : 2).forEach((P) => Object.values(P).forEach((q) => (q.visible = false)));
         nass(false);
-        BUDDY.los(dn);
+        BUDDY.los(FILM.allein ? null : dn);
         ruhe(me, dn);
         mode = 'walk';
+        if (FILM.allein) {
+          /* nicht alle auf demselben Fleck */
+          pos.x += (((MP.ich?.id || 0) % 5) - 2) * 0.45;
+          kumpel.war = true;
+          return kumpel.say('Bereit! Warte auf deinen Buddy, dann taucht ihr zusammen ab.', 6);
+        }
         kumpel.say('Buddycheck ok! Ich bleibe neben dir. Die Stufen sind gleich gegenüber.', 6);
         return;
       }

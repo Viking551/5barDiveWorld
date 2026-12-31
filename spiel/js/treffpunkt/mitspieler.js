@@ -14,6 +14,8 @@ function senden(dt) {
   Z.sendeUhr -= dt;
   Z.kleidUhr -= dt;
   if (!Z.ich) return;
+  /* beim Anrödeln sehen dich die anderen weiter an der Rüstbank stehen */
+  if (FILM.ruestet) return;
   if (Z.sendeUhr <= 0) {
     Z.sendeUhr = 0.2;
     const w = me.root.parent,
