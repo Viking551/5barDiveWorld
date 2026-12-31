@@ -5,6 +5,7 @@ import { meinAussehen, ausziehen } from './aussehen.js';
 import { schild, reden } from './schilder.js';
 import { knopf, liste } from './liste.js';
 import { drin, nameNein } from './begruessung.js';
+import { zeichenName } from './handzeichen.js';
 import { nachricht, abgelehnt, schreibt, gefragt, rechte, leeren } from './chat.js';
 
 const GRUND = {
@@ -14,6 +15,8 @@ const GRUND = {
   langsam: 'Etwas langsamer, bitte.',
   pause: 'Der Chat macht gerade Pause. Die fertigen Sätze gehen immer.',
   leer: 'Es ist niemand nah genug. Geh etwas näher hin.',
+  unten: 'Unter Wasser geht es nur mit Handzeichen.',
+  oben: 'Wer in deiner Nähe ist, taucht gerade und hört dich nicht.',
   kind: 'Hier spielt ein Kind mit. Es sieht nur fertige Sätze.',
 };
 let puls = 0;
@@ -149,7 +152,9 @@ const ANTWORT = {
   },
   geste(id, art) {
     const a = andere.get(id);
-    if (a) [a.wink, a.art] = [0, art];
+    if (!a) return;
+    [a.wink, a.art] = [0, art];
+    if (zeichenName(art) && !a.stumm) reden(a, zeichenName(art));
   },
   darf(chat) {
     if (Z.ich && Z.ich.chat !== chat) {

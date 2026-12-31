@@ -43,6 +43,7 @@
 <div id="gross" role="dialog" aria-modal="true" aria-label="Karte des Zugersees" hidden><svg id="ksvg" xmlns="http://www.w3.org/2000/svg"></svg><p>Mit zwei Fingern zoomen, mit einem schieben</p><button id="kzu">Schliessen</button></div>
 <div id="film" hidden><b class="num" id="ftief" hidden></b><canvas id="fprofil" role="img" aria-label="Tauchprofil: Tiefe und Zeit" hidden></canvas><p id="ftext" role="status"></p><button id="fweg">Überspringen</button></div>
 <section id="mpp" hidden aria-label="Treffpunkt"></section>
+<div id="mpz" role="toolbar" aria-label="Handzeichen" hidden></div>
 <div id="mpc" role="status" hidden></div>
 <section id="mpt" hidden aria-label="Chat"></section>
 <div id="mpv" role="dialog" aria-modal="true" aria-labelledby="mpvh" hidden><div><h2 id="mpvh">Bevor es losgeht</h2>
@@ -57,7 +58,7 @@
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
-<script src="js/kern/ladebalken.js" data-anzahl="180" data-kb="4332"></script>
+<script src="js/kern/ladebalken.js" data-anzahl="182" data-kb="4528"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -79,6 +80,7 @@
 <script src="js/daten/zugersee-karte.js"></script>
 <script src="js/daten/koerper.js"></script>
 <script src="js/daten/haende.js"></script>
+<script src="js/daten/handzeichen.js"></script>
 
 <!-- Grundlagen -->
 <script src="js/kern/helfer.js"></script>
@@ -86,6 +88,7 @@
 
 <!-- Figuren -->
 <script src="js/figur/koerper.js"></script>
+<script src="js/figur/handformen.js"></script>
 
 <!-- Kleider -->
 <script src="js/kleider/schnitt.js"></script>

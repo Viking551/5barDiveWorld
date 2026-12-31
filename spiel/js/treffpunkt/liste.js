@@ -1,8 +1,10 @@
 /* Knopf oben rechts und das Fenster mit Sätzen und Leuten */
-import { SAETZE } from './saetze.js';
-import { Z, andere, eigen } from './zustand.js';
+import { SAETZE, ZEICHEN } from './saetze.js';
+import { Z, andere, eigen, unten } from './zustand.js';
 import { sag, verlassen } from './verbindung.js';
 import { fragen } from './begruessung.js';
+import { zeichenName } from './handzeichen.js';
+import { geben } from './handzeichen-leiste.js';
 import { oeffnen, schliessen } from './chat.js';
 
 const WO = { see: 'am See', shop: 'im Shop', studio: 'im Design Studio', '': 'auf geführtem Tauchgang' };
@@ -13,6 +15,15 @@ export const knopf = () => {
   b.toggleAttribute('data-weg', !Z.ich);
   b.textContent = Z.ich ? (andere.size ? `${andere.size + 1} da` : 'Allein da') : Z.gewollt ? 'Verbinde …' : 'Mitspielen';
   if (!$('mpp').hidden) liste();
+};
+const satzKnoepfe = (neu, s) => {
+  for (const [k, n] of [
+    ['winken', 'Winken'],
+    ['jubeln', 'Jubeln'],
+  ])
+    neu('button', s, n, 'g').dataset.geste = k;
+  SAETZE.forEach((x, i) => (neu('button', s, x).dataset.satz = i));
+  neu('button', s, 'Chat öffnen', 'g').dataset.chat = 1;
 };
 export function liste() {
   const e = $('mpp');
@@ -25,15 +36,11 @@ export function liste() {
     eltern.append(q);
     return q;
   };
-  neu('h3', e, 'Sag etwas');
+  const tief = unten();
+  neu('h3', e, tief ? 'Handzeichen' : 'Sag etwas');
   const s = neu('div', e, undefined, 's');
-  for (const [k, n] of [
-    ['winken', 'Winken'],
-    ['jubeln', 'Jubeln'],
-  ])
-    neu('button', s, n, 'g').dataset.geste = k;
-  SAETZE.forEach((x, i) => (neu('button', s, x).dataset.satz = i));
-  neu('button', s, 'Chat öffnen', 'g').dataset.chat = 1;
+  if (tief) for (const k of ZEICHEN) neu('button', s, zeichenName(k)).dataset.zeichen = k;
+  else satzKnoepfe(neu, s);
   neu('h3', e, `${Z.ich.n} (du)${andere.size ? ' und' : ''}`);
   const u = neu('ul', e);
   for (const p of andere.values()) {
@@ -69,6 +76,7 @@ $('mpb').onclick = () => {
 $('mpp').onclick = (e) => {
   const d = e.target.dataset;
   if (d.chat) oeffnen();
+  else if (d.zeichen) geben(d.zeichen);
   else if (d.satz !== undefined) sag('satz', +d.satz);
   else if (d.geste) {
     sag('geste', d.geste);

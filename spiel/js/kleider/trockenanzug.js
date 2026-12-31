@@ -189,6 +189,8 @@ function zieheTrockenanzugAn(teile) {
     );
     if (doll) hs.visible = true;
     else {
+      formbar(hs.geometry, s);
+      hs.updateMorphTargets();
       hs.visible = false;
       hs.userData.tg = 'kopf';
       gear.push(hs);

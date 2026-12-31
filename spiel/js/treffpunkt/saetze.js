@@ -31,4 +31,6 @@ export const SAETZE = [
   'Alles OK!',
   'Tschüss, bis bald!',
 ];
-export const GESTEN = ['winken', 'jubeln'];
+/* unter Wasser gibt es nur Handzeichen, siehe handzeichen.js */
+export const ZEICHEN = ['ok', 'problem', 'auf', 'ab', 'stopp', 'schau', 'luft'];
+export const GESTEN = ['winken', 'jubeln', ...ZEICHEN];

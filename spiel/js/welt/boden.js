@@ -5,7 +5,7 @@ const wiese = (x) => ss(54, 62, x) * (1 - ss(100, 108, x));
 /* Gelände */
 for (const [B, T, nx, nz, cx, cz] of [
   [222, 200, 288, 320, 31, -34],
-  [112, 150, 70, 110, 197, -5],
+  [112, 210, 84, 154, 197, -35],
 ]) {
   const g = new THREE.PlaneGeometry(B, T, nx, nz);
   g.rotateX(-Math.PI / 2);

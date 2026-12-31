@@ -1,6 +1,6 @@
 /* Live-Chat: Kärtchen, wenn jemand in der Nähe ist, und das Chatfenster. Alle in Hörweite lesen mit */
 import { SAETZE } from './saetze.js';
-import { Z, andere } from './zustand.js';
+import { Z, andere, unten } from './zustand.js';
 import { sag } from './verbindung.js';
 
 const NAHE = 3.4, // Meter: ab hier kommt das Kärtchen
@@ -12,6 +12,8 @@ let karte = null, // { id, art }: nah, frage oder post
   tippt = new Map(), // Nummer -> bis wann
   wartend = [];
 
+/* der andere ist mit dem Kopf unter Wasser */
+const taucht = (p) => p.p?.[5] && p.p[6] < 0.5;
 const offen = () => !$('mpt').hidden;
 const el = (art, eltern, inhalt, klasse) => {
   const q = document.createElement(art);
@@ -87,12 +89,13 @@ const zeichnen = () => {
 const kopf = () => {
   const e = $('mptk');
   if (!e) return;
-  const da = [...andere.values()].filter((p) => p.nah < 20).map((p) => p.n),
+  const da = [...andere.values()].filter((p) => p.nah < 20 && !taucht(p)).map((p) => p.n),
     s = da.length ? 'Chat mit ' + (da.length > 2 ? `${da.length} Leuten` : da.join(' und ')) : 'Niemand in der Nähe';
   if (e.textContent !== s) e.textContent = s;
 };
 export const oeffnen = (id) => {
   if (!Z.ich) return;
+  if (unten()) return say('Unter Wasser geht es nur mit Handzeichen.', 2600);
   const p = andere.get(id);
   $('mpp').hidden = true;
   $('mpt').hidden = false;
@@ -180,6 +183,12 @@ let letzte = 0;
 export const chatTick = () => {
   if (t - letzte < 0.25) return;
   letzte = t;
+  /* abgetaucht: Fenster und Kärtchen gehen zu */
+  if (unten()) {
+    if (offen()) schliessen();
+    if (karte) karteWeg();
+    return;
+  }
   for (const id of weggewischt) if (!(andere.get(id)?.nah < 7)) weggewischt.delete(id);
   if (offen()) {
     kopf();
@@ -198,7 +207,8 @@ export const chatTick = () => {
     karteWeg();
   if (karte || !geht || !$('mpp').hidden) return;
   let wer = null;
-  for (const p of andere.values()) if (p.nah < NAHE && !p.stumm && !weggewischt.has(p.id) && (!wer || p.nah < wer.nah)) wer = p;
+  for (const p of andere.values())
+    if (p.nah < NAHE && !taucht(p) && !p.stumm && !weggewischt.has(p.id) && (!wer || p.nah < wer.nah)) wer = p;
   if (wer) karteZeigen(wer.id, 'nah');
 };
 /* Taste C öffnet den Chat, Antippen der Welt schliesst die Tastatur */

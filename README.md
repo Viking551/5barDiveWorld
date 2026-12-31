@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.0.6)
+# 5bar Dive World (Version 2.0.7)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
@@ -23,6 +23,9 @@ Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
 | Strasse, Parkplatz | `welt/strasse-immensee.js`, `welt/strasse-parkplatz.js` |
 | Berge, Wasser, Ufer | `welt/berge.js`, `welt/wasser.js`, `welt/ufer.js` |
 | Hechte, Egli, Trüschen, Krebs | `tauchplatz/hechte.js`, `egli-schwarm.js`, `trueschen-40m.js`, `kamberkrebs.js` |
+| Handzeichen unter Wasser | `treffpunkt/handzeichen.js`, Handformen in `figur/handformen.js` |
+| Kamberkrebs | `tauchplatz/kamberkrebs.js` |
+| Lage des Wracks | `WRACKPLATZ` in `welt/gelaende-form.js` |
 | Baum 25 m, Steilwand, Wrack | `tauchplatz/baum-25m.js`, `steilwand.js`, `wrack-53m.js` |
 | Shop innen, Mia | `laden/` |
 | Füllstation, Partnerlogos | `fuellstation/` |

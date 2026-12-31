@@ -45,7 +45,7 @@ function tickWorld(t, pp) {
     shoal.setMatrixAt(i, _d.matrix);
   }
   shoal.instanceMatrix.needsUpdate = true;
-  world.krebs.position.x = 2 + Math.sin(t * 0.5) * 0.7;
+  world.krebs.tick(t);
   /* Jungfische ziehen gemeinsam, jeder hält seinen Platz im Schwarm */
   {
     const a = t * 0.11,

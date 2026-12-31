@@ -205,6 +205,24 @@ function makeFigure(o) {
     const idx = [];
     for (let i = 0; i < d.idx.length; i += 3)
       if (!(zu[d.idx[i]] && zu[d.idx[i + 1]] && zu[d.idx[i + 2]])) idx.push(d.idx[i], d.idx[i + 1], d.idx[i + 2]);
+    /* mit Trocki liegen die Hände am Schluss der Liste: unter den Handschuhen werden sie nicht gezeichnet */
+    let ohneHand = Infinity;
+    if (az && !doll) {
+      const vorne = [],
+        hand = [];
+      for (let i = 0; i < idx.length; i += 3) {
+        const v = idx[i],
+          w = armW(d, v);
+        (w > 0.5 && armT(m, d.pos[v * 3], d.pos[v * 3 + 1], d.pos[v * 3 + 2], w) > 1.9 ? hand : vorne).push(
+          idx[i],
+          idx[i + 1],
+          idx[i + 2],
+        );
+      }
+      ohneHand = vorne.length;
+      idx.length = 0;
+      for (const q of [vorne, hand]) for (const v of q) idx.push(v);
+    }
     const dunkel = cfg.skin > 2,
       g = geoOf(d, new Uint16Array(idx));
     g.userData = {};
@@ -223,6 +241,7 @@ function makeFigure(o) {
     }
     haut3 = skin(g, hm);
     haut3.userData.eigen = 1;
+    haut3.userData.ohneHand = ohneHand;
     schmueckeGesicht({ cfg, an, s, doll, skin });
     ({ saumU, saumY, kord } = zieheKleiderAn({ saumU, saumY, kord, an, s, m, f, skin, top, bt, bk, TS }));
     zieheSchuheAn({ s, m, skin, ft, schuh });
@@ -489,6 +508,12 @@ function makeFigure(o) {
       haut3.morphTargetInfluences[2] = h.flachL || 0;
       haut3.morphTargetInfluences[3] = cfg.fit.hand ? 1 : 0;
     }
+    /* Handzeichen: Handform der Handschuhe */
+    for (const m of gear)
+      if (m.morphTargetInfluences) {
+        haut3.geometry.setDrawRange(0, m.visible ? haut3.userData.ohneHand : Infinity);
+        HANDFORM.forEach((k, i) => (m.morphTargetInfluences[i] = cfg.handform?.k === k ? cfg.handform.w : 0));
+      }
     if (kord) {
       const g = swim ? 0 : ss(0.05, 1.2, sp);
       kord.rotation.z = Math.sin(ph - 0.5) * 0.055 * g;

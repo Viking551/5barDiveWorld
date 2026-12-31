@@ -5,8 +5,9 @@
     WZ = Z0_ + 1.95,
     /* Bild, Breite, Höhe, Lage nach rechts (von vorne gesehen), Höhe über Boden */
     PARTNER = [
-      ['divepad', 0.6, 0.6, -0.74, 1.26],
-      ['tauchtreff', 1.225, 0.188, 0.43, 1.27],
+      ['divepad', 0.6, 0.6, -0.74, 1.2],
+      ['tauchtreff', 1.225, 0.188, 0.43, 1.45],
+      ['antarctictrust', 0.78, 0.56, 0.43, 0.94],
     ],
     auf = (map, b, h, re, y) => {
       const m = new THREE.Mesh(

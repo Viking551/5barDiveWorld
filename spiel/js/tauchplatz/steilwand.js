@@ -10,8 +10,10 @@
     D = new THREE.Color();
   for (let i = 0; i <= NU; i++) {
     const u = -1 + (i / NU) * 113,
-      fuss = ground(...wandOrt(u, 1.6)) - 0.7,
-      kopf = Math.min(-0.15, ground(...wandOrt(u, -1.6)) + 0.28),
+      /* am Ende läuft der Fels im Hang aus */
+      aus = ss(96, 112, u),
+      fuss = ground(...wandOrt(u, 1.6)) - 0.7 - 5 * ss(80, 92, u),
+      kopf = Math.min(-0.15, ground(...wandOrt(u, -1.6)) + 0.28 - 9 * aus),
       h = Math.max(0.3, kopf - fuss);
     for (let j = 0; j <= NV; j++) {
       const v = j / NV,

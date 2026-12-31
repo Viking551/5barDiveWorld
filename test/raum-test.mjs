@@ -61,6 +61,29 @@ pruefe('Kind: kein freier Text, aber Sätze', a.hat('chat').length === 1 && a.ha
 a.sag('chat', 'Sieht das ein Kind?');
 await warte(150);
 pruefe('Kind liest keinen freien Text', k.hat('chat').length === 0 && b.hat('chat').some((m) => m[2].startsWith('Sieht')));
+/* unter Wasser nur Handzeichen */
+{
+  const [n1, n2, n3] = [a.hat('chat').length, b.hat('chat').length, a.hat('geste').length];
+  b.sag('p', 5, -8, -20, 0, 0, 1, 0, 1, 'see');
+  await warte(200);
+  b.sag('chat', 'hoert mich wer');
+  b.sag('satz', 0);
+  b.sag('geste', 'ok');
+  await warte(200);
+  pruefe(
+    'Unter Wasser: kein Chat, aber Handzeichen',
+    a.hat('chat').length === n1 &&
+      b
+        .hat('nein')
+        .slice(-2)
+        .every((m) => m[1] === 'unten') &&
+      a.hat('geste').length === n3 + 1 &&
+      b.hat('chat').length === n2,
+    JSON.stringify(b.post.slice(-4)),
+  );
+  b.sag('p', 6, 1, 9, 0, 0, 0, 0, 0, 'see');
+  await warte(200);
+}
 pruefe('Kind: Chat nicht angeboten', k.hat('da')[0][3] === false && b.hat('da')[0][3] === true);
 for (const [n, soll] of [
   ['Tauchfee Zoé', 'da'],
@@ -115,6 +138,7 @@ pruefe(
   b
     .hat('nein')
     .map((m) => m[1])
+    .filter((g) => g !== 'unten')
     .join() === 'leer,pause,link,ton',
   JSON.stringify(b.hat('nein')),
 );

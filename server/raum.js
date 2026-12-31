@@ -29,6 +29,8 @@ export default {
   },
 };
 
+/* Kopf unter Wasser: dort hört man nichts, es gehen nur Handzeichen */
+const taucht = (p) => !!p.p && !!p.p[5] && p.p[6] < 0.5;
 const zahl = (v, a, b) => (Number.isFinite(v) ? Math.round(Math.min(b, Math.max(a, v)) * 100) / 100 : 0),
   wort = (v) => (typeof v === 'string' && /^[a-z0-9_-]{1,24}$/i.test(v) ? v : null);
 
@@ -162,17 +164,19 @@ export class Raum extends DurableObject {
       this.alle(['kleid', ich.id, ich.c], ws);
     } else if (art === 'satz') {
       if (SAETZE[a] === undefined || !this.darf(ws, 'reden', 0.4, 4)) return;
-      this.alle(['satz', ich.id, a]);
+      if (taucht(ich)) return this.an(ws, ['nein', 'unten']);
+      const s = JSON.stringify(['satz', ich.id, a]);
+      for (const [w, p] of this.leute) if (p.da && !taucht(p)) this.an(w, s);
     } else if (art === 'geste') {
       if (!GESTEN.includes(a) || !this.darf(ws, 'geste', 0.5, 4)) return;
       this.alle(['geste', ich.id, a], ws);
     } else if (art === 'frage') {
       /* Einladung zum Chatten, nur an jemanden in der Nähe */
-      if (!this.darf(ws, 'frage', 0.15, 3)) return;
-      for (const [w, p] of this.nah(ich)) if (p.id === a) this.an(w, ['frage', ich.id]);
+      if (taucht(ich) || !this.darf(ws, 'frage', 0.15, 3)) return;
+      for (const [w, p] of this.nah(ich)) if (p.id === a && !taucht(p)) this.an(w, ['frage', ich.id]);
     } else if (art === 'tippt') {
-      if (this.env.CHAT !== 'an' || ich.c.sex === 'k' || !this.darf(ws, 'tippt', 0.6, 3)) return;
-      for (const [w, p] of this.nah(ich)) if (p.c.sex !== 'k') this.an(w, ['tippt', ich.id]);
+      if (this.env.CHAT !== 'an' || ich.c.sex === 'k' || taucht(ich) || !this.darf(ws, 'tippt', 0.6, 3)) return;
+      for (const [w, p] of this.nah(ich)) if (p.c.sex !== 'k' && !taucht(p)) this.an(w, ['tippt', ich.id]);
     } else if (art === 'chat') {
       await this.chat(ws, ich, a);
     } else if (art === 'melden') {
@@ -253,7 +257,10 @@ export class Raum extends DurableObject {
       .slice(0, 120);
     if (!text) return;
     if (!this.darf(ws, 'schreiben', 0.8, 5)) return this.an(ws, ['nein', 'langsam']);
-    const da = this.nah(ich);
+    if (taucht(ich)) return this.an(ws, ['nein', 'unten']);
+    const nah = this.nah(ich),
+      da = nah.filter(([, p]) => !taucht(p));
+    if (nah.length && !da.length) return this.an(ws, ['nein', 'oben']);
     if (!da.some(([, p]) => p.c.sex !== 'k')) return this.an(ws, ['nein', da.length ? 'kind' : 'leer']);
     const grund = festeRegeln(text, ich.letzte);
     ich.letzte = [...(ich.letzte || []), text].slice(-3);
@@ -264,7 +271,7 @@ export class Raum extends DurableObject {
     if (!ok) return this.strafe(ws, ich, 'ton');
     const s = JSON.stringify(['chat', ich.id, text]);
     this.an(ws, s);
-    for (const [w, p] of this.nah(ich)) if (p.c.sex !== 'k') this.an(w, s);
+    for (const [w, p] of this.nah(ich)) if (p.c.sex !== 'k' && !taucht(p)) this.an(w, s);
   }
   strafe(ws, ich, grund) {
     ich.strafe++;

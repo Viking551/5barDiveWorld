@@ -7,6 +7,7 @@
      mitspieler.js   Figuren bewegen
      aussehen.js     Kleider der anderen
      gesten.js       Winken, Jubeln
+     handzeichen.js  Handzeichen unter Wasser, handzeichen-leiste.js die Knöpfe dazu
      schilder.js     Namen und Sprechblasen
      liste.js        Knopf und Fenster
      chat.js         Kärtchen «Chatten» und Live-Chat */

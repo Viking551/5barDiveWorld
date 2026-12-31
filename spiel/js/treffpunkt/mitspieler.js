@@ -3,6 +3,8 @@ import { Z, andere, eigen } from './zustand.js';
 import { meinAussehen, kleiden, ausziehen } from './aussehen.js';
 import { belegt, zeigSchild } from './schilder.js';
 import { geste } from './gesten.js';
+import { zeichen, zeichenName, DAUER } from './handzeichen.js';
+import { leisteTick } from './handzeichen-leiste.js';
 import { sag } from './verbindung.js';
 import { chatTick } from './chat.js';
 
@@ -53,8 +55,14 @@ export function tick(dt) {
   /* eigene Geste */
   if (eigen.art) {
     eigen.wink += dt;
-    me.cfg.geste = geste(eigen.art, eigen.wink);
-    if (eigen.wink > 2.6) me.cfg.geste = eigen.art = null;
+    if (zeichenName(eigen.art)) {
+      if (!swim) eigen.wink = DAUER + 1;
+      zeichen(me, eigen.art, eigen.wink);
+      if (eigen.wink > DAUER) eigen.art = '';
+    } else {
+      me.cfg.geste = geste(eigen.art, eigen.wink);
+      if (eigen.wink > 2.6) me.cfg.geste = eigen.art = null;
+    }
   }
   senden(dt);
   if (!Z.ich) return;
@@ -76,6 +84,7 @@ export function tick(dt) {
     }
   }
   chatTick();
+  leisteTick(hier);
   hier.sort((a, b) => a.nah - b.nah);
   hier.forEach((p, i) => {
     if (i >= FIGUREN) {
@@ -115,8 +124,11 @@ function bewegen(p, dt, szene) {
   c.nass = !!nass || (szene === world && q.y < -0.12);
   c.zeig = an ? (c.nass ? GERAET.voll : GERAET.land) : [];
   p.wink += dt;
-  c.geste = p.wink < 2.6 ? geste(p.art, p.wink) : null;
+  const gibt = zeichenName(p.art);
+  c.geste = !gibt && p.wink < 2.6 ? geste(p.art, p.wink) : null;
   if (p.nah < 45) f.animate(dt, t + p.id * 1.7, nass ? Math.min(1, q.v / 5) : q.v, !!nass);
+  if (gibt) zeichen(f, nass ? p.art : '', p.wink);
+  else c.handform = null;
   /* Luftblasen unter Wasser */
   p.luft -= dt;
   if (nass && ob < 0.3 && p.luft <= 0 && p.nah < 25) {
