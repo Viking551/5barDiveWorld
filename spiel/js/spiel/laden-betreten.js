@@ -3,7 +3,7 @@
 const TABS = [
   ['shirt', 'T-Shirts'],
   ['hoodie', 'Hoodies'],
-  ['sport', 'Tops & Bad'],
+  ['sport', 'UV Shirts, Tops und Badehosen'],
   ['hose', 'Hosen'],
   ['kopf', 'Kopf'],
   ['fuss', 'Füsse'],

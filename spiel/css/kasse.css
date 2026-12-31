@@ -1,0 +1,131 @@
+/* Kasse: Übersicht vor dem Checkout */
+#kasse {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #0b2226b8;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+#kasse[hidden],
+#kasse [hidden] {
+  display: none;
+}
+#kasse > div {
+  background: #15191b;
+  color: #fff;
+  width: 100%;
+  max-width: 480px;
+  max-height: 92%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px 12px 0 0;
+  padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+#kasse h2 {
+  font-size: 34px;
+}
+#kaliste {
+  overflow: auto;
+  min-height: 0;
+}
+#kasse ul {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+#kasse li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #2b3236;
+}
+#kasse li img {
+  width: 60px;
+  height: 60px;
+  border-radius: 5px;
+  object-fit: cover;
+  background: #fff;
+}
+#kasse li > div {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+#kasse li b {
+  display: block;
+  font-weight: 600;
+}
+#kasse li p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+#kasse li em {
+  font-style: normal;
+  color: #ffb27a;
+}
+#kasse li button {
+  align-self: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  background: #2b3236;
+  color: #fff;
+}
+#kasse .weg img,
+#kasse .weg b,
+#kasse .weg span {
+  opacity: 0.45;
+}
+#kasse select {
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #56616a;
+  background: #0c0f10;
+  color: #fff;
+}
+#kasum {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+#kainfo {
+  font-size: 14px;
+  color: #b9c2c6;
+  margin: 0 0 12px;
+}
+#kasse .act {
+  display: grid;
+  gap: 8px;
+}
+#kaweiter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 6px;
+  background: #fff;
+  color: #0b0e0f;
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+#kaweiter.zu {
+  background: #3a4247;
+  color: #dfe5e7;
+}
+#kazu {
+  background: #2b3236;
+  color: #fff;
+}

@@ -19,6 +19,7 @@ function laden(dt) {
     studioRein();
     return;
   }
+  VORHANG.tick(dt);
   staender();
 }
 let kNah = 1;

@@ -1,13 +1,33 @@
-/* Laden: Umkleide, Podest, Pflanzen */
+/* Laden: Podest «Transform», Pflanzen */
 {
-  const { one, A, rod } = LADEN;
-  /* Umkleide und Podest */
-  for (let i = 0; i < 8; i++)
-    one(mesh(cylG(0.12, 0.13, 2.3, 8), i % 2 ? '#6d2f2a' : '#7c3a33'), -0.84 + i * 0.24, 1.16, Z0 + 0.35);
-  rod(2.1, 'x', 0, 2.36, Z0 + 0.35, 0.02);
+  const { one, A } = LADEN;
+  /* Podest */
   const po = mesh(cylG(1.05, 1.08, 0.2, 48), std('#b9b1a3', { map: STEIN, roughness: 0.5 }), 0, 0.1, PODEST.z);
   po.receiveShadow = true;
   inn.add(po);
+  /* Schriftzug vorne auf dem Podest, vom Eingang her lesbar */
+  const schrift = A(
+    new THREE.Mesh(
+      new THREE.PlaneGeometry(1.36, 0.34),
+      std('#fff', {
+        map: canvasTex(1024, 256, (g, w, h) => {
+          g.clearRect(0, 0, w, h);
+          g.fillStyle = '#2b1d12';
+          g.font = '700 230px "Barlow Condensed","Arial Narrow",Arial';
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText('Transform', w / 2, h * 0.54, w * 0.96);
+        }),
+        transparent: true,
+        roughness: 0.6,
+      }),
+    ),
+    0,
+    0.204,
+    PODEST.z + 0.58,
+  );
+  schrift.rotation.x = -Math.PI / 2;
+  schrift.receiveShadow = true;
   for (const [x, z] of [
     [-1.9, 6.9],
     [1.9, 6.9],

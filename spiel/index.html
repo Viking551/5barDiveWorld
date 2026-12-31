@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/stil.css">
 <link rel="stylesheet" href="css/treffpunkt.css">
+<link rel="stylesheet" href="css/kasse.css">
 </head>
 <body>
 <canvas id="c" aria-label="3D-Welt am Tauchplatz. Laufen mit den Pfeiltasten oder WASD, umschauen durch Ziehen."></canvas>
@@ -39,6 +40,7 @@
 
 <div id="list" role="dialog" aria-modal="true" aria-labelledby="lh" hidden><div><h2 id="lh">Mein Outfit</h2><div id="lb"></div><div class="act"><button id="weiter">Weiter spazieren</button><button class="q" id="home">Zurück vor den Shop</button><button class="q" id="ton">Ton: an</button></div></div></div>
 <div id="card" hidden></div>
+<div id="kasse" role="dialog" aria-modal="true" aria-labelledby="kah" hidden><div><h2 id="kah">Kasse</h2><div id="kaliste"></div><p id="kasum"></p><p id="kainfo">Versand und Bezahlung folgen im Checkout auf 5bar.ch.</p><div class="act"><a id="kaweiter" target="_blank" rel="noopener">Checkout</a><button id="kazu">Weiter stöbern</button></div></div></div>
 <button id="tafel" hidden>Karte ansehen</button>
 <div id="gross" role="dialog" aria-modal="true" aria-label="Karte des Zugersees" hidden><svg id="ksvg" xmlns="http://www.w3.org/2000/svg"></svg><p>Mit zwei Fingern zoomen, mit einem schieben</p><button id="kzu">Schliessen</button></div>
 <div id="film" hidden><b class="num" id="ftief" hidden></b><canvas id="fprofil" role="img" aria-label="Tauchprofil: Tiefe und Zeit" hidden></canvas><p id="ftext" role="status"></p><button id="fweg">Überspringen</button></div>
@@ -58,7 +60,7 @@
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
-<script src="js/kern/ladebalken.js" data-anzahl="187" data-kb="4565"></script>
+<script src="js/kern/ladebalken.js" data-anzahl="190" data-kb="4612"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -242,6 +244,7 @@
 <script src="js/laden/tuer-design-studio.js"></script>
 <script src="js/laden/trockenanzuege.js"></script>
 <script src="js/laden/umkleide-podest.js"></script>
+<script src="js/laden/vorhang.js"></script>
 <script src="js/laden/fertig.js"></script>
 <script src="js/laden/pfeile-wege.js"></script>
 <script src="js/laden/fotos-personen.js"></script>
@@ -288,6 +291,8 @@
 <script src="js/spiel/studio-betreten.js"></script>
 <script src="js/spiel/katalog-oeffnen.js"></script>
 <script src="js/spiel/anprobe-karten.js"></script>
+<script src="js/daten/shop-varianten.js"></script>
+<script src="js/spiel/checkout.js"></script>
 <script src="js/spiel/mia-begruessen.js"></script>
 <script src="js/spiel/mia-fluestert.js"></script>
 <script src="js/spiel/kamera-laden.js"></script>

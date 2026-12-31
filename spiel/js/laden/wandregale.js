@@ -3,7 +3,7 @@
   const { wall } = LADEN;
   wall('shirt', -RX + 0.42, -5.1, 0.88, 'l', 0.92, 'T-Shirts');
   wall('hoodie', RX - 0.44, -4.4, 1.02, 'r', 0.92, 'Hoodies & Pullover');
-  wall('sport', Z0 + 0.42, -6.7, 0.72, 'z', 0.8, 'Tops & Bad');
+  wall('sport', Z0 + 0.42, -6.7, 0.72, 'z', 0.8, 'UV Shirts, Tops und Badehosen', 3.9);
   wall('kind', Z0 + 0.42, 1.95, 0.8, 'z', 0.78, 'Kinder');
   wBlock.push(
     [-RX, -RX + 0.85, -9, 9],

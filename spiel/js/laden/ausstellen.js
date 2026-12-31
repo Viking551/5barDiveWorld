@@ -226,7 +226,7 @@
       return Array.from({ length: n }, (_, i) => [a[i], a[i + n]].filter(Boolean));
     };
   /* Wände: zwei Stangen übereinander */
-  const wall = (tab, fix, from, gap, side, sc, label) => {
+  const wall = (tab, fix, from, gap, side, sc, label, breit) => {
     const c = zwei(of(tab)),
       len = c.length * gap,
       mid = from + ((c.length - 1) * gap) / 2;
@@ -245,7 +245,7 @@
           : rod(0.42, 'x', fix + (side === 'l' ? -0.2 : 0.2), Y, mid + (e * len) / 2);
     }
     side === 'z'
-      ? sign(label, mid, 3.45, Z0 + 0.05, 0)
+      ? sign(label, mid, 3.45, Z0 + 0.05, 0, breit, breit && 0.46)
       : sign(label, side === 'l' ? -RX + 0.05 : RX - 0.05, 3.45, mid, side === 'l' ? Math.PI / 2 : -Math.PI / 2);
   };
   Object.assign(LADEN, { put, of, zwei, wall });

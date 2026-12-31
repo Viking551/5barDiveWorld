@@ -68,7 +68,7 @@ const LADEN = {};
     bake(g, x, y, z);
   };
   const text = (s, w, h, bg, fg) =>
-    canvasTex(512, Math.round((512 * h) / w), (g, W, H) => {
+    canvasTex(Math.round(512 * Math.max(1, w / 2.3)), Math.round((512 * Math.max(1, w / 2.3) * h) / w), (g, W, H) => {
       if (bg) {
         g.fillStyle = bg;
         g.fillRect(0, 0, W, H);
@@ -77,9 +77,9 @@ const LADEN = {};
       g.font = `700 ${H * 0.66}px "Barlow Condensed","Arial Narrow",Arial`;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(s, W / 2, H * 0.54);
+      g.fillText(s, W / 2, H * 0.54, W * 0.94);
     });
-  const sign = (s, x, y, z, ry, w = 2.3) =>
-    pl(w, w * 0.2, new THREE.MeshBasicMaterial({ map: text(s, w, w * 0.2, '#0b2226', '#ffffff') }), x, y, z, ry);
+  const sign = (s, x, y, z, ry, w = 2.3, h = w * 0.2) =>
+    pl(w, h, new THREE.MeshBasicMaterial({ map: text(s, w, h, '#0b2226', '#ffffff') }), x, y, z, ry);
   Object.assign(LADEN, { teil, haupt, bake, one, A, pl, rod, sign });
 }

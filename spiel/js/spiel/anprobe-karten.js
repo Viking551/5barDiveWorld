@@ -79,7 +79,12 @@ function staender() {
   }
   const um = !c && Math.hypot(pos.x - PODEST.x, pos.z - PODEST.z) < 1.3,
     gr = !c && !um && Math.hypot(pos.x - mia.x, pos.z - mia.z) < 1.7,
-    key = um ? 'um' : gr ? 'gruss' : it ? it.map((o) => o.p.id + (fitNow()[o.p.slot] === o.p.id)).join() : null;
+    ka = KASSE.nah(),
+    vo = VORHANG.nah(),
+    key =
+      (um ? 'um' : gr ? 'gruss' : it ? it.map((o) => o.p.id + (fitNow()[o.p.slot] === o.p.id)).join() : '') +
+        (ka ? '|kasse' : '') +
+        (vo ? '|vorhang' : '') || null;
   {
     const e = $('card'),
       v = t < zeig && vel < 0.5;
@@ -95,7 +100,9 @@ function staender() {
   e.hidden = !key;
   if (gr) e.innerHTML = '<div><button data-gruss="1">Mia begrüssen</button></div>';
   else if (um) e.innerHTML = '<div><button data-um="1">Frisur und Figur ändern</button></div>';
-  else if (it) e.innerHTML = it.map(kaertchen).join('');
+  else e.innerHTML = it ? it.map(kaertchen).join('') : '';
+  if (ka) e.innerHTML += KASSE.knopf;
+  if (vo) e.innerHTML += VORHANG.knopf();
 }
 const kaertchen = ({ p }) => {
   const an = fitNow()[p.slot] === p.id;
@@ -110,6 +117,8 @@ $('card').onclick = (e) => {
   if (mode === 'walk' && d.rutsch) return RUTSCHE.start();
   if (mode === 'walk' && d.fuell) return DOPPEL.start();
   if (mode !== 'laden' && !(mode === 'walk' && d.id)) return;
+  if (d.kasse) return KASSE.auf();
+  if (d.vorhang) return VORHANG.ziehen();
   if (d.lina) LINA.red();
   else if (d.um) katalog('figur');
   else if (d.gruss) gruss();
