@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/stil.css">
 <link rel="stylesheet" href="css/treffpunkt.css">
 <link rel="stylesheet" href="css/kasse.css">
+<link rel="stylesheet" href="css/fahrplan.css">
 </head>
 <body>
 <canvas id="c" aria-label="3D-Welt am Tauchplatz. Laufen mit den Pfeiltasten oder WASD, umschauen durch Ziehen."></canvas>
@@ -42,6 +43,8 @@
 <div id="card" hidden></div>
 <div id="kasse" role="dialog" aria-modal="true" aria-labelledby="kah" hidden><div><h2 id="kah">Kasse</h2><div id="kaliste"></div><p id="kasum"></p><p id="kainfo">Versand und Bezahlung folgen im Checkout auf 5bar.ch.</p><div class="act"><a id="kaweiter" target="_blank" rel="noopener">Checkout</a><button id="kazu">Weiter stöbern</button></div></div></div>
 <button id="tafel" hidden>Karte ansehen</button>
+<button id="fpauf" hidden>Fahrplan ansehen</button>
+<div id="fahrplan" role="dialog" aria-modal="true" aria-labelledby="fph" hidden><div><header><h2 id="fph">Fahrplan</h2><p>5bar Zugersee Shuttle ab Baumgärtli</p></header><ul id="fpliste"></ul><p class="bald">Fahrzeiten folgen bald</p><button id="fpzu">Schliessen</button></div></div>
 <div id="gross" role="dialog" aria-modal="true" aria-label="Karte des Zugersees" hidden><svg id="ksvg" xmlns="http://www.w3.org/2000/svg"></svg><p>Mit zwei Fingern zoomen, mit einem schieben</p><button id="kzu">Schliessen</button></div>
 <div id="film" hidden><b class="num" id="ftief" hidden></b><canvas id="fprofil" role="img" aria-label="Tauchprofil: Tiefe und Zeit" hidden></canvas><p id="ftext" role="status"></p><button id="fweg">Überspringen</button></div>
 <section id="mpp" hidden aria-label="Treffpunkt"></section>
@@ -60,7 +63,7 @@
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
-<script src="js/kern/ladebalken.js" data-anzahl="190" data-kb="4612"></script>
+<script src="js/kern/ladebalken.js" data-anzahl="191" data-kb="4614"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -300,6 +303,7 @@
 <script src="js/spiel/mein-outfit.js"></script>
 <script src="js/spiel/radar.js"></script>
 <script src="js/spiel/tafel-gross.js"></script>
+<script src="js/spiel/fahrplan-gross.js"></script>
 <!-- Tauchguide -->
 <script src="js/tauchguide/nik.js"></script>
 <script src="js/tauchguide/buddy.js"></script>

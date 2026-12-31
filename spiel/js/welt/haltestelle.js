@@ -161,6 +161,8 @@
   const x0 = ORT[0],
     z0 = ORT[1];
   W(g, x0, Y0, z0);
+  /* für die grosse Ansicht in spiel/fahrplan-gross.js */
+  world.fahrplan = { x: x0 + mx, z: z0 + mz, halte: HALTE };
   block.push([x0 - 2.25, x0 + 2.25, z0 - 1.15, z0 - 0.4], [x0 + mx, z0 + mz, 0.12]);
   if (BAUSTELLE) {
     /* Absperrung mit grosser Tafel vor dem Wartehaus */
