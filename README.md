@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.0.8)
+# 5bar Dive World (Version 2.0.9)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
@@ -18,7 +18,7 @@ Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
 |---|---|
 | Autos: Modelle, Karosserie, Räder, Lack | `welt/autos/` |
 | Autos: welches wo steht | `welt/autos.js` |
-| Restaurant, Seeterrasse, Steg | `welt/restaurant.js`, `welt/seeterrasse.js`, `welt/steg.js` |
+| Restaurant, Seeterrasse, Steg | `welt/restaurant.js`, Tür und Schild `welt/restaurant-tuer.js`, `welt/seeterrasse.js`, `welt/steg.js` |
 | Bäume, Büsche, Gras | `welt/baeume.js`, `welt/platzbaum.js`, `welt/buesche.js`, `welt/gras.js` |
 | Strasse, Parkplatz | `welt/strasse-immensee.js`, `welt/strasse-parkplatz.js` |
 | Berge, Wasser, Ufer | `welt/berge.js`, `welt/wasser.js`, `welt/ufer.js` |

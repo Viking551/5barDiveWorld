@@ -35,10 +35,7 @@ const RESTAURANT = {};
   }
   for (const y of [2, 4.8])
     for (const x of [-5, -2.5, 0, 2.5, 5]) {
-      if (y === 2 && x === 0) {
-        g.add(mesh(box(1.5, 2.5, 0.12), '#6b3f2c', 0, 1.4, -4.55));
-        continue;
-      }
+      if (y === 2 && x === 0) continue; // hier ist die Tür, siehe restaurant-tuer.js
       g.add(mesh(box(0.95, 1.35, 0.08), glas, x, y, -4.52));
       for (const [a, b, c, d] of [
         [1.06, 0.07, 0, 0.69],
@@ -71,6 +68,7 @@ const RESTAURANT = {};
   sg.position.set(0, 3.55, -4.68);
   sg.rotation.y = Math.PI;
   g.add(sg);
+  RESTAURANT.g = g;
   g.rotation.y = -Math.PI / 2;
   W(g, -45, Y0 - 0.05, 19);
   block.push([-50, -40, 12, 26]);
