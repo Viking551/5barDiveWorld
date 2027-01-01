@@ -43,7 +43,10 @@ const zu = () => {
   knopf();
 };
 /* der Server hat den Namen angenommen, oder es klappt gerade nicht */
-export const drin = zu;
+export const drin = () => {
+  if (!$('mpd').hidden) STATISTIK.sag('dw_mitspielen');
+  zu();
+};
 export const nameNein = (grund) => {
   verlassen();
   /* nach einem Unterbruch kann das Fenster schon zu sein */

@@ -43,7 +43,7 @@
   <div class="tabs" id="tabs"></div><div class="goods" id="goods"></div>
 </section>
 
-<div id="list" role="dialog" aria-modal="true" aria-labelledby="lh" hidden><div><h2 id="lh">Mein Outfit</h2><div id="lb"></div><div class="act"><button id="weiter">Weiter spazieren</button><button class="q" id="home">Zurück vor den Shop</button><button class="q" id="ton">Ton: an</button></div></div></div>
+<div id="list" role="dialog" aria-modal="true" aria-labelledby="lh" hidden><div><h2 id="lh">Mein Outfit</h2><div id="lb"></div><div class="act"><button id="weiter">Weiter spazieren</button><button class="q" id="home">Zurück vor den Shop</button><button class="q" id="ton">Ton: an</button><button class="q" id="stat" hidden>Statistik: aus</button></div></div></div>
 <div id="card" hidden></div>
 <div id="kasse" role="dialog" aria-modal="true" aria-labelledby="kah" hidden><div><h2 id="kah">Kasse</h2><div id="kaliste"></div><p id="kasum"></p><p id="kainfo">Versand und Bezahlung folgen im Checkout auf 5bar.ch.</p><div class="act"><a id="kaweiter" target="_blank" rel="noopener">Checkout</a><button id="kazu">Weiter stöbern</button></div></div></div>
 <button id="tafel" hidden>Karte ansehen</button>
@@ -66,8 +66,10 @@
 <div id="mpv" role="dialog" aria-modal="true" aria-labelledby="mpvh" hidden><div><h2 id="mpvh">Bevor es losgeht</h2>
 <p>Eine KI filtert anstössige Nachrichten automatisch raus. Alles erwischt sie aber nicht.</p>
 <p>Stört dich jemand? Du kannst die Person stummschalten und melden. Bei drei Verstössen fliegt sie für 15 Minuten raus.</p>
+<p id="mpvst" hidden>Mit Google Analytics zählen wir, was hier gut ankommt. Google setzt dafür Cookies. Spielname und Chat bleiben draussen.</p>
+<p class="klein">Mit «Annehmen» bist du mit den <a href="regeln.html" target="_blank" rel="noopener">Regeln und dem Datenschutz</a> einverstanden. Mit «Ablehnen» verlässt du die Dive World.</p>
 <p><b>Viel Spass in der 5bar Dive World und immer gut Luft!</b></p>
-<div class="act"><button id="mpvok">Verstanden</button></div></div></div>
+<div class="act zwei"><button class="q" id="mpvok">Annehmen</button><button class="q" id="mpvnein">Ablehnen</button></div></div></div>
 <div id="mpd" role="dialog" aria-modal="true" aria-labelledby="mph" hidden><div><h2 id="mph">Zusammen am See?</h2>
 <label for="mpn">Dein Spielname</label><div class="wer"><input id="mpn" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="q" id="mpw">Würfeln</button></div>
 <p class="klein" id="mpf" role="alert">Frei wählbar, am besten nicht dein echter Name.</p>
@@ -75,7 +77,7 @@
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
-<script src="js/kern/ladebalken.js" data-anzahl="220" data-kb="4767"></script>
+<script src="js/kern/ladebalken.js" data-anzahl="221" data-kb="4771"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -302,6 +304,7 @@
 <script src="js/spiel/toene.js"></script>
 <script src="js/spiel/lichtleiter.js"></script>
 <script src="js/spiel/startmenue.js"></script>
+<script src="js/spiel/statistik.js"></script>
 <script src="js/spiel/laufen.js"></script>
 <script src="js/spiel/flasche-fuellen.js"></script>
 <script src="js/spiel/rutschbahn.js"></script>

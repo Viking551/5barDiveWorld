@@ -96,6 +96,7 @@ const raumwechsel = (name, szene, umbauen) => {
   setTimeout(() => {
     $('rbalken').style.transition = '';
     SCHONEN.merk(name);
+    STATISTIK.raum(name);
     umbauen();
     if (szene === world) RAUM.verlassen([inn, stu, bad]);
     RAUM.laedt = true;

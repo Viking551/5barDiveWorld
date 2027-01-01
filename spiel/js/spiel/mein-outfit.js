@@ -14,6 +14,7 @@ $('fit').onclick = () => {
   $('lb').innerHTML = w.length
     ? `<ul>${w.map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener"><img src="${BILD[p.id]}" alt=""><span>${p.name}</span>${p.price}</a></li>`).join('')}</ul><p class="sum"><span>Zusammen${w.some((p) => p.price.startsWith('ab')) ? ' ab' : ''}</span><span>CHF ${w.reduce((a, p) => a + p.n, 0).toFixed(2)}</span></p>`
     : '<p>Du trägst noch nichts von 5bar. Im Shop hängt genug.</p>';
+  STATISTIK.zeig();
   $('list').hidden = false;
   $('weiter').focus();
 };

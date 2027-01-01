@@ -39,6 +39,7 @@ $('tabs').onclick = (e) => {
 };
 let spin = 0;
 function wear(p) {
+  STATISTIK.sag('dw_anprobe', { artikel: p.name });
   if (FL) FL.ende();
   const body = p.slot === 'oben' || p.slot === 'beine' || p.slot === 'anzug';
   if (body)

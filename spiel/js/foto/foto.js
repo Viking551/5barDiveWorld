@@ -144,6 +144,7 @@ const FOTO = (() => {
         const f = datei();
         $('foteilen').hidden = !navigator.canShare?.({ files: [f] });
         fenster.classList.add('fertig');
+        STATISTIK.sag('dw_foto');
       },
       'image/jpeg',
       0.92,
@@ -164,8 +165,12 @@ const FOTO = (() => {
   $('foklick').onclick = klick;
   $('foneu').onclick = weg;
   $('foteilen').onclick = () =>
-    navigator.share({ files: [datei()], text: 'Ich war in der 5bar Dive World: https://diveworld.5bar.ch' }).catch(() => {});
+    navigator
+      .share({ files: [datei()], text: 'Ich war in der 5bar Dive World: https://diveworld.5bar.ch' })
+      .then(() => STATISTIK.sag('dw_foto_geteilt'))
+      .catch(() => {});
   $('fospeichern').onclick = () => {
+    STATISTIK.sag('dw_foto_gespeichert');
     const a = document.createElement('a');
     a.href = url;
     a.download = '5bar-dive-world.jpg';

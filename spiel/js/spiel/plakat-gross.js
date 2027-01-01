@@ -48,8 +48,10 @@ const PLAKAT = (() => {
     const u = (x - o.x - p.x) / p.b + 0.5,
       v = 0.5 - (o.y - (Y0 - 0.03) - p.y) / p.h;
     if (u < 0 || u > 1 || v < 0 || v > 1.02) return;
-    if (v > 0.78) window.open(p.url, '_blank', 'noopener');
-    else auf();
+    if (v > 0.78) {
+      STATISTIK.sag('dw_partner', { partner: new URL(p.url).hostname });
+      window.open(p.url, '_blank', 'noopener');
+    } else auf();
   });
   return { tick: () => ($('plauf').hidden = $('pllink').hidden = !nah(4)) };
 })();

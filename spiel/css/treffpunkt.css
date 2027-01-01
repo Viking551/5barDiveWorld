@@ -102,7 +102,10 @@
   border-radius: 6px;
   background: #0e1214;
   color: #fff;
-  font: 16px Barlow, system-ui, sans-serif;
+  font:
+    16px Barlow,
+    system-ui,
+    sans-serif;
 }
 #mpp ul {
   list-style: none;
@@ -175,7 +178,10 @@
   border-radius: 6px;
   background: #0e1214;
   color: #fff;
-  font: 600 20px Barlow, system-ui, sans-serif;
+  font:
+    600 20px Barlow,
+    system-ui,
+    sans-serif;
 }
 #mpf[data-nein] {
   color: #ffb38a;
@@ -330,7 +336,10 @@
   border-radius: 6px;
   background: #0e1214;
   color: #fff;
-  font: 16px Barlow, system-ui, sans-serif;
+  font:
+    16px Barlow,
+    system-ui,
+    sans-serif;
 }
 #mpt .klein {
   margin: 0;
@@ -503,5 +512,34 @@
   #mpd .act button {
     flex: 1;
     margin: 0;
+  }
+}
+
+/* Annehmen und Ablehnen gleich gross und gleich auffällig */
+#mpv .zwei {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+#mpv .zwei button {
+  margin: 0;
+  min-height: 50px;
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #mpv > div {
+    width: min(700px, 96vw);
+    max-width: none;
+  }
+  #mpv p {
+    margin: 4px 0;
+    line-height: 1.35;
+  }
+  #mpv .zwei {
+    margin-top: 8px;
+  }
+  #mpv .zwei button {
+    min-height: 44px;
+    padding-block: 8px;
   }
 }
