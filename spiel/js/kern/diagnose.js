@@ -2,7 +2,7 @@
    Nach einem Abbruch gibt es daraus einen Bericht zum Kopieren oder Teilen. Von selbst wird nichts verschickt.
    Live-Anzeige: ?debug=1 an die Adresse hängen, ausschalten mit ?debug=0 */
 const DIAGNOSE = (() => {
-  const VERSION = '2.6.0',
+  const VERSION = '2.6.1',
     lies = (k) => {
       try {
         return localStorage.getItem(k);

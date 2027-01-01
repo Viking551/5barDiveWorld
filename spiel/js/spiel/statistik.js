@@ -1,5 +1,5 @@
-/* Besucherstatistik mit Google Analytics. Geladen wird erst nach «Annehmen» im ersten Fenster, und nie, wenn als Kind gestartet wurde.
-   Solange die Figur ein Kind ist, wird nichts gesendet. Spielname, Chat und Position gehen nie an Google.
+/* Besucherstatistik mit Google Analytics. Geladen wird erst nach «Annehmen» im ersten Fenster, für alle Figuren gleich:
+   Die Figur sagt nichts über das Alter aus und geht darum auch nicht an Google. Spielname, Chat und Position gehen nie an Google.
    In Google Analytics: Ereignisse mit «dw_» am Anfang, Hostname diveworld.5bar.ch */
 const STATISTIK = (() => {
   const ID = 'G-LZLRTFK1QF',
@@ -12,10 +12,9 @@ const STATISTIK = (() => {
     };
   let wahl = null,
     geladen = false,
-    alsKind = false,
     getaucht = false;
   const hier = ORTE.includes(location.hostname),
-    darf = () => hier && wahl === 'ja' && !alsKind && save.sex !== 'k',
+    darf = () => hier && wahl === 'ja',
     gtag = function () {
       dataLayer.push(arguments);
     };
@@ -41,11 +40,11 @@ const STATISTIK = (() => {
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.append(s);
-    sag('dw_start', { figur: save.sex === 'f' ? 'Frau' : 'Mann' });
+    sag('dw_start');
   };
   const knopf = $('stat');
   const zeig = () => {
-    knopf.hidden = !hier || alsKind || save.sex === 'k';
+    knopf.hidden = !hier;
     knopf.textContent = wahl === 'ja' ? 'Statistik: an' : 'Statistik: aus';
     knopf.setAttribute('aria-pressed', wahl === 'ja');
   };
@@ -65,13 +64,8 @@ const STATISTIK = (() => {
     zeig();
   };
   knopf.onclick = () => waehle(wahl === 'ja' ? 'nein' : 'ja');
-  /* Zustimmung aus dem ersten Fenster (treffpunkt/hinweis.js). Kinder werden nicht gefragt und nicht gezählt */
-  const fragt = () => hier && !alsKind && save.sex !== 'k';
-  document.querySelector('.pick').addEventListener('click', (e) => {
-    if (!e.target.dataset.s) return;
-    alsKind = e.target.dataset.s === 'k';
-    zeig();
-  });
+  /* Zustimmung aus dem ersten Fenster (treffpunkt/hinweis.js). */
+  const fragt = () => hier;
   /* Links nach aussen */
   document.addEventListener(
     'click',
