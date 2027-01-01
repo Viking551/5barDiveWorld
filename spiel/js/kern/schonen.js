@@ -103,6 +103,8 @@ const SCHONEN = {
     c.height = b.height >> 1;
     c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
     klein.add(c);
+    /* Platz in der Grafikkarte neu anlegen, sonst landet das kleine Bild in einer Ecke des grossen */
+    tx.dispose();
     tx.image = c;
     tx.needsUpdate = true;
   };
