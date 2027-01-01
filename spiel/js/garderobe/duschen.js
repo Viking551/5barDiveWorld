@@ -76,7 +76,7 @@ GAR.bau.push(() => {
       teil(m.fuge, cylG(0.011, 0.011, 0.05, 8), GX - 0.07, 1.39, zc + e);
     }
     /* Regenbrause und Regler */
-    teil(m.metall, cylG(0.19, 0.2, 0.018, 32), kx, 2.34, zc);
+    teil(m.metall, cylG(0.25, 0.26, 0.018, 36), kx, 2.34, zc);
     teil(m.metall, cylG(0.012, 0.012, GH - 2.34, 10), kx, (GH + 2.34) / 2, zc);
     q(m.metall, 3.5, 3.66, 1.02, 1.24, b - 0.012, b);
     teil(m.metall, cylG(0.03, 0.03, 0.05, 18), 3.58, 1.13, b - 0.035, Math.PI / 2);
@@ -84,7 +84,7 @@ GAR.bau.push(() => {
     /* Wasser */
     const w = new THREE.Group();
     w.position.set(kx, 0, zc);
-    const mats = [0.165, 0.11, 0.05].map((r, k) => {
+    const mats = [0.22, 0.15, 0.07].map((r, k) => {
       const t = faden.clone();
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.repeat.set([3, 2, 1][k], 1.1);
@@ -126,7 +126,7 @@ GAR.bau.push(() => {
       d.w.visible = d.an > 0.02;
       d.mats.forEach((M, k) => {
         M.map.offset.y = (M.map.offset.y + dt * (2.1 + k * 0.35)) % 1;
-        M.opacity = 0.8 * d.an;
+        M.opacity = d.echt ? 0 : 0.8 * d.an;
       });
       d.sp.material.opacity = d.an * (0.6 + 0.2 * Math.sin(t * 23 + d.z));
       d.sp.scale.setScalar(0.94 + 0.08 * Math.sin(t * 17 + d.z));

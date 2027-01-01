@@ -513,7 +513,7 @@ function makeFigure(o) {
       haut3.morphTargetInfluences[0] = h.griff || 0;
       haut3.morphTargetInfluences[1] = h.flachR || 0;
       haut3.morphTargetInfluences[2] = h.flachL || 0;
-      haut3.morphTargetInfluences[3] = cfg.fit.hand ? 1 : 0;
+      haut3.morphTargetInfluences[3] = cfg.fit.hand ? 1 : h.halt || 0;
     }
     /* Handzeichen: Handform der Handschuhe */
     for (const m of gear)

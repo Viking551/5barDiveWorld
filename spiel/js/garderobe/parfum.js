@@ -119,9 +119,36 @@ GAR.bau.push(() => {
     nebel.visible = true;
     GAR.pfft();
   };
+  /* Lage des Griffs der linken Hand in der Welt, gleich gerechnet wie bei der Trinkflasche */
+  const griff = () => {
+    const H = HAND[me.cfg.sex],
+      [hd, hi] = H.vL.map((x) => V3(...x)),
+      up = V3(0, 0, 0).crossVectors(hd, hi).negate().normalize(),
+      k = me.hoehe / 1.72;
+    let b = null;
+    me.root.traverse((o) => o.isBone && o.name === 'wrist.L' && (b = o));
+    b.updateWorldMatrix(true, false);
+    const p = hd
+        .clone()
+        .multiplyScalar(H.l - 0.016 * k)
+        .addScaledVector(hi, 0.034 + 0.011 * k)
+        .addScaledVector(up, 0.004),
+      q = new THREE.Quaternion().setFromRotationMatrix(
+        new THREE.Matrix4().makeBasis(V3(0, 0, 0).crossVectors(up, hi).normalize(), up, hi),
+      );
+    return { p: b.localToWorld(p), q: b.getWorldQuaternion(new THREE.Quaternion()).multiply(q) };
+  };
+  /* hält man gerade die Trinkflasche, verschwindet sie so lange */
+  const trinkflasche = (an) => me.root.traverse((o) => o.userData.fl && (o.visible = an));
   GAR.duft = null; // { d, z } solange gesprüht wird
   GAR.benutzen = (id) => {
     if (GAR.duft || GAR.schrank.auf < 0.5) return;
+    if (save.sex === 'k') {
+      GAR.gesicht = 4;
+      GAR.kindWillNicht('Nein! Das Parfüm will ich nicht ausprobieren!');
+      return;
+    }
+    trinkflasche(false);
     GAR.duft = { d: DUEFTE.find((d) => d.id === id), z: 0, n: 0 };
     vel = 0;
     $('card').hidden = true;
@@ -142,26 +169,41 @@ GAR.bau.push(() => {
     const s = GAR.duft;
     if (!s) return;
     s.z += dt;
-    const w = ss(0.1, 0.75, s.z) * (1 - ss(2.3, 2.9, s.z)),
+    const w = ss(0.1, 0.75, s.z) * (1 - ss(2.5, 3.1, s.z)),
       q = me.root.getWorldQuaternion(new THREE.Quaternion()),
       r = (x, y, z) => V3(x, y, z).applyQuaternion(q),
-      hals = me.ort('backeR').add(r(-0.02, -0.1, -0.01)),
-      ziel = hals.clone().add(r(-0.15, -0.1, 0.13));
-    me.greifArm('R', { ziel, hd: r(0.25, 0.95, 0.1), hp: r(0.85, -0.1, -0.5), w, pol: V3(-0.55, -1, -0.1) });
-    /* der Flakon wandert vom Brett in die Hand und zurück */
-    const hand = me.ort('handR').add(r(0.035, -0.02, 0.0)),
-      k = ss(0.35, 0.7, s.z) * (1 - ss(2.35, 2.75, s.z));
-    s.d.g.position.lerpVectors(s.d.platz, hand, k);
-    s.d.g.scale.setScalar(1.35 - 0.5 * k);
-    s.d.g.rotation.y = k * 2.5;
+      k_ = me.hoehe / 1.72,
+      hals = me.ort('mund').add(r(0.01, -0.105 * k_, -0.03)),
+      /* Finger nach vorne, Handfläche zur Mitte: so steht der Flakon aufrecht in der geschlossenen Hand */
+      hd = r(-0.3, 0.2, 0.93),
+      hp = r(-0.95, 0, -0.31),
+      mitte = hals.clone().add(r(0.075, -0.075 * k_, 0.15 * k_)),
+      ziel = mitte
+        .clone()
+        .addScaledVector(hd, -0.062 * k_)
+        .addScaledVector(hp, -0.045 * k_);
+    me.cfg.geste = { w: 1, hand: { halt: ss(0.3, 0.6, s.z) * (1 - ss(2.8, 3.1, s.z)) }, head: [-0.05 * w, 0.16 * w, 0.1 * w] };
+    me.greifArm('L', { ziel, hd, hp, w, pol: V3(0.6, -1, -0.05) });
+    /* Flakon sitzt genau im Griff, Achse zur Daumenseite, Etikett von der Handfläche weg */
+    const g = griff();
+    /* Etikett zur Kamera drehen */
+    g.q.multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), 0.55));
+    const hoch = V3(0, 1, 0).applyQuaternion(g.q),
+      k = ss(0.35, 0.75, s.z) * (1 - ss(2.55, 2.95, s.z)),
+      gr = 1.35 - 0.5 * k;
+    s.d.g.scale.setScalar(gr);
+    s.d.g.position.lerpVectors(s.d.platz, g.p.clone().addScaledVector(hoch, -0.058 * gr), k);
+    s.d.g.quaternion.identity().slerp(g.q, k);
     if ((s.n === 0 && s.z > 1.05) || (s.n === 1 && s.z > 1.6)) {
       s.n++;
-      stoss(s.d.g.position.clone().add(V3(0, 0.13, 0)), hals);
+      stoss(s.d.g.position.clone().addScaledVector(hoch, 0.15 * gr), hals);
     }
-    if (s.z > 3) {
+    if (s.z > 3.2) {
+      me.cfg.geste = null;
+      trinkflasche(true);
       s.d.g.position.copy(s.d.platz);
       s.d.g.scale.setScalar(1.35);
-      s.d.g.rotation.y = 0;
+      s.d.g.quaternion.identity();
       GAR.duft = null;
       GAR.gesicht = 4;
       GAR.sag('Ahh, jetzt rieche ich nicht mehr nach Neopren und Tauchen!', 6);

@@ -7,10 +7,10 @@ GAR.umziehen = (an) => {
   me.cfg.fit = GAR.kleid || fitNow();
   me.build();
 };
-GAR.kindWillNicht = () => {
+GAR.kindWillNicht = (text = 'Nein! In die Dusche will ich nicht!') => {
   if (t - ICH.wz < 5) return;
   ICH.wz = t;
   ICH.tt = 4.2;
-  $('talk').textContent = 'Nein! In die Dusche will ich nicht!';
+  $('talk').textContent = text;
   $('talk').dataset.wer = 'Du';
 };

@@ -59,15 +59,20 @@ function garderobeRaus() {
 /* Karten: Spiegel öffnen, Parfüm benutzen oder kaufen */
 GAR.karten = () => {
   const S = GAR.schrank,
-    nah = Math.abs(pos.x - S.x) < 1.25 && pos.z < GZ0 + 2.5,
+    nah = Math.abs(pos.x - S.x) < 1.9 && pos.z < GZ0 + 3.4,
     k = GAR.duft || GAR.gesicht > 0 ? null : GAR.offen ? 'duefte' : nah ? 'spiegel' : null;
   if (k === karte) return;
   karte = k;
+  /* beim ersten Mal ein Hinweis */
+  if (k === 'spiegel' && !GAR.gemerkt) {
+    GAR.gemerkt = true;
+    GAR.sag('Da leuchtet etwas hinter dem Spiegel. Was ist da wohl drin?', 5);
+  }
   const e = $('card');
   e.style.opacity = 1;
   e.style.pointerEvents = '';
   e.hidden = !k;
-  if (k === 'spiegel') e.innerHTML = '<div><button data-spiegel="1">Spiegel öffnen</button></div>';
+  if (k === 'spiegel') e.innerHTML = '<div><button data-spiegel="1">Spiegelschrank öffnen</button></div>';
   if (k === 'duefte')
     e.innerHTML =
       DUEFTE.map(
@@ -79,6 +84,7 @@ GAR.klick = (d) => {
   if (d.spiegel) {
     GAR.offen = d.spiegel === '1';
     GAR.gesicht = 0;
+    if (GAR.offen) GAR.tt = 0;
     karte = null;
     stop();
     return true;
@@ -91,7 +97,7 @@ GAR.klick = (d) => {
 /* Spiegel direkt antippen */
 GAR.antippen = (x, y) => {
   const S = GAR.schrank;
-  if (GAR.offen || Math.hypot(pos.x - S.x, pos.z - GZ0) > 3.4) return;
+  if (GAR.offen || Math.hypot(pos.x - S.x, pos.z - GZ0) > 7) return;
   const a = V3(S.x - 0.64, 2.38, GZ0 + 0.18).project(cam),
     b = V3(S.x + 0.64, 1.06, GZ0 + 0.18).project(cam);
   if (a.z > 1 || b.z > 1) return;
@@ -126,6 +132,12 @@ function garderobe(dt) {
       /* unter der Dusche: Kamera immer vom Raum her, wer stillsteht, dreht sich um */
       yaw += wrap(Math.PI / 2 - yaw) * (1 - Math.exp(-dt * 5));
       pitch += (0.12 - pitch) * (1 - Math.exp(-dt * 3));
+      const d = GAR.duschen.find((q) => Math.abs(q.z - pos.z) < 0.9);
+      if (d && vel < 0.08 && pos.x > 3.1) {
+        /* genau unter die Brause */
+        pos.x += (d.x - pos.x) * (1 - Math.exp(-dt * 3));
+        pos.z += (d.z - pos.z) * (1 - Math.exp(-dt * 3));
+      }
       if (vel < 0.08) heading += wrap(-Math.PI / 2 - heading) * (1 - Math.exp(-dt * 2.2));
     }
     if (save.sex !== 'k') {
@@ -136,8 +148,7 @@ function garderobe(dt) {
     if (Math.abs(pos.x) < 0.9 && pos.z > GZ1 - 0.85 && Math.cos(heading) > 0) return garderobeRaus();
   }
   pos.y = 0;
-  S.auf += ((GAR.offen ? 1 : 0) - S.auf) * (1 - Math.exp(-dt * (GAR.offen ? 3.2 : 6)));
-  if (!GAR.offen && S.auf < 0.01) S.auf = 0;
+  S.auf += ((GAR.offen ? 1 : 0.05) - S.auf) * (1 - Math.exp(-dt * (GAR.offen ? 3.2 : 6)));
   S.tuer.rotation.y = S.auf * 1.95;
   GAR.karten();
 }
@@ -167,7 +178,7 @@ function garderobeBild(dt) {
   if (me.root.parent !== bad) return;
   const weigert = t - ICH.wz < 4.6;
   me.root.position.copy(pos);
-  me.root.rotation.y = heading + (weigert ? ICH.dreh : 0);
+  me.root.rotation.y = heading + (weigert && !GAR.offen ? ICH.dreh : 0);
   me.animate(dt, t, vel, false);
   GAR.sprueh(dt);
   GAR.tick.forEach((f) => f(dt));
