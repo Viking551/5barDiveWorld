@@ -50,7 +50,7 @@ function enter() {
   });
 }
 function ladenUI(on) {
-  $('tafel').hidden = $('fpauf').hidden = $('plauf').hidden = $('pllink').hidden = true;
+  $('tafel').hidden = $('fpauf').hidden = $('plauf').hidden = $('lgauf').hidden = $('pllink').hidden = true;
   $('hud').hidden = false;
   $('kat').hidden = !on;
   $('disc').hidden = on;

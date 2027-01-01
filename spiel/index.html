@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/treffpunkt.css">
 <link rel="stylesheet" href="css/kasse.css">
 <link rel="stylesheet" href="css/fahrplan.css">
+<link rel="stylesheet" href="css/logbuch.css">
 </head>
 <body>
 <canvas id="c" aria-label="3D-Welt am Tauchplatz. Laufen mit den Pfeiltasten oder WASD, umschauen durch Ziehen."></canvas>
@@ -46,6 +47,8 @@
 <a id="pllink" target="_blank" rel="noopener" hidden></a>
 <button id="plauf" hidden>Plakat ansehen</button>
 <div id="plakat" role="dialog" aria-modal="true" aria-label="Plakat" hidden><a class="bild" target="_blank" rel="noopener"><img alt=""></a><div><a class="seite" target="_blank" rel="noopener"></a><button id="plzu">Schliessen</button></div></div>
+<button id="lgauf" hidden>Logbuch ansehen</button>
+<div id="logbuch" role="dialog" aria-modal="true" aria-labelledby="lgh" hidden><div><div class="kopf"><div><h2 id="lgh">Logbuch</h2><p>Tauchplatz Baumgärtli, Zugersee</p></div><button id="lgzu">Schliessen</button></div><nav id="lgwahl" aria-label="Tauchgänge"></nav><div id="lgliste" tabindex="0"></div></div></div>
 <button id="fpauf" hidden>Fahrplan ansehen</button>
 <div id="fahrplan" role="dialog" aria-modal="true" aria-labelledby="fph" hidden><div><header><h2 id="fph">Fahrplan</h2><p>5bar Zugersee Shuttle ab Baumgärtli</p></header><ul id="fpliste"></ul><p class="bald">Fahrzeiten folgen bald</p><button id="fpzu">Schliessen</button></div></div>
 <div id="gross" role="dialog" aria-modal="true" aria-label="Karte des Zugersees" hidden><svg id="ksvg" xmlns="http://www.w3.org/2000/svg"></svg><p>Mit zwei Fingern zoomen, mit einem schieben</p><button id="kzu">Schliessen</button></div>
@@ -66,7 +69,7 @@
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
-<script src="js/kern/ladebalken.js" data-anzahl="210" data-kb="4699"></script>
+<script src="js/kern/ladebalken.js" data-anzahl="214" data-kb="4727"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -202,6 +205,9 @@
 <script src="js/welt/baenke.js"></script>
 <script src="js/welt/schaufenster.js"></script>
 <script src="js/welt/tafel-zugersee.js"></script>
+<script src="js/daten/logbuch.js"></script>
+<script src="js/spiel/logbuch-zeichnen.js"></script>
+<script src="js/welt/logbuch-terminal.js"></script>
 <script src="js/welt/alpha-flagge.js"></script>
 
 <!-- Unter Wasser -->
@@ -324,6 +330,7 @@
 <script src="js/spiel/tafel-gross.js"></script>
 <script src="js/spiel/fahrplan-gross.js"></script>
 <script src="js/spiel/plakat-gross.js"></script>
+<script src="js/spiel/logbuch-gross.js"></script>
 <script src="js/daten/andrea-sprueche.js"></script>
 <script src="js/spiel/andrea.js"></script>
 <!-- Tauchguide -->

@@ -1,6 +1,6 @@
 {
   "name": "5bardiveworld",
-  "version": "2.2.2",
+  "version": "2.3.0",
   "private": true,
   "scripts": {
     "start": "wrangler dev -c test/wrangler.jsonc",
