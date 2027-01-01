@@ -18,7 +18,7 @@
     const x = 46 + i * 1.6,
       s = i % 2 ? 1 : -1,
       z = strasseZ(x) + s * (3.9 + hash(i, 41) * 1.6);
-    if ((x < 53 && s > 0) || (s < 0 && x > 54 && x < 106)) continue;
+    if ((x < 53 && s > 0) || (s < 0 && x > 47.5 && x < 106)) continue;
     bs.push([x, z, 0.5 + hash(i, 42) * 0.5]);
   }
   /* verstecken die Zapfsäule neben dem Restaurant, siehe dekobier.js */
