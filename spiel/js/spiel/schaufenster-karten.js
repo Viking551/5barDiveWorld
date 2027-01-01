@@ -7,7 +7,7 @@ const FENSTER = [
 function fenster() {
   if (RUTSCHE.karte() || fuellen() || bankKarte() || nikKarte() || lwlKarte()) return;
   const c = !swim && !BUDDY.an && FENSTER.find((f) => Math.hypot(pos.x - f.x, pos.z - f.z) < 2.8),
-    key = c ? 'f' + c.it.map((o) => o.p.id + (fitNow()[o.p.slot] === o.p.id)).join() : null;
+    key = c ? 'f' + c.it.map((o) => o.p.id + (fitNow()[o.p.slot] === o.p.id)).join() : ANDREA.nah() ? 'andrea' : null;
   if (key === karte) return;
   karte = key;
   const e = $('card');
@@ -15,4 +15,5 @@ function fenster() {
   e.style.pointerEvents = '';
   e.hidden = !key;
   if (c) e.innerHTML = c.it.map(kaertchen).join('');
+  else if (key) e.innerHTML = ANDREA.knopf;
 }

@@ -45,7 +45,7 @@ const himmel = canvasTex(1024, 512, (g, w, h) => {
 himmel.mapping = THREE.EquirectangularReflectionMapping;
 let R;
 try {
-  R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: !SCHONEN.an, powerPreference: 'high-performance' });
+  R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: !SCHONEN.an || SCHONEN.handy, powerPreference: 'high-performance' });
 } catch (e) {
   document.querySelector('#start p').textContent = 'Dieses Gerät kann die 3D-Welt leider nicht anzeigen.';
   $('lade').hidden = true;

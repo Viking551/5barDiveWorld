@@ -1,12 +1,5 @@
 /* Sprechblasen */
-const LINES = [
-    'Hoi! Der Hecht ist heute im Flachen.',
-    'Zieh dir im Shop was Warmes an, das Wasser hat 6 Grad.',
-    'Abtauchen und rechts halten: zuerst der Baum auf 25 m, dann die Steilwand.',
-  ],
-  pv = V3(0, 0, 0);
-let li = 0,
-  near = false;
+const pv = V3(0, 0, 0);
 let zeig = 0;
 const kopf = V3(0, 0, 0),
   KOPFHOEHE = { m: 1.95, f: 1.85, k: 1.45 };
@@ -44,21 +37,4 @@ function blase(o, h, oben = 70, immer, luft = 16) {
   /* weich nachführen, damit sie nicht springt */
   blaseY = neu || !(Math.abs(blaseY - y) < 400) ? y : blaseY + (y - blaseY) * 0.18;
   e.style.transform = `translate(${x}px,${blaseY}px) translate(-50%,-100%)`;
-}
-function talk() {
-  const d = Math.hypot(pos.x - npc.root.position.x, pos.z - npc.root.position.z),
-    n = d < 4.2 && !swim,
-    e = $('talk');
-  if (n && !near) {
-    e.textContent = LINES[li++ % 3];
-    e.dataset.gross = '';
-  }
-  near = n;
-  if (n) blase(npc.root, 2.0);
-  else e.className = 'off';
-  const a = Math.atan2(pos.x - npc.root.position.x, pos.z - npc.root.position.z);
-  if (d < 8) {
-    let q = ((((a - npc.root.rotation.y + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
-    npc.root.rotation.y += q * 0.06;
-  }
 }

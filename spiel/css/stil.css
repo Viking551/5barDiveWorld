@@ -598,6 +598,21 @@ button,
 #talk[data-wer='Alea'] {
   max-width: min(290px, 84vw);
 }
+#talk[data-wer='Andrea'] {
+  max-width: min(310px, 84vw);
+}
+#talk[data-wer='Andrea']::before {
+  content: 'Andrea';
+  display: block;
+  color: #ffd95e;
+  font-size: 13px;
+}
+#talk small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  opacity: 0.85;
+}
 /* grosse Sprechblase, wenn Mia etwas Wichtiges erzählt */
 #talk[data-wer='Mia'][data-gross='1'] {
   max-width: min(460px, 93vw);

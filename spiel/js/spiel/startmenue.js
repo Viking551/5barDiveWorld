@@ -18,10 +18,6 @@ document.querySelector('.pick').onclick = (e) => {
     kumpel.build();
   }
   kumpel.root.visible = true;
-  if (v === 'm') {
-    Object.assign(npc.cfg, { sex: 'f', hair: 2, style: 'offen', bart: false });
-    npc.build();
-  }
   $('start').hidden = true;
   $('hud').hidden = false;
   $('radar').hidden = false;

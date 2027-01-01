@@ -114,6 +114,7 @@ $('card').onclick = (e) => {
   if (mode === 'walk' && lv) return FILM.start(lv.dataset.level);
   if (mode === 'walk' && d.nik) return nikFragt();
   if (mode === 'walk' && d.bank) return bankKlick(d.bank);
+  if (mode === 'walk' && d.andrea) return ANDREA.red();
   if (mode === 'walk' && d.rutsch) return RUTSCHE.start();
   if (mode === 'walk' && d.fuell) return DOPPEL.start();
   if (mode !== 'laden' && !(mode === 'walk' && d.id)) return;

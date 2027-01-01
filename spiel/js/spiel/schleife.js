@@ -112,7 +112,7 @@ function loop(n) {
   view(dt);
   DOPPEL.kamera(dt);
   const redet = [ichTick(dt), nikTick(dt), buddyTick(dt)];
-  if (!redet.includes(true)) talk();
+  if (!redet.includes(true)) ANDREA.tick();
   const d = Math.max(0, -pos.y);
   $('deep').hidden = !swim;
   if (swim) $('deep').textContent = Math.round(d) + ' m';

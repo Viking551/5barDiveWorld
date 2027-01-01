@@ -3,7 +3,7 @@ const wide = () => innerWidth >= 760;
 function size() {
   const w = innerWidth,
     h = innerHeight;
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, SCHONEN.an ? 1 : 1.6));
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, SCHONEN.an ? (SCHONEN.handy ? 1.3 : 1) : 1.6));
   R.setSize(w, h, false);
   cam.aspect = w / h;
   cam.fov = w < h ? 62 : 50;

@@ -5,6 +5,7 @@ const SCHONEN = {
   an: false,
   /* Handy und Tablet: Safari schliesst die Seite bei zu viel Speicher, darum dort immer kleinere Bilder */
   klein: matchMedia('(pointer:coarse)').matches,
+  handy: matchMedia('(pointer:coarse)').matches,
   war: '',
   wo: 'Start',
 };
