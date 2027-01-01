@@ -55,12 +55,14 @@ TON.schritt = (v, anteil = 1) => {
    Geladen wird erst, wenn man den Ort betritt */
 TON.orte = {
   laden: { datei: 'toene/laden.mp3', dauer: 128.01297052154194, laut: 0.5, vonVorne: true },
+  garderobe: { datei: 'toene/garderobe.mp3', dauer: 208.5, laut: 0.5, vonVorne: true },
   draussen: { datei: 'toene/natur.mp3', dauer: 120.54816326530612, laut: 0.45 },
   tauchen: { datei: 'toene/tauchen.mp3', dauer: 40, laut: 1.2 },
 };
 TON.wo = () => {
   if (me && me.root.parent === inn) return ['laden', 1];
   if (me && me.root.parent === stu) return ['laden', 0.55];
+  if (me && me.root.parent === bad) return ['garderobe', 1];
   return [cam.position.y < -0.05 ? 'tauchen' : 'draussen', 1];
 };
 TON.laden = (o) => {
@@ -104,6 +106,11 @@ TON.tick = (dt) => {
       o.quelle.stop();
       o.stelle = (o.stelle + c.currentTime - o.seit) % o.dauer;
       o.quelle = null;
+      /* Handy: Musik von anderen Orten nicht im Speicher behalten */
+      if (SCHONEN.klein) {
+        o.puffer = null;
+        o.holt = false;
+      }
     }
   }
 };

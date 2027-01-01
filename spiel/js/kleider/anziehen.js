@@ -3,8 +3,7 @@ function zieheKleiderAn(teile) {
   let { saumU, saumY, kord, an, s, m, f, skin, top, bt, bk, TS } = teile;
 
   /* Kleider */
-  const ts = stoff(s, top.k, top);
-  skin(schneide(s, top.k).g, tuch(ts, top.k));
+  if (!TS.frei) skin(schneide(s, top.k).g, tuch(stoff(s, top.k, top), top.k));
   if (bt) {
     let q = schneide(s, bk).g;
     if (!TS.ab && !TS.body) {

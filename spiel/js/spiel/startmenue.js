@@ -38,7 +38,7 @@ document.querySelector('.pick').onclick = (e) => {
   );
 };
 save.disc = save.disc.filter((i) => !['figur', 'drache'].includes(i)); // die gibt es nicht mehr
-const TOTAL = spots.length + 2;
+const TOTAL = spots.length + 3;
 const disc = () => ($('disc').textContent = `${save.disc.length}/${TOTAL} entdeckt`);
 const found = (id, s) => {
   if (save.disc.includes(id)) return;

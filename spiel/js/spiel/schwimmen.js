@@ -70,4 +70,5 @@ function step(dt) {
   ringe(dt);
   if (was !== swim) $('swim').hidden = !swim;
   if (!swim && Math.abs(pos.x - DOOR.x) < 1.15 && pos.z > 21.7 && pos.z < 23.6) enter();
+  if (!swim && mode === 'walk' && Math.abs(pos.x - FELSTUER.x) < 0.9 && pos.z > FELSTUER.z + 0.25) garderobeRein();
 }

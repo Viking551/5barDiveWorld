@@ -138,9 +138,14 @@ function makeFigure(o) {
       return k;
     };
     const az = spec('anzug'),
-      top = az
-        ? { k: 'tjacke', v: az.v, c: az.v === 'petrol' ? '#3a5158' : '#1b1d1f' }
-        : spec('oben') || { k: 'tee', c: '#8f9296', n: 1 },
+      barfuss = !!cfg.fit.bad && !doll && !az,
+      /* in der Dusche trägt der Mann nur die Badehose */
+      frei = barfuss && s === 'm' && spec('beine')?.k === 'shorts',
+      top = frei
+        ? { k: 'frei' }
+        : az
+          ? { k: 'tjacke', v: az.v, c: az.v === 'petrol' ? '#3a5158' : '#1b1d1f' }
+          : spec('oben') || { k: 'tee', c: '#8f9296', n: 1 },
       ganz = top.k === 'badeanzug',
       bt = az ? { k: 'those', v: az.v, c: '#17191b' } : spec('beine') || (ganz ? null : { k: 'jeans', c: BEIN0[s] }),
       bk = bt?.k,
@@ -149,10 +154,10 @@ function makeFigure(o) {
     land = [];
     /* Haut: nur zeigen, was nicht unter Stoff liegt */
     const d = teil('koerper', s),
-      TS = SCHNITT[top.k],
+      TS = frei ? { arm: 0, ab: 1, frei: 1 } : SCHNITT[top.k],
       BS = bk && SCHNITT[bk],
       zu = new Uint8Array(d.n),
-      schuh = !ft && !doll && !az && !ganz;
+      schuh = !ft && !doll && !az && !ganz && !barfuss;
     for (let i = 0; i < d.n; i++) {
       const x = d.pos[i * 3],
         y = d.pos[i * 3 + 1],
@@ -160,7 +165,8 @@ function makeFigure(o) {
         w = armW(d, i),
         t = w > 0.12 ? armT(m, x, y, z, w) : 0;
       let v = 0;
-      if (TS.arm > 0) {
+      if (TS.frei);
+      else if (TS.arm > 0) {
         if (
           y > m.saum + (TS.kurz || 0) * m.f + 0.02 &&
           halsF(m, x, y, z, TS.hals || 0) > 0.022 &&
@@ -245,10 +251,11 @@ function makeFigure(o) {
     schmueckeGesicht({ cfg, an, s, doll, skin });
     ({ saumU, saumY, kord } = zieheKleiderAn({ saumU, saumY, kord, an, s, m, f, skin, top, bt, bk, TS }));
     zieheSchuheAn({ s, m, skin, ft, schuh });
-    const { kf, hz } = setzeFrisurAuf({ cfg, land, an, s, m, doll, skin, az, top, ht });
+    const ober = frei ? { k: 'tee', c: '#8f9296' } : top;
+    const { kf, hz } = setzeFrisurAuf({ cfg, land, an, s, m, doll, skin, az, top: ober, ht });
     zieheTrockenanzugAn({ gear, an, s, m, doll, skin, az });
     gibInDieHand({ an, s, m, f });
-    baueTauchgeraet({ body, gear, fin, rohre, an, s, m, az, top, kf, hz });
+    baueTauchgeraet({ body, gear, fin, rohre, an, s, m, az, top: ober, kf, hz });
     /* Winkel, um die Arme aus der A-Haltung zu senken */
     const a = m.A[0];
     fall = Math.atan2(a[1].x - a[0].x, a[0].y - a[1].y);

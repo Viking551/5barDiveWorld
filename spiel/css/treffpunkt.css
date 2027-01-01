@@ -422,9 +422,14 @@
   }
   .chat #tafel,
   .chat #fpauf,
+  .chat #plauf,
+  .chat #pllink,
   .chat #swim,
   .chat #card {
     bottom: calc(min(250px, 38dvh) + 18px);
+  }
+  .chat #pllink {
+    bottom: calc(min(250px, 38dvh) + 74px);
   }
 }
 

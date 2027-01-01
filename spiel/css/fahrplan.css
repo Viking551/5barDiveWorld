@@ -1,9 +1,11 @@
 /* Fahrplan gross */
+#plauf,
 #fpauf {
   position: fixed;
   right: 18px;
   bottom: 44px;
 }
+.film #plauf,
 .film #fpauf {
   display: none;
 }
@@ -137,4 +139,67 @@
   #fpzu {
     margin: 10px 14px;
   }
+}
+/* Plakat gross */
+#plakat {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #0b2226e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+#plakat[hidden] {
+  display: none;
+}
+#plakat .bild {
+  min-height: 0;
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+}
+#plakat img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+/* Link neben der Plakatwand, über dem Knopf */
+#pllink {
+  position: fixed;
+  right: 18px;
+  bottom: 100px;
+}
+#pllink[hidden],
+.film #pllink {
+  display: none;
+}
+#plakat div {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+#pllink,
+#plakat .seite,
+#plzu {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#pllink,
+#plakat .seite {
+  background: #fff;
+  color: #0b0e0f;
+}
+#plzu {
+  background: #2b3236;
+  color: #fff;
 }

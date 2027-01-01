@@ -8,7 +8,7 @@ import { leisteTick } from './handzeichen-leiste.js';
 import { sag } from './verbindung.js';
 import { chatTick } from './chat.js';
 
-const ORT = { see: () => world, shop: () => inn, studio: () => stu },
+const ORT = { see: () => world, shop: () => inn, studio: () => stu, bad: () => bad },
   /* so viele Figuren werden höchstens gezeichnet */
   FIGUREN = SCHONEN.an ? 5 : matchMedia('(pointer:coarse)').matches ? 7 : 19;
 
@@ -21,7 +21,7 @@ function senden(dt) {
   if (Z.sendeUhr <= 0) {
     Z.sendeUhr = 0.2;
     const w = me.root.parent,
-      o = FILM.an ? '' : w === inn ? 'shop' : w === stu ? 'studio' : 'see',
+      o = FILM.an ? '' : w === inn ? 'shop' : w === stu ? 'studio' : w === bad ? 'bad' : 'see',
       q = me.root.position,
       r = (x) => Math.round(x * 100) / 100,
       p = [

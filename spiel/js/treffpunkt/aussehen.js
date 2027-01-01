@@ -1,7 +1,7 @@
 /* Aussehen: eigene Figur beschreiben, fremde Figuren prüfen und anziehen */
 
 const frei = []; // Figuren zum Wiederverwenden
-export const meinAussehen = () => ({ sex: save.sex, skin: save.skin, bart: save.bart, ...lookNow(), fit: { ...fitNow() } });
+export const meinAussehen = () => ({ sex: save.sex, skin: save.skin, bart: save.bart, ...lookNow(), fit: { ...(GAR.kleid || fitNow()) } });
 /* nur zeichnen, was es im Spiel wirklich gibt */
 const geprueft = (c) => ({
   sex: ['m', 'f', 'k'].includes(c.sex) ? c.sex : 'm',
@@ -9,7 +9,7 @@ const geprueft = (c) => ({
   hair: HAIR[c.hair] ? c.hair : 1,
   style: STYLES.some((s) => s[0] === c.style) ? c.style : 'kurz',
   bart: c.sex === 'm' && c.bart,
-  fit: Object.fromEntries(Object.entries(c.fit || {}).filter(([k, id]) => byId[id]?.slot === k)),
+  fit: Object.fromEntries(Object.entries(c.fit || {}).filter(([k, id]) => byId[id]?.slot === k || (k === 'bad' && id === 'ja'))),
 });
 export const kleiden = (p) => {
   const c = geprueft(p.c);

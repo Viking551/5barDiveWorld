@@ -34,8 +34,11 @@ function innenKamera(dt) {
     if (p + v < a) k = Math.min(k, (a - p) / v);
     if (p + v > b) k = Math.min(k, (b - p) / v);
   };
-  const st = raum === 'studio';
-  if (st) {
+  const st = raum !== 'shop';
+  if (raum === 'bad') {
+    lim(x, pos.x, -GX + 0.95, 2.62);
+    lim(z, pos.z, GZ0 + 0.35, GZ1 - 0.3);
+  } else if (st) {
     lim(x, pos.x, -SX + 0.3, SX - 0.3);
     lim(z, pos.z, SZ0 + 0.3, SZ1 - 0.25);
   } else {

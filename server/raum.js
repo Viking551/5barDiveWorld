@@ -9,7 +9,7 @@ const PLAETZE = 20, // so viele Leute pro Raum
   TAKT = 120, // ms, so oft gehen Positionen hinaus
   HOERWEITE = 20, // Meter, so weit reicht der Chat
   SPERRE = 15 * 60e3,
-  ORTE = ['', 'see', 'shop', 'studio'];
+  ORTE = ['', 'see', 'shop', 'studio', 'bad'];
 
 export default {
   async fetch(req, env) {

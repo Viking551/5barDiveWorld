@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.1.0)
+# 5bar Dive World (Version 2.2.0)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
@@ -35,6 +35,8 @@ Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
 | Shop innen, Mia | `laden/` |
 | Kasse mit Checkout auf 5bar.ch | `spiel/checkout.js`, `css/kasse.css`; Artikelnummern, Grössen, Preise in `daten/shop-varianten.js` (neu erzeugen mit `werkzeug/shop-varianten.py`) |
 | Andrea am Parkplatz | Sprüche `daten/andrea-sprueche.js`, Verhalten `spiel/andrea.js` |
+| Dusche und Garderobe im Felsen | Raum `garderobe/` (je Thema eine Datei), Eingang `welt/felsentuer.js`, Ablauf `spiel/garderobe-betreten.js`, Parfüms `daten/waswaenzi.js` |
+| Beleuchtete Plakatwand | `welt/plakatwand.js` (Plakate in der Liste oben), gross ansehen `spiel/plakat-gross.js` |
 | Vorhang und Tür TecDiving | `laden/vorhang.js` |
 | Füllstation, Partnerlogos | `fuellstation/` |
 | Figuren, Frisuren | `figur/` |
@@ -80,6 +82,7 @@ Freier Chat: in `wrangler.jsonc` bei `CHAT` `"an"` oder `"aus"`. Kinderfiguren s
 - Logos, Motive und Produktbilder: © 5bar.ch, nicht zur Weiterverwendung freigegeben
 - Zugersee-Karte: eigene Bearbeitung, Geodaten © swisstopo
 - Seegrund: aus swissBATHY3D abgeleitet, © swisstopo
+- Musik in der Garderobe: «Yoga» von velariomusic, von Jet geliefert (Lizenz bei ihm)
 - Musik und Geräusche: Pixabay (Content License), für diese Welt geschnitten und gemischt. Bitte nicht einzeln weitergeben, die Originale gibt es auf pixabay.com
   - Schritte: «Walking on concrete»
   - Tauchen: «Diving effect» von peterpiotr

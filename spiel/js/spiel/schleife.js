@@ -34,6 +34,13 @@ function loop(n) {
     R.render(stu, cam);
     return;
   }
+  if (me && me.root.parent === bad) {
+    garderobeBild(dt);
+    if (me.root.parent === bad) GAR.spiegeln();
+    mitspieler(dt);
+    R.render(me.root.parent === bad ? bad : world, cam);
+    return;
+  }
   if (me && me.root.parent === inn) {
     if (spin > 0) {
       const q = Math.min(spin, dt * Math.max(1.2, spin * 3.2));
@@ -100,6 +107,7 @@ function loop(n) {
   }
   $('tafel').hidden = !(mode === 'walk' && !swim && Math.hypot(pos.x - 1.7, pos.z - 10.9) < 3.4);
   FAHRPLAN.tick();
+  PLAKAT.tick();
   RUTSCHE.tick(dt);
   me.root.position.copy(pos);
   me.root.rotation.y = heading + ICH.dreh;

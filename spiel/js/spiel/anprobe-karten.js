@@ -4,6 +4,7 @@ let karte = null,
   wahl = null,
   gezeigt = {};
 function greif(x, y) {
+  if (raum === 'bad') return GAR.antippen(x, y);
   if (raum === 'studio') {
     pv.set(LINA.x, 1, LINA.z).project(cam);
     if (pv.z < 1 && Math.hypot(((pv.x + 1) / 2) * innerWidth - x, ((1 - pv.y) / 2) * innerHeight - y) < 90) LINA.red();
@@ -118,6 +119,7 @@ $('card').onclick = (e) => {
   if (mode === 'walk' && d.rutsch) return RUTSCHE.start();
   if (mode === 'walk' && d.fuell) return DOPPEL.start();
   if (mode !== 'laden' && !(mode === 'walk' && d.id)) return;
+  if (raum === 'bad') return GAR.klick(d);
   if (d.kasse) return KASSE.auf();
   if (d.vorhang) return VORHANG.ziehen();
   if (d.lina) LINA.red();
