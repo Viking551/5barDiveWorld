@@ -23,9 +23,10 @@ const FOTO = (() => {
   const masse = () => {
     const w = innerWidth,
       h = innerHeight,
-      fh = Math.min(h - 24 - UNTEN, ((w - 24) * 16) / 9),
+      unten = h <= 480 && w > h ? 0 : UNTEN,
+      fh = Math.min(h - 24 - unten, ((w - 24) * 16) / 9),
       fw = (fh * 9) / 16;
-    rect = { w: fw, h: fh, x: (w - fw) / 2, y: 12 + (h - 24 - UNTEN - fh) / 2 };
+    rect = { w: fw, h: fh, x: (w - fw) / 2, y: 12 + (h - 24 - unten - fh) / 2 };
     Object.assign(rahmen.style, { left: rect.x + 'px', top: rect.y + 'px', width: fw + 'px', height: fh + 'px' });
     const c = rahmen.querySelector('canvas'),
       d = Math.min(2, devicePixelRatio || 1);

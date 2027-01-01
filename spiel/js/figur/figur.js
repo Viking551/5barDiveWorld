@@ -95,11 +95,16 @@ function makeFigure(o) {
     B[BI[b]].add(m);
     return m;
   };
-  function build() {
+  /* alte Kleider aus der Grafikkarte nehmen. Netze, die noch jemand braucht, lädt sie beim Zeichnen von selbst wieder */
+  function raeumen() {
     body.traverse((m) => {
-      if (m.isMesh && m.userData.eigen) m.geometry.dispose();
+      if (m.isMesh) m.geometry.dispose();
     });
+    skel?.dispose();
     body.clear();
+  }
+  function build() {
+    raeumen();
     saumU = null;
     kord = null;
     gb = null;
@@ -669,6 +674,7 @@ function makeFigure(o) {
     root,
     cfg,
     build,
+    raeumen,
     animate,
     ort,
     greifArm,

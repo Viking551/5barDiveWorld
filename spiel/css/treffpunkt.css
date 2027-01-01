@@ -472,3 +472,36 @@
     bottom: 24px;
   }
 }
+
+/* Handy quer: Fenster kompakter, damit alle Knöpfe Platz haben. Zur Not lässt es sich schieben */
+:is(#mpd, #mpv) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  :is(#mpd, #mpv) {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  :is(#mpd, #mpv) > div {
+    width: min(620px, 100%);
+    max-width: none;
+    padding: 12px 18px;
+  }
+  :is(#mpd, #mpv) h2 {
+    font-size: 24px;
+    margin: 0 0 6px;
+  }
+  :is(#mpd, #mpv) p {
+    margin: 6px 0;
+  }
+  #mpd .act {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  #mpd .act button {
+    flex: 1;
+    margin: 0;
+  }
+}

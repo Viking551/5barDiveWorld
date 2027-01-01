@@ -31,7 +31,15 @@ const web = () =>
 const STOFF = {};
 function stoff(s, art, sp, klein, hint) {
   const key = s + art + JSON.stringify(sp) + (klein || '') + (hint ? 'h' : '');
-  if (STOFF[key]) return STOFF[key];
+  if (STOFF[key]) {
+    /* zuletzt getragen kommt ans Ende der Liste */
+    const t = STOFF[key];
+    if (!klein) {
+      delete STOFF[key];
+      STOFF[key] = t;
+    }
+    return t;
+  }
   const K = schneide(s, art, klein),
     m = K.m,
     h = klein || 1024,
@@ -430,8 +438,15 @@ function stoff(s, art, sp, klein, hint) {
     ...(Array.isArray(sp.z) ? ['d-' + sp.z[0]] : []),
   ];
   Promise.all(need.map((n) => holBild(n).then((i) => [n, i]))).then((a) => mal(Object.fromEntries(a)));
-  const alt = Object.keys(STOFF);
-  if (!klein && alt.length > 150) delete STOFF[alt[0]];
+  /* nur die zuletzt getragenen Stoffe in der Grafikkarte behalten, das spart auf dem Handy viel Speicher */
+  if (!klein) {
+    t.userData = { gross: 1 };
+    const alt = Object.keys(STOFF).filter((k) => STOFF[k].userData?.gross);
+    for (const k of alt.slice(0, Math.max(0, alt.length - (SCHONEN.klein ? 16 : 48)))) {
+      STOFF[k].dispose();
+      delete STOFF[k];
+    }
+  }
   return (STOFF[key] = t);
 }
 const tuch = (t, art) =>

@@ -85,7 +85,9 @@ export function tick(dt) {
   }
   chatTick();
   leisteTick(hier);
-  hier.sort((a, b) => a.nah - b.nah);
+  /* wer schon eine Figur hat, behält sie, bis jemand deutlich näher steht. Sonst wechseln sie im Gedränge dauernd */
+  const rang = (p) => p.nah - (p.f ? 3 : 0);
+  hier.sort((a, b) => rang(a) - rang(b));
   hier.forEach((p, i) => {
     if (i >= FIGUREN) {
       ausziehen(p);
