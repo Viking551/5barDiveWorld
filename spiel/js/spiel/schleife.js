@@ -31,6 +31,7 @@ function loop(n) {
       else $('talk').className = 'off';
     }
     mitspieler(dt);
+    FOTO.tick(dt);
     R.render(stu, cam);
     return;
   }
@@ -38,6 +39,7 @@ function loop(n) {
     garderobeBild(dt);
     if (me.root.parent === bad) GAR.spiegeln();
     mitspieler(dt);
+    FOTO.tick(dt);
     R.render(me.root.parent === bad ? bad : world, cam);
     return;
   }
@@ -74,6 +76,7 @@ function loop(n) {
     else if (mia.tt > 0 && mode !== 'list') blase(mia.root, 1.86, $('shop').hidden ? 70 : 10, true);
     else $('talk').className = 'off';
     mitspieler(dt);
+    FOTO.tick(dt);
     R.render(inn, cam);
     return;
   }
@@ -140,6 +143,7 @@ function loop(n) {
   LWL.tick(dt);
   karteMalen();
   mitspieler(dt);
+  FOTO.tick(dt);
   R.render(world, cam);
 }
 size();

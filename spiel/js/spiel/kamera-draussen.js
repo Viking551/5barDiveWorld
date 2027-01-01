@@ -7,6 +7,14 @@ const uw = new THREE.Color(),
   cN = new THREE.Color('#000305'),
   sky = new THREE.Color(SKY);
 let under = null;
+/* Häuser und Baumkronen, durch die die Kamera nicht schauen soll */
+const verdecktDraussen = (gx, gy, gz) =>
+  soft.some((b) => (gx - b[0]) ** 2 + (gy - b[1]) ** 2 + (gz - b[2]) ** 2 < b[3] * b[3]) ||
+  (gx > 3.8 && gx < 14.2 && gz > 22.9 && gz < 30.5 && gy < Y0 + 4.4) ||
+  (gx > -0.1 && gx < 3.7 && gz > 20.1 && gz < 24.1 && gy > Y0 + 2.62 && gy < Y0 + 3.4) ||
+  (gx > 0 && gx < 3.5 && gz > 23.5 && gz < 24.2 && gy < Y0 + 3) ||
+  (gx > 0.05 && gx < 0.55 && gz > 20.7 && gz < 24 && gy < Y0 + 2.6) ||
+  (gx < -39.5 && gx > -50.5 && gz > 12 && gz < 26.4 && gy < Y0 + 9);
 function view(dt) {
   const dist = swim ? 5.4 : wide() ? 4.9 : 4.7,
     ty = pos.y + (swim ? 0.12 + 0.42 * (me.cfg.ob || 0) : 1.42),
@@ -29,15 +37,7 @@ function view(dt) {
       gx = pos.x + (x - pos.x) * f,
       gz = pos.z + (z - pos.z) * f,
       gy = ty + (y - ty) * f;
-    if (
-      ground(gx, gz) + 0.2 > gy ||
-      soft.some((b) => (gx - b[0]) ** 2 + (gy - b[1]) ** 2 + (gz - b[2]) ** 2 < b[3] * b[3]) ||
-      (gx > 3.8 && gx < 14.2 && gz > 22.9 && gz < 30.5 && gy < Y0 + 4.4) ||
-      (gx > -0.1 && gx < 3.7 && gz > 20.1 && gz < 24.1 && gy > Y0 + 2.62 && gy < Y0 + 3.4) ||
-      (gx > 0 && gx < 3.5 && gz > 23.5 && gz < 24.2 && gy < Y0 + 3) ||
-      (gx > 0.05 && gx < 0.55 && gz > 20.7 && gz < 24 && gy < Y0 + 2.6) ||
-      (gx < -39.5 && gx > -50.5 && gz > 12 && gz < 26.4 && gy < Y0 + 9)
-    ) {
+    if (ground(gx, gz) + 0.2 > gy || verdecktDraussen(gx, gy, gz)) {
       k = Math.max(0.36, (i - 1) / 12);
       break;
     }

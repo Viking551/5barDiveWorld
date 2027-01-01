@@ -1,0 +1,172 @@
+/* Foto-Knopf und Foto-Ansicht */
+#fotoauf {
+  position: fixed;
+  right: 12px;
+  top: 120px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: rgba(14, 18, 20, 0.72);
+  color: #fff;
+  font-size: 15px;
+}
+#fotoauf svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  flex: none;
+}
+.film #fotoauf,
+.foto
+  :is(
+    #hud,
+    #radar,
+    #joy,
+    #swim,
+    #talk,
+    #say,
+    #mpb,
+    #mpl,
+    #mpp,
+    #mpc,
+    #mpt,
+    #mpz,
+    #card,
+    #tafel,
+    #fpauf,
+    #plauf,
+    #pllink,
+    #lgauf,
+    #vig
+  ) {
+  display: none !important;
+}
+#foto {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#foto[hidden] {
+  display: none;
+}
+#foflaeche {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#forahmen {
+  position: absolute;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 200vmax rgba(8, 18, 22, 0.9);
+  pointer-events: none;
+}
+#forahmen canvas,
+#fobild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#fobild {
+  display: none;
+  pointer-events: auto;
+}
+#foto.fertig #fobild {
+  display: block;
+  -webkit-touch-callout: default;
+}
+#forahmen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+#foto.blitz #forahmen::after {
+  opacity: 0.9;
+  transition: none;
+}
+#fozu {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  min-height: 44px;
+  background: rgba(14, 18, 20, 0.78);
+  color: #fff;
+}
+.foleiste {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 158px;
+  box-sizing: border-box;
+  padding: 0 0 calc(8px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#foposen {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0 12px;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+#foposen button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  background: #2b3236;
+  color: #fff;
+}
+#foposen button[aria-pressed='true'] {
+  background: #fff;
+  color: #0b0e0f;
+}
+#foklick {
+  width: 68px;
+  height: 68px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 4px solid #0b1a1f;
+  box-shadow: 0 0 0 4px #fff;
+  background: #ffd84a;
+  flex: none;
+  margin: 4px;
+}
+#foto .fofertig {
+  display: none;
+}
+#foto.fertig .fofertig {
+  display: flex;
+}
+#foto.fertig .fowahl {
+  display: none;
+}
+.foknoepfe {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.foknoepfe .q {
+  background: #2b3236;
+  color: #fff;
+}
+.fofertig p {
+  margin: 0;
+  color: #dfeaec;
+  font-size: 15px;
+}
