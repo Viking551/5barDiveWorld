@@ -3,7 +3,7 @@
   const { teil, bake, one, sign, put, of } = LADEN;
   LADEN.Z = teil([1.45, 5.65, 4.95, 6.05], 1.55);
   /* Kasse mit Extras */
-  of('extra').forEach((p, i) => put([p], 2.2 + i * 0.85, [1.08], 5.35, 0, -1, 1.05, 'extra'));
+  of('extra').forEach((p, i) => put([p], i ? 2.15 + i * 0.5 : 1.95, [1.08], 5.35, 0, -1, 1.05, 'extra'));
   one(mesh(box(4, 1, 0.9), '#1b2527'), 3.55, 0.5, 5.5);
   one(mesh(box(4.1, 0.06, 1), '#9a8468'), 3.55, 1.04, 5.5);
   one(mesh(box(0.4, 0.12, 0.4), '#2a2d30'), 4.75, 1.13, 5.5);

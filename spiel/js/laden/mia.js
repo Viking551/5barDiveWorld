@@ -42,6 +42,9 @@ const LOB = {
       pom: 'Der Bommel! Ich bin ganz verliebt in diese Kombination.',
       mutze: 'Hecht auf dem Kopf, warme Ohren. Perfekte Wahl!',
       flasche: 'Und farblich passt sie auch noch. Du denkst an alles!',
+      flenergy: 'Energy Loading! Damit bist du bis zum nächsten Tauchgang geladen.',
+      flmaske: 'Die Maske mit den Bergen drin. Richtig schick in deiner Hand!',
+      flant: 'Die Tauchplätze auf dieser Flasche hat Mike, unser Polardiver, alle selbst betaucht!',
       tanks: 'Die Hoodie Tanks! Ein kleines Detail mit grosser Wirkung.',
       ff1: 'Flip-Flops mit Tiefenrausch. So geht man heute an den See!',
     },
@@ -95,6 +98,7 @@ const LOB = {
 /* Polardiver-Motiv auf dem Rücken: das erzählt Mia jedes Mal, gross und in Ruhe zum Lesen */
 const POLARDIVER = {
   ids: ['ant1', 'ant2', 'ant3'],
+  mitInsta: ['ant1', 'ant2', 'ant3', 'flant'],
   insta: 'https://www.instagram.com/polardiver87/',
   text: 'Hey, das sind die Original-Tauchplätze von Mike drauf, die er alle betaucht hat! Folge ihm doch auf Instagram: @polardiver87. Und hast du gewusst, dass 10 % vom Preis direkt an den Antarctic Research Trust gehen?',
 };

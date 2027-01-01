@@ -182,15 +182,9 @@
       T.position.set(0, 0.09, 0.024);
       g.add(k, v, T);
     } else {
-      g.add(mesh(cap(0.04, 0.2, 6, 24), '#f4f4f2', 0, 0.14, 0), mesh(cylG(0.026, 0.03, 0.05, 18), '#a9b0b3', 0, 0.285, 0));
-      g
-        .add(
-          new THREE.Mesh(
-            cylG(0.0408, 0.0408, 0.2, 24, true),
-            std('#fff', { map: T('bubble'), transparent: true, roughness: 0.35 }),
-          ),
-        )
-        .children.at(-1).position.y = 0.14;
+      const f = flascheBauen(p.id);
+      f.scale.setScalar(1.16);
+      g.add(f);
     }
     return g;
   };
