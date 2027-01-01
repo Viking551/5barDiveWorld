@@ -52,7 +52,7 @@
 <button id="lgauf" hidden>Logbuch ansehen</button>
 <div id="logbuch" role="dialog" aria-modal="true" aria-labelledby="lgh" hidden><div><div class="kopf"><div><h2 id="lgh">Logbuch</h2><p>Tauchplatz Baumgärtli, Zugersee</p></div><button id="lgzu">Schliessen</button></div><nav id="lgwahl" aria-label="Tauchgänge"></nav><div id="lgliste" tabindex="0"></div></div></div>
 <div id="foto" role="dialog" aria-modal="true" aria-label="Foto machen" hidden><div id="forahmen"><canvas></canvas><img id="fobild" alt="Dein Foto aus der 5bar Dive World"></div><div id="foflaeche"></div><button id="fozu">Schliessen</button>
-<div class="foleiste fowahl"><div id="foposen" role="group" aria-label="Pose"></div><button id="foklick" aria-label="Foto aufnehmen"></button></div>
+<div class="foleiste fowahl"><button id="foklick" aria-label="Foto aufnehmen"></button></div>
 <div class="foleiste fofertig"><div class="foknoepfe"><button id="foteilen">Teilen</button><button id="fospeichern">Speichern</button><button class="q" id="foneu">Neues Foto</button></div><p>Das Foto bleibt auf deinem Gerät.</p></div></div>
 <button id="fpauf" hidden>Fahrplan ansehen</button>
 <div id="fahrplan" role="dialog" aria-modal="true" aria-labelledby="fph" hidden><div><header><h2 id="fph">Fahrplan</h2><p>5bar Zugersee Shuttle ab Baumgärtli</p></header><ul id="fpliste"></ul><p class="bald">Fahrzeiten folgen bald</p><button id="fpzu">Schliessen</button></div></div>
@@ -74,7 +74,7 @@
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
-<script src="js/kern/ladebalken.js" data-anzahl="220" data-kb="4760"></script>
+<script src="js/kern/ladebalken.js" data-anzahl="219" data-kb="4757"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -339,7 +339,6 @@
 <script src="js/spiel/fahrplan-gross.js"></script>
 <script src="js/spiel/plakat-gross.js"></script>
 <script src="js/spiel/logbuch-gross.js"></script>
-<script src="js/foto/posen.js"></script>
 <script src="js/foto/rahmen.js"></script>
 <script src="js/foto/foto.js"></script>
 <script src="js/daten/andrea-sprueche.js"></script>

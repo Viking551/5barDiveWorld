@@ -1,4 +1,4 @@
-# 5bar Dive World (Version 2.5.0)
+# 5bar Dive World (Version 2.5.1)
 
 Die 3D-Welt am Tauchplatz Baumgärtli, jetzt für mehrere Leute gleichzeitig. Jeder kann kommen und gehen.
 Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
@@ -38,7 +38,7 @@ Grundlage ist Version 1.1.2 (Repository TauchplatzBaumgaertli).
 | Dusche und Garderobe im Felsen | Raum `garderobe/` (je Thema eine Datei), Eingang `welt/felsentuer.js`, Ablauf `spiel/garderobe-betreten.js`, Parfüms `daten/waswaenzi.js` |
 | Beleuchtete Plakatwand | `welt/plakatwand.js` (Plakate in der Liste oben), gross ansehen `spiel/plakat-gross.js` |
 | Logbuch-Terminal | `welt/logbuch-terminal.js`, Tauchgänge in `daten/logbuch.js`, gross ansehen `spiel/logbuch-gross.js` |
-| Foto-Knopf | `foto/foto.js` (Kamera, Aufnahme, Teilen), `foto/posen.js`, `foto/rahmen.js` (Logo und Text) |
+| Foto-Knopf | `foto/foto.js` (Kamera, Aufnahme, Teilen), `foto/rahmen.js` (Logo und Text) |
 | Galerie im Bau | `welt/galerie.js` (Gebäude), `welt/galerie-bilder.js` (Bilder, Plakat, Bautafel), `welt/baugeruest.js` (Gerüst, Zaun, Kegel) |
 | Vorhang und Tür TecDiving | `laden/vorhang.js` |
 | Füllstation, Partnerlogos | `fuellstation/` |

@@ -104,7 +104,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 158px;
+  height: 108px;
   box-sizing: border-box;
   padding: 0 0 calc(8px + env(safe-area-inset-bottom));
   display: flex;
@@ -112,27 +112,6 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-}
-#foposen {
-  display: flex;
-  gap: 8px;
-  max-width: 100%;
-  overflow-x: auto;
-  padding: 0 12px;
-  box-sizing: border-box;
-  scrollbar-width: none;
-}
-#foposen button {
-  flex: none;
-  min-height: 44px;
-  padding: 0 14px;
-  font-size: 15px;
-  background: #2b3236;
-  color: #fff;
-}
-#foposen button[aria-pressed='true'] {
-  background: #fff;
-  color: #0b0e0f;
 }
 #foklick {
   width: 68px;

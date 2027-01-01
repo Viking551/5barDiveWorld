@@ -4,16 +4,14 @@ const FOTO = (() => {
   const B = SCHONEN.an ? 720 : 1080,
     H = (B * 16) / 9,
     SICHT = 38, // Blickwinkel des Fotos von unten nach oben
-    UNTEN = 158, // Platz für Posen und Auslöser
+    UNTEN = 108, // Platz für den Auslöser
     TAN = Math.tan((SICHT * Math.PI) / 360),
     knopf = $('fotoauf'),
     fenster = $('foto'),
     rahmen = $('forahmen'),
-    posen = $('foposen'),
     bild = $('fobild');
   let an = false,
     vorher = '',
-    pose = 0,
     dreh = 0,
     hoch = 0.06,
     weit = 4,
@@ -34,10 +32,6 @@ const FOTO = (() => {
     c.width = fw * d;
     c.height = fh * d;
     FOTO_RAHMEN.malen(c.getContext('2d'), c.width, c.height);
-  };
-  const waehle = (i) => {
-    pose = i;
-    [...posen.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
   };
   /* Kamera vor die Figur, rückt bei Wänden und Büschen näher */
   const ziel = V3(0, 0, 0),
@@ -101,20 +95,11 @@ const FOTO = (() => {
     /* schwimmend von schräg vorne, damit man die ganze Figur sieht */
     dreh = swim ? 0.75 : 0.18;
     weit = swim ? 5 : me.hoehe * 2.15;
-    posen.innerHTML = '';
-    FOTO_POSEN.namen().forEach((n, i) => {
-      const b = document.createElement('button');
-      b.textContent = n;
-      b.onclick = () => waehle(i);
-      posen.append(b);
-    });
-    waehle(0);
     weg();
     fenster.hidden = false;
     document.body.classList.add('foto');
     masse();
     FOTO_RAHMEN.bereit().then(() => an && masse());
-    FOTO_POSEN.laden().catch(() => {});
     $('foklick').focus({ preventScroll: true });
   };
   const zu = () => {
@@ -123,7 +108,6 @@ const FOTO = (() => {
     weg();
     fenster.hidden = true;
     document.body.classList.remove('foto');
-    FOTO_POSEN.fertig();
     camY = null;
     mode = vorher;
     size();
@@ -223,7 +207,6 @@ const FOTO = (() => {
       const da = !an && (mode === 'walk' || mode === 'laden') && ort() !== bad;
       if (knopf.hidden === da) knopf.hidden = !da;
       if (!an) return;
-      FOTO_POSEN.halten(pose);
       stellen(dt);
       einstellen();
     },
