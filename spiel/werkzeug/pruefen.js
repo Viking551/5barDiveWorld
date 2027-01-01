@@ -34,6 +34,11 @@ const { BILD, HAUT, KATALOG } = new Function(
 )();
 for (const p of [...Object.values(BILD), ...Object.values(HAUT)]) if (!fs.existsSync(path.join(W, p))) melde(p + ' fehlt');
 for (const a of KATALOG) if (!BILD[a.id]) melde('Artikel ' + a.id + ' hat kein Produktbild');
+/* die Version in der Diagnose muss zur ausgelieferten passen */
+if (fs.existsSync(path.join(W, '../package.json'))) {
+  const v = JSON.parse(fs.readFileSync(path.join(W, '../package.json'), 'utf8')).version;
+  if (!fs.readFileSync(path.join(W, 'js/kern/diagnose.js'), 'utf8').includes(`VERSION = '${v}'`)) melde('Version in js/kern/diagnose.js ist nicht ' + v);
+}
 /* Summen für den Ladebalken in index.html nachführen */
 {
   const kb = Math.round(liste.reduce((s, f) => s + fs.statSync(path.join(W, f)).size, 610000) / 1024),

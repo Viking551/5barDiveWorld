@@ -14,6 +14,7 @@ function loop(n) {
   last = n;
   t += dt;
   TON.tick(dt);
+  DIAGNOSE.tick();
   /* ein neuer Raum wird gerade vorbereitet, der Balken braucht die Rechenzeit */
   if (RAUM.laedt) return;
   if (me && me.root.parent === stu) {
@@ -162,6 +163,7 @@ if (location.hash) {
       START.zeig();
     },
     () => {
+      SCHONEN.leeren(world);
       START.ende = 2;
       START.zeig();
       setTimeout(() => {

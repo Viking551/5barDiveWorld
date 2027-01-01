@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/fahrplan.css">
 <link rel="stylesheet" href="css/logbuch.css">
 <link rel="stylesheet" href="css/foto.css">
+<link rel="stylesheet" href="css/diagnose.css">
 </head>
 <body>
 <canvas id="c" aria-label="3D-Welt am Tauchplatz. Laufen mit den Pfeiltasten oder WASD, umschauen durch Ziehen."></canvas>
@@ -74,7 +75,7 @@
 <div class="act"><button id="mpj">Zusammen spielen</button><button class="q" id="mpa">Alleine spielen</button></div></div></div>
 <div id="person" hidden></div>
 <div id="fade"><div id="raum" role="progressbar" aria-label="Raum wird geladen" aria-valuemin="0" aria-valuemax="100" hidden><p><span id="rtext"></span><b class="num" id="rzahl"></b></p><i><u id="rbalken"></u></i></div></div>
-<script src="js/kern/ladebalken.js" data-anzahl="219" data-kb="4758"></script>
+<script src="js/kern/ladebalken.js" data-anzahl="220" data-kb="4767"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <!-- Reihenfolge beibehalten: spätere Dateien benutzen frühere -->
@@ -173,6 +174,7 @@
 
 <!-- Grundlagen -->
 <script src="js/kern/texturen.js"></script>
+<script src="js/kern/diagnose.js"></script>
 <script src="js/kern/schonen.js"></script>
 <script src="js/kern/licht-himmel.js"></script>
 

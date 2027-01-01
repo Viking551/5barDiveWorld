@@ -31,7 +31,7 @@ GAR.bau.push(() => {
   for (const x of GAR.mitte.slice(0, 2)) q(m.fuge, x - W / 2, x + W / 2, Y - H / 2, Y + H / 2, GZ0 + 0.03, SZ - 0.003);
 
   /* Spiegelbild: dieselbe Szene, an der Spiegelebene gekippt */
-  const rt = new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType, samples: 4 }),
+  const rt = new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType, samples: SCHONEN.klein ? 2 : 4 }),
     kam = new THREE.PerspectiveCamera(),
     mat4 = new THREE.Matrix4(),
     glasM = new THREE.ShaderMaterial({
@@ -142,6 +142,7 @@ GAR.bau.push(() => {
     ebene = new THREE.Vector4(),
     Q = new THREE.Vector4();
   let n = 0;
+  GAR.spiegelFrei = () => rt.dispose();
   GAR.spiegeln = () => {
     const zu = GAR.schrank.auf < 0.06;
     glasT.material = zu ? glasM : einfach;
@@ -150,7 +151,7 @@ GAR.bau.push(() => {
     cam.updateMatrixWorld();
     cam.getWorldDirection(Z);
     if (Z.z > 0.55) return;
-    const br = Math.round(Math.min(SCHONEN.klein ? 900 : 1800, innerWidth * R.getPixelRatio())),
+    const br = Math.round(Math.min(SCHONEN.klein ? 600 : 1800, innerWidth * R.getPixelRatio())),
       ho = Math.round((br * innerHeight) / innerWidth);
     if (rt.width !== br || rt.height !== ho) rt.setSize(br, ho);
     P.copy(cam.position);

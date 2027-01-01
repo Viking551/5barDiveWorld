@@ -45,7 +45,13 @@ const canvasTex = (w, h, f) => {
   c.width = w;
   c.height = h;
   f(c.getContext('2d'), w, h);
-  return sr(new THREE.CanvasTexture(c));
+  const t = sr(new THREE.CanvasTexture(c));
+  /* Bilder der Aussenwelt ändern sich nicht mehr: das Handy gibt sie nach dem Laden frei (SCHONEN.leeren).
+     Ausnahme sind Dateien, die später nochmals malen */
+  const wo = document.currentScript?.src || '';
+  if (/\/js\/(welt|tauchplatz)\//.test(wo) && !/(galerie-bilder|galerie|logbuch-terminal|haltestelle|restaurant)\.js/.test(wo))
+    t.userData.fest = 1;
+  return t;
 };
 const mesh = (geo, mat, x = 0, y = 0, z = 0) => {
   const m = new THREE.Mesh(geo, typeof mat === 'string' ? std(mat) : mat);

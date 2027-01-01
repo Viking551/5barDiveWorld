@@ -46,6 +46,7 @@ const SCHONEN = {
   };
   SCHONEN.merk = (wo) => {
     SCHONEN.wo = wo;
+    if (laeuft) DIAGNOSE.notiz(wo);
     marke();
   };
   document.addEventListener('visibilitychange', marke);
@@ -56,7 +57,7 @@ const SCHONEN = {
 
   /* Meldung unten im Bild */
   const gemeldet = new Set();
-  SCHONEN.zeig = (text, knopf) => {
+  SCHONEN.zeig = (text, knopf, bericht) => {
     let e = document.getElementById('panne');
     if (!e) {
       e = document.createElement('div');
@@ -70,6 +71,13 @@ const SCHONEN = {
     b.textContent = knopf ? 'Neu laden' : 'Schliessen';
     b.onclick = () => (knopf ? location.reload() : e.remove());
     e.replaceChildren(p, b);
+    if (bericht) {
+      const d = document.createElement('button');
+      d.className = 'q';
+      d.textContent = 'Bericht ansehen';
+      d.onclick = () => DIAGNOSE.zeigen();
+      e.append(d);
+    }
   };
   SCHONEN.fehler = (wo, e) => {
     const s = `${wo}: ${e?.message || e}`.slice(0, 160);
@@ -82,7 +90,7 @@ const SCHONEN = {
   addEventListener('error', (e) => e.error && /\/js\//.test(e.filename || '') && SCHONEN.fehler('Fehler', e.error));
 
   if (SCHONEN.war)
-    SCHONEN.zeig(`Das Spiel ist letztes Mal abgebrochen (${SCHONEN.war}). Jetzt läuft es mit sparsamer Grafik.`);
+    SCHONEN.zeig(`Das Spiel ist letztes Mal abgebrochen (${SCHONEN.war}). Jetzt läuft es mit sparsamer Grafik.`, false, true);
 
   /* die Grafikkarte hat aufgegeben: sparsam neu starten */
   document.getElementById('c').addEventListener('webglcontextlost', (e) => {
@@ -92,6 +100,41 @@ const SCHONEN = {
     SCHONEN.zeig('Die Grafik ist ausgestiegen. Beim Neuladen läuft das Spiel mit sparsamer Grafik weiter.', true);
   });
 
+  /* frisch gemaltes Bild auf dem Handy gleich halb so gross machen, das grosse wird sofort frei */
+  SCHONEN.halb = (tx) => {
+    const b = tx.image;
+    if (!SCHONEN.klein || b.width < 400) return tx;
+    const c = document.createElement('canvas');
+    c.width = b.width >> 1;
+    c.height = b.height >> 1;
+    c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    b.width = b.height = 0;
+    tx.image = c;
+    return tx;
+  };
+  /* Handy: Bilder, die in der Grafikkarte sind und sich nicht mehr ändern, aus dem Arbeitsspeicher nehmen */
+  SCHONEN.leeren = (szene) => {
+    if (!SCHONEN.klein) return;
+    const quellen = new Map();
+    szene.traverse((o) => {
+      for (const m of o.material ? [].concat(o.material) : [])
+        for (const k in m) {
+          const x = m[k];
+          if (!x?.isTexture || !(x.image instanceof HTMLCanvasElement)) continue;
+          const da = x.userData.fest && R.properties.get(x).__webglTexture;
+          const q = quellen.get(x.source) || { ok: true, L: new Set() };
+          q.ok &&= !!da;
+          q.L.add(x);
+          quellen.set(x.source, q);
+        }
+    });
+    for (const { ok, L } of quellen.values()) {
+      if (!ok) continue;
+      const c = [...L][0].image;
+      for (const x of L) x.userData.bytes = c.width * c.height * 4;
+      if (c.width) c.width = c.height = 0;
+    }
+  };
   /* grosse Bilder halbieren, bevor sie in die Grafikkarte kommen */
   const klein = new WeakSet();
   SCHONEN.bild = (tx) => {

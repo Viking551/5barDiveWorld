@@ -57,6 +57,30 @@ RAUM.vorbereiten = (szene, zeig, danach) => {
   };
   weiter();
 };
+/* Handy: einen verlassenen Raum aus der Grafikkarte nehmen. Beim nächsten Betreten wird er neu hineingeladen */
+RAUM.verlassen = (raeume) => {
+  if (!SCHONEN.klein) return;
+  const teile = (s, f) =>
+    s.traverse((o) => {
+      if (o.geometry) f(o.geometry);
+      for (const m of o.material ? [].concat(o.material) : []) {
+        f(m);
+        for (const k in m) if (m[k]?.isTexture && !m[k].isRenderTargetTexture) f(m[k]);
+      }
+    });
+  /* was draussen auch gebraucht wird, bleibt */
+  const bleibt = new Set(),
+    weg = new Set();
+  teile(world, (q) => bleibt.add(q.source || q));
+  for (const s of raeume) teile(s, (q) => weg.add(q));
+  for (const q of weg) {
+    if (bleibt.has(q.source || q)) continue;
+    RAUM.fertig.delete(q);
+    if (q.isBufferGeometry) q.dispose();
+    else if (q.isTexture && q.image?.width !== 0) q.dispose();
+  }
+  GAR.spiegelFrei?.();
+};
 /* Blende zu, umbauen, neuen Raum laden, Blende auf */
 const raumwechsel = (name, szene, umbauen) => {
   const zeig = (p) => {
@@ -71,7 +95,9 @@ const raumwechsel = (name, szene, umbauen) => {
   $('fade').className = 'on';
   setTimeout(() => {
     $('rbalken').style.transition = '';
+    SCHONEN.merk(name);
     umbauen();
+    if (szene === world) RAUM.verlassen([inn, stu, bad]);
     RAUM.laedt = true;
     const beginn = performance.now();
     RAUM.vorbereiten(szene, zeig, () => {

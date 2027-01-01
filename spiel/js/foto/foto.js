@@ -1,7 +1,7 @@
 /* Foto-Knopf: Kamera geht vor die eigene Figur, Bild im Hochformat 9:16 zum Teilen.
    Das Foto entsteht auf dem Gerät und wird nirgends hochgeladen */
 const FOTO = (() => {
-  const B = SCHONEN.an ? 720 : 1080,
+  const B = SCHONEN.an ? 720 : SCHONEN.klein ? 900 : 1080,
     H = (B * 16) / 9,
     SICHT = 38, // Blickwinkel des Fotos von unten nach oben
     UNTEN = 108, // Platz für den Auslöser

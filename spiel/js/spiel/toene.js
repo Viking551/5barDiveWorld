@@ -65,11 +65,30 @@ TON.wo = () => {
   if (me && me.root.parent === bad) return ['garderobe', 1];
   return [cam.position.y < -0.05 ? 'tauchen' : 'draussen', 1];
 };
+/* Ein ausgepacktes Musikstück braucht viel Platz. Das Handy nimmt darum eine Spur mit 24 kHz, das ist ein Viertel davon */
+TON.auspacken = (a) => {
+  const normal = (b) => new Promise((ja, nein) => TON.ctx.decodeAudioData(b, ja, nein)),
+    O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!SCHONEN.klein || !O) return normal(a);
+  const kopie = a.slice(0);
+  return new Promise((ja, nein) => new O(1, 1, 24000).decodeAudioData(a, ja, nein))
+    .then((b) => {
+      const c = TON.ctx.createBuffer(1, b.length, b.sampleRate),
+        z = c.getChannelData(0),
+        n = b.numberOfChannels;
+      for (let k = 0; k < n; k++) {
+        const q = b.getChannelData(k);
+        for (let i = 0; i < z.length; i++) z[i] += q[i] / n;
+      }
+      return c;
+    })
+    .catch(() => normal(kopie));
+};
 TON.laden = (o) => {
   o.holt = true;
   fetch(o.datei)
     .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
-    .then((a) => new Promise((ja, nein) => TON.ctx.decodeAudioData(a, ja, nein)))
+    .then(TON.auspacken)
     .then((b) => (o.puffer = b))
     .catch(() => {
       /* Netz weg: später nochmals versuchen, höchstens fünfmal */

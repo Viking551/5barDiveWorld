@@ -1,0 +1,50 @@
+/* Diagnose: Bericht nach einem Abbruch und Live-Anzeige */
+#diaglive {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.75);
+  color: #9df08a;
+  font: 500 12px/1.3 ui-monospace, Menlo, monospace;
+  pointer-events: none;
+}
+#diagfenster {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: rgba(8, 16, 20, 0.8);
+  display: grid;
+  place-items: center;
+}
+#diagfenster > div {
+  width: min(620px, 100%);
+  height: min(560px, 100%);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  padding: 14px;
+  background: #15191b;
+  border-radius: 10px;
+}
+#diagfenster textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  border: 1px solid #58636a;
+  border-radius: 6px;
+  padding: 10px;
+  background: #0e1214;
+  color: #fff;
+  font: 400 14px/1.45 ui-monospace, Menlo, monospace;
+}
+#diagfenster div div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
